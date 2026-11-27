@@ -52,7 +52,7 @@ class LocatorsForCheckout:
     INPUT_ENTER_ADRESS = (By.CSS_SELECTOR, 'div.pandd textarea[autocomplete="address"]')  # Блок "Способ доставки" (Выберите адрес доставки) > Доставка транспортной компанией > Поле "Адрес доставки"
     INPUT_ENTER_INDEX = (By.CSS_SELECTOR, 'div.pandd input[autocomplete="zip"]')  # Блок "Способ доставки" (Выберите адрес доставки) > Доставка транспортной компанией >  Поле "Индекс"
     INPUT_ENTER_COMMENT_1 = (By.CSS_SELECTOR, 'div.pandd textarea#orderDescription')  # Блок "Способ доставки" (Выберите адрес доставки) > Доставка транспортной компанией >  Поле "Комментарий к заказу"
-    BTN_PRODOL_3 = (By.XPATH, '(//div[contains(@class, "bx-soa-more")]//div[text()="Продолжить"])[2]')  # Блок "Способ доставки" (Выберите адрес доставки) > Доставка транспортной компанией >  Кнопка "Продолжить"
+    BTN_PRODOL_3 = (By.XPATH, '(//div[contains(@class, "bx-soa-more")]//div[text()="Продолжить"])[1]')  # Блок "Способ доставки" (Выберите адрес доставки) > Доставка транспортной компанией >  Кнопка "Продолжить"
 
     ERROR_ALERT_2 = (By.CSS_SELECTOR, 'div#bx-soa-delivery div.alert-danger')  # Блок "Покупатель" > Алерт с ошибкой: "Поле "Индекс" обязательно для заполнения"
     ERROR_MSG_UNDER_INPUT_INDEX = (By.CSS_SELECTOR, 'div.pandd div#tooltip-zipProperty div.tooltip-inner')  # Блок "Способ доставки" (Выберите адрес доставки) > Доставка транспортной компанией >  Поле "Индекс" > Ошибка под полем
@@ -72,11 +72,11 @@ class LocatorsForCheckout:
     ### ПРИМЕНЕНИЕ ПРОМОКОДА МОЖНО ПРОВЕРИТЬ МИСКЛИКОМ ПОСЛЕ ВВОДА ###
     MSG_AFTER_ENTER_PROMOCODE = (By.XPATH, '(//span[contains(@class, "bx-soa-tooltip")]//span[text()="Не найден"])[2]')  # Блок "Итого" > Сообщение "Не найден" после ввода промика в поле "Введите промокод или сертификат"
     BTN_OFORM_ZAKAZ = (By.CSS_SELECTOR, 'div#bx-soa-total div.bx-soa-cart-total-button-container a.btn')  # Блок "Итого" > Кнопка "Оформить заказ"
-    CHECKBOX_1 = (By.XPATH, '//div[contains(@class, "bx-soa-cart-conditions-text")]//span[text()="Продолжая, вы соглашаетесь с "]//a[text()="политикой конфиденциальности"]')  # Блок "Итого" > 1 чекбокс
+    CHECKBOX_1 = (By.CSS_SELECTOR, 'div.bx-soa-cart-conditions label[for="licenses_order"]')  # Блок "Итого" > 1 чекбокс
     CHECKED_CHECKBOX_1 = (By.CSS_SELECTOR, 'div.bx-soa-cart-conditions input#licenses_order')  # Блок "Итого" > "Квадратик" 1 чекбокса (для проверки флажка в нём)
-    CHECKBOX_2 = (By.XPATH, '(//div[contains(@class, "bx-soa-cart-conditions-text")]//span[text()="Продолжая, вы соглашаетесь с "]//a[text()="публичной офертой"])')  # Блок "Итого" > 2 чекбокс
+    CHECKBOX_2 = (By.CSS_SELECTOR, 'div.bx-soa-cart-conditions label[for="offer_order"]')  # Блок "Итого" > 2 чекбокс
     CHECKED_CHECKBOX_2 = (By.CSS_SELECTOR, 'div.bx-soa-cart-conditions input#offer_order')  # Блок "Итого" > "Квадратик" 2 чекбокса (для проверки флажка в нём)
-    CHECKBOX_3 = (By.XPATH, '(//div[contains(@class, "bx-soa-cart-conditions-text")]//span[text()="Продолжая, вы соглашаетесь на "])')  # Блок "Итого" > 3 чекбокс
+    CHECKBOX_3 = (By.CSS_SELECTOR, 'div.bx-soa-cart-conditions label[for="marketing_consent"]')  # Блок "Итого" > 3 чекбокс//div[contains(@class, "bx-soa-cart")]//label[contains(@for, "marketing_consent")]
     CHECKED_CHECKBOX_3 = (By.CSS_SELECTOR, 'div.bx-soa-cart-conditions input#marketing_consent')  # Блок "Итого" > "Квадратик" 3 чекбокса (для проверки флажка в нём)
 
     ERROR_MSG_UNDER_CHECKBOX_1 = (By.CSS_SELECTOR, 'div#bx-soa-total div.bx-soa-cart-conditions label[data-for="licenses_order"]')  # Блок "Итого" > 1 чекбокс > Ошибка под полем
