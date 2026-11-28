@@ -86,26 +86,21 @@ def pytest_runtest_makereport(item, call):
 
 @pytest.fixture(autouse=True)
 def clean_browser_state(browser):
-    # """
-    # Автоматически очищает localStorage и sessionStorage
-    # после завершения каждого теста.
-    # """
-    # yield  # Выполняем тест
-    #
-    # try:
-    #     browser.delete_all_cookies()
-    #     browser.execute_script("window.localStorage.clear(); window.sessionStorage.clear();")
-    # except Exception as e:
-    #     log.warning(f"Не удалось очистить состояние браузера: {e}")
     """Автоматически очищает состояние браузера после каждого теста."""
     yield  # Выполняем тест
 
     # После теста:
-    browser.delete_all_cookies()
-    browser.execute_script("window.localStorage.clear();")
-    browser.execute_script("window.sessionStorage.clear();")
-    # Если сайт запоминает что-то в URL, делаем переход на чистую главную:
-    browser.get("https://pfbereg.ru/")
+    try:
+        browser.delete_all_cookies()
+        browser.execute_script("window.localStorage.clear();")
+        browser.execute_script("window.sessionStorage.clear();")
+    except Exception as e:
+        # Добавил обработку ошибок, чтобы если браузер уже закрылся,
+        # фикстура не роняла отчет об ошибке очистки
+        log.warning(f"Не удалось очистить состояние браузера: {e}")
+
+    # Переход на главную закомментирован, так как он выполняется в начале каждого теста явно
+    # browser.get("https://pfbereg.ru/")
 
 
 @pytest.fixture

@@ -60,8 +60,7 @@ class CheckoutPage(BasePage):
     @allure.step('Метод ожидания видимости элемента {locator}')
     def wait_visible_element(self, locator, timeout=10):
         """
-        Ждет, пока элемент станет видимым на странице
-        (метод нужен для того, чтобы искать какой-то элемент перед действием (замена таймслипов))
+        Ждет, пока элемент станет видимым на странице (метод нужен для того, чтобы искать какой-то элемент перед действием (замена таймслипов))
         """
         WebDriverWait(self.driver, timeout).until(EC.visibility_of_element_located(locator))
         return self

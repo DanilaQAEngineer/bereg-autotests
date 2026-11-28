@@ -24,7 +24,7 @@ class LocatorsForCheckout:
     ERROR_ALERT_1 = (By.CSS_SELECTOR, 'div#bx-soa-properties div.alert-danger')  # Блок "Покупатель" > Алерт с ошибками: "Поле "Название компании" обязательно для заполнения <br> Поле "Контактное лицо" обязательно для заполнения <br> Поле "E-Mail" обязательно для заполнения"
     ERROR_MSG_UNDER_FIO_INPUT = (By.CSS_SELECTOR, 'div.container-fluid div#tooltip-soa-property-1 div.tooltip-inner')  # Блок "Покупатель" > Таб "Физическое лицо" > Поле "ФИО" > Ошибка под полем
     ERROR_MSG_UNDER_EMAIL_INPUT = (By.CSS_SELECTOR, 'div.container-fluid div#tooltip-soa-property-2 div.tooltip-inner')  # Блок "Покупатель" > Таб "Физическое лицо" > Поле "E-mail" > Ошибка под полем
-    ERROR_MSG_UNDER_PHONE_INPUT  = (By.CSS_SELECTOR, 'div.container-fluid div#tooltip-soa-property-3 div.tooltip-inner')  # Блок "Покупатель" > Таб "Физическое лицо" > Поле "Телефон" > Ошибка под полем
+    ERROR_MSG_UNDER_PHONE_INPUT = (By.CSS_SELECTOR, 'div.container-fluid div#tooltip-soa-property-3 div.tooltip-inner')  # Блок "Покупатель" > Таб "Физическое лицо" > Поле "Телефон" > Ошибка под полем
 
     # ==================================================================================================================
     # ОФОРМЛЕНИЕ ЗАКАЗА > БЛОК "ПОКУПАТЕЛЬ" > ТАБ "ЮРИДИЧЕСКОЕ ЛИЦО"
@@ -40,9 +40,10 @@ class LocatorsForCheckout:
     INPUT_ENTER_OPERATOR_EDO = (By.CSS_SELECTOR, 'div.container-fluid input#soa-property-15')  # Блок "Покупатель" > Таб "Юридическое лицо" > Поле "Оператор ЭДО"
     BTN_PRODOL_2 = (By.XPATH, '(//div[contains(@class, "bx-soa-more")]//div[text()="Продолжить"])[1]')  # Блок "Покупатель" > Таб "Физическое лицо" > Кнопка "Продолжить"
 
-    ERROR_MSG_UNDER_INPUT_ENTER_ADRESS_COMPANY = (By.CSS_SELECTOR, 'div.container-fluid div#tooltip-soa-property-8 div.tooltip-inner')  # Блок "Покупатель" > Таб "Юридическое лицо" > Поле "Название компании" > Ошибка под полем
+    ERROR_MSG_UNDER_INPUT_ENTER_NAME_COMPANY = (By.CSS_SELECTOR, 'div.container-fluid div#tooltip-soa-property-8 div.tooltip-inner')  # Блок "Покупатель" > Таб "Юридическое лицо" > Поле "Название компании" > Ошибка под полем
     ERROR_MSG_UNDER_INPUT_ENTER_CONTACT_NAME = (By.CSS_SELECTOR, 'div.container-fluid div#tooltip-soa-property-12 div.tooltip-inner')  # Блок "Покупатель" > Таб "Юридическое лицо" > Поле "Контактное лицо" > Ошибка под полем
     ERROR_MSG_UNDER_INPUT_ENTER_EMAIL_2 = (By.CSS_SELECTOR, 'div.container-fluid div#tooltip-soa-property-13 div.tooltip-inner')  # Блок "Покупатель" > Таб "Юридическое лицо" > Поле "Контактное лицо" > Ошибка под полем
+    ERROR_MSG_UNDER_INPUT_ENTER_PHONE_2 = (By.CSS_SELECTOR, 'div.container-fluid div#tooltip-soa-property-14 div.tooltip-inner')  # Блок "Покупатель" > Таб "Юридическое лицо" > Поле "Телефон" > Ошибка под полем
 
     # ==================================================================================================================
     # ОФОРМЛЕНИЕ ЗАКАЗА > БЛОК "СПОСОБ ДОСТАВКИ" > Доставка транспортной компанией или Озон Доставкой

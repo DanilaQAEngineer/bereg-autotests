@@ -47,26 +47,17 @@ def test_check_main_interface(browser):
     )
 
     #   1. Поверки страницы "Оформление заказа":
-    assert "/order/" in browser.current_url, \
-        'Переход на страницу "Оформление заказа" не произошел'
-    assert "оформление" in checkout.check_text(LocatorsForCheckout.TITLE_ON_PAGE).lower(), \
-        f'Ожидали заголовок про оформление, получили: "{checkout.check_text(LocatorsForCheckout.TITLE_ON_PAGE).lower()}"'
-    assert checkout.is_visible_element(LocatorsForCheckout.BLOCK_POKUPATEL), \
-        'Блока "Покупатель" на странице нет'
-    assert checkout.is_visible_element(LocatorsForCheckout.BLOCK_DOSTAVKA), \
-        'Блока "Способ доставки" на странице нет'
-    assert checkout.is_visible_element(LocatorsForCheckout.BLOCK_ITOGO), \
-        'Блока "Итого" на странице нет'
+    assert "/order/" in browser.current_url, 'Переход на страницу "Оформление заказа" не произошел'
+    assert "оформление" in checkout.check_text(LocatorsForCheckout.TITLE_ON_PAGE).lower(), f'Ожидали заголовок про оформление, получили: "{checkout.check_text(LocatorsForCheckout.TITLE_ON_PAGE).lower()}"'
+    assert checkout.is_visible_element(LocatorsForCheckout.BLOCK_POKUPATEL), 'Блока "Покупатель" на странице нет'
+    assert checkout.is_visible_element(LocatorsForCheckout.BLOCK_DOSTAVKA), 'Блока "Способ доставки" на странице нет'
+    assert checkout.is_visible_element(LocatorsForCheckout.BLOCK_ITOGO), 'Блока "Итого" на странице нет'
 
     #   2. Поверки таба "Физическое лицо":
-    assert checkout.is_visible_element(LocatorsForCheckout.INPUT_ENTER_FIO_1), \
-        'Поля "ФИО" на странице нет'
-    assert checkout.is_visible_element(LocatorsForCheckout.INPUT_ENTER_EMAIL_1), \
-        'Поля "E-mail" на странице нет'
-    assert checkout.is_visible_element(LocatorsForCheckout.INPUT_ENTER_PHONE_1), \
-        'Поля "Телефон" на странице нет'
-    assert checkout.is_visible_element(LocatorsForCheckout.BTN_PRODOL_1), \
-        'Кнопки "Продолжить" на странице нет'
+    assert checkout.is_visible_element(LocatorsForCheckout.INPUT_ENTER_FIO_1), 'Поля "ФИО" на странице нет'
+    assert checkout.is_visible_element(LocatorsForCheckout.INPUT_ENTER_EMAIL_1),'Поля "E-mail" на странице нет'
+    assert checkout.is_visible_element(LocatorsForCheckout.INPUT_ENTER_PHONE_1), 'Поля "Телефон" на странице нет'
+    assert checkout.is_visible_element(LocatorsForCheckout.BTN_PRODOL_1), 'Кнопки "Продолжить" на странице нет'
 
     (
         checkout.wait_visible_element(LocatorsForCheckout.TAB_LEGAL)  # Жду перед кликом, когда таб "Юридическое лицо" станет видимым на странице оформления
@@ -74,24 +65,15 @@ def test_check_main_interface(browser):
         .wait_visible_element(LocatorsForCheckout.BTN_PRODOL_2)  # Жду полной прогрузке таба (когда в нём появится кнопка "Продолжить")
     )
     #   3. Поверки таба "Юридическое лицо":
-    assert checkout.is_visible_element(LocatorsForCheckout.INPUT_ENTER_COMPANY_NAME), \
-        'Поля "Название компании" на странице нет'
-    assert checkout.is_visible_element(LocatorsForCheckout.INPUT_ENTER_ADRESS_COMPANY), \
-        'Поля "Юридический адрес" на странице нет'
-    assert checkout.is_visible_element(LocatorsForCheckout.INPUT_ENTER_INN), \
-        'Поля "ИНН" на странице нет'
-    assert checkout.is_visible_element(LocatorsForCheckout.INPUT_ENTER_KPP), \
-        'Поля "КПП" на странице нет'
-    assert checkout.is_visible_element(LocatorsForCheckout.INPUT_ENTER_CONTACT_NAME), \
-        'Поля "Контактное лицо" на странице нет'
-    assert checkout.is_visible_element(LocatorsForCheckout.INPUT_ENTER_EMAIL_2), \
-        'Поля "E-mail" на странице нет'
-    assert checkout.is_visible_element(LocatorsForCheckout.INPUT_ENTER_PHONE_2), \
-        'Поля "Телефон" на странице нет'
-    assert checkout.is_visible_element(LocatorsForCheckout.INPUT_ENTER_OPERATOR_EDO), \
-        'Поля "Оператор ЭДО" на странице нет'
-    assert checkout.is_visible_element(LocatorsForCheckout.BTN_PRODOL_2), \
-        'Кнопки "Продолжить" на странице нет'
+    assert checkout.is_visible_element(LocatorsForCheckout.INPUT_ENTER_COMPANY_NAME), 'Поля "Название компании" на странице нет'
+    assert checkout.is_visible_element(LocatorsForCheckout.INPUT_ENTER_ADRESS_COMPANY), 'Поля "Юридический адрес" на странице нет'
+    assert checkout.is_visible_element(LocatorsForCheckout.INPUT_ENTER_INN), 'Поля "ИНН" на странице нет'
+    assert checkout.is_visible_element(LocatorsForCheckout.INPUT_ENTER_KPP), 'Поля "КПП" на странице нет'
+    assert checkout.is_visible_element(LocatorsForCheckout.INPUT_ENTER_CONTACT_NAME), 'Поля "Контактное лицо" на странице нет'
+    assert checkout.is_visible_element(LocatorsForCheckout.INPUT_ENTER_EMAIL_2), 'Поля "E-mail" на странице нет'
+    assert checkout.is_visible_element(LocatorsForCheckout.INPUT_ENTER_PHONE_2), 'Поля "Телефон" на странице нет'
+    assert checkout.is_visible_element(LocatorsForCheckout.INPUT_ENTER_OPERATOR_EDO), 'Поля "Оператор ЭДО" на странице нет'
+    assert checkout.is_visible_element(LocatorsForCheckout.BTN_PRODOL_2), 'Кнопки "Продолжить" на странице нет'
 
     (
         checkout.wait_visible_element(LocatorsForCheckout.BTN_IZMENIT_1)  # Жду перед кликом, когда кнопка "Изменить" в блоке "Способ доставки" станет видимой
@@ -230,7 +212,6 @@ def test_successful_checkout_data_entry_legal_person(browser, company_name, adre
         .wait_visible_element(LocatorsForCheckout.BTN_PRODOL_3)  # Жду появления кнопки "Продолжить" в блоке "Способ доставки > Доставка..."
         .click_element(LocatorsForCheckout.RADIO_SAMOVYVOZ)  # Прожимаю радиокнопку "Самовывоз" (чтобы в блоке "Способ доставки" появились радиокнопки)
         .wait_visible_element(LocatorsForCheckout.BTN_PRODOL_4)  # Жду появления кнопки "Продолжить" в блоке "Способ доставки > Самовывоз..."
-        .enter_text(LocatorsForCheckout.INPUT_ENTER_COMMENT_2, comment)
         .enter_text(LocatorsForCheckout.INPUT_ENTER_COMPANY_NAME, company_name)
         .enter_text(LocatorsForCheckout.INPUT_ENTER_ADRESS_COMPANY, adress)
         .enter_text(LocatorsForCheckout.INPUT_ENTER_INN, inn)
@@ -239,6 +220,7 @@ def test_successful_checkout_data_entry_legal_person(browser, company_name, adre
         .enter_text(LocatorsForCheckout.INPUT_ENTER_EMAIL_2, email)
         .enter_text(LocatorsForCheckout.INPUT_ENTER_PHONE_2, phone)
         .enter_text(LocatorsForCheckout.INPUT_ENTER_OPERATOR_EDO, edo)
+        .enter_text(LocatorsForCheckout.INPUT_ENTER_COMMENT_2, comment)
     )
     assert checkout.is_field_filled(LocatorsForCheckout.INPUT_ENTER_COMPANY_NAME), 'Поле Название компании осталось пустым после ввода!'
     assert checkout.is_field_filled(LocatorsForCheckout.INPUT_ENTER_ADRESS_COMPANY), 'Поле Юридический адрес осталось пустым после ввода!'
@@ -254,7 +236,7 @@ def test_successful_checkout_data_entry_legal_person(browser, company_name, adre
 @allure.feature('Корзина > Оформление заказа')
 @allure.story('Проверка отображения ошибок на табах "Покупатель: Физическое лицо + Способ доставки: Доставка транспортной компанией или Озон Доставкой + Ошибки блока "Итого""')
 @pytest.mark.smoke
-def test_check_error_messages_2(browser):
+def test_check_all_error_messages_1(browser):
     """
         Проверка отображения ошибок на странице таба: "Покупатель: Физическое лицо + Способ доставки: Доставка транспортной компанией или Озон Доставкой"
     """
@@ -282,37 +264,27 @@ def test_check_error_messages_2(browser):
     )
 
     #    Ошибки в блоке "Покупатель": (алерт: один алерт с 3 ошибками на разных строках (в HTML так: ошибка_1 <br> ошибка_2 <br> ошибка_3))
-    assert 'оле "ф.и.о." обязатель' in checkout.check_text(LocatorsForCheckout.ERROR_ALERT_1).lower(), \
-        f'Ожидали ошибку про ...оле "ф.и.о." обязатель..., получили: "{checkout.check_text(LocatorsForCheckout.ERROR_ALERT_1).lower()}"'
-    assert 'оле "e-mail" обязатель' in checkout.check_text(LocatorsForCheckout.ERROR_ALERT_1).lower(), \
-        f'Ожидали ошибку про ...оле "e-mail" обязатель..., получили: "{checkout.check_text(LocatorsForCheckout.ERROR_ALERT_1).lower()}"'
-    assert 'оле "телефон" обязатель' in checkout.check_text(LocatorsForCheckout.ERROR_ALERT_1).lower(), \
-        f'Ожидали ошибку про ...оле "телефон" обязатель..., получили: "{checkout.check_text(LocatorsForCheckout.ERROR_ALERT_1).lower()}"'
+    assert 'оле "ф.и.о." обязатель' in checkout.check_text(LocatorsForCheckout.ERROR_ALERT_1).lower(), f'Ожидали ошибку про ...оле "ф.и.о." обязатель..., получили: "{checkout.check_text(LocatorsForCheckout.ERROR_ALERT_1).lower()}"'
+    assert 'оле "e-mail" обязатель' in checkout.check_text(LocatorsForCheckout.ERROR_ALERT_1).lower(), f'Ожидали ошибку про ...оле "e-mail" обязатель..., получили: "{checkout.check_text(LocatorsForCheckout.ERROR_ALERT_1).lower()}"'
+    assert 'оле "телефон" обязатель' in checkout.check_text(LocatorsForCheckout.ERROR_ALERT_1).lower(), f'Ожидали ошибку про ...оле "телефон" обязатель..., получили: "{checkout.check_text(LocatorsForCheckout.ERROR_ALERT_1).lower()}"'
     #    Ошибки в блоке "Покупатель": (ошибки под инпутами)
-    assert 'оле "ф.и.о." обязатель' in checkout.check_text(LocatorsForCheckout.ERROR_MSG_UNDER_FIO_INPUT).lower(), \
-        f'Ожидали ошибку про ...оле "ф.и.о." обязатель..., получили: "{checkout.check_text(LocatorsForCheckout.ERROR_MSG_UNDER_FIO_INPUT).lower()}"'
-    assert 'оле "e-mail" обязатель' in checkout.check_text(LocatorsForCheckout.ERROR_MSG_UNDER_EMAIL_INPUT).lower(), \
-        f'Ожидали ошибку про ...оле "e-mail" обязатель..., получили: "{checkout.check_text(LocatorsForCheckout.ERROR_MSG_UNDER_EMAIL_INPUT).lower()}"'
-    assert 'оле "телефон" обязатель' in checkout.check_text(LocatorsForCheckout.ERROR_MSG_UNDER_PHONE_INPUT).lower(), \
-        f'Ожидали ошибку про ...оле "телефон" обязатель..., получили: "{checkout.check_text(LocatorsForCheckout.ERROR_MSG_UNDER_PHONE_INPUT).lower()}"'
+    assert 'оле "ф.и.о." обязатель' in checkout.check_text(LocatorsForCheckout.ERROR_MSG_UNDER_FIO_INPUT).lower(), f'Ожидали ошибку про ...оле "ф.и.о." обязатель..., получили: "{checkout.check_text(LocatorsForCheckout.ERROR_MSG_UNDER_FIO_INPUT).lower()}"'
+    assert 'оле "e-mail" обязатель' in checkout.check_text(LocatorsForCheckout.ERROR_MSG_UNDER_EMAIL_INPUT).lower(), f'Ожидали ошибку про ...оле "e-mail" обязатель..., получили: "{checkout.check_text(LocatorsForCheckout.ERROR_MSG_UNDER_EMAIL_INPUT).lower()}"'
+    assert 'оле "телефон" обязатель' in checkout.check_text(LocatorsForCheckout.ERROR_MSG_UNDER_PHONE_INPUT).lower(), f'Ожидали ошибку про ...оле "телефон" обязатель..., получили: "{checkout.check_text(LocatorsForCheckout.ERROR_MSG_UNDER_PHONE_INPUT).lower()}"'
 
     #    Ошибки в блоке "Способ доставки": (ошибки под инпутами)
-    assert 'оле "индекс" обязатель' in checkout.check_text(LocatorsForCheckout.ERROR_ALERT_2).lower(), \
-        f'Ожидали ошибку про ...оле "индекс" обязатель..., получили: "{checkout.check_text(LocatorsForCheckout.ERROR_ALERT_2).lower()}"'
-    assert 'оле "индекс" обязатель' in checkout.check_text(LocatorsForCheckout.ERROR_MSG_UNDER_INPUT_INDEX).lower(), \
-        f'Ожидали ошибку про ...оле "индекс" обязатель..., получили: "{checkout.check_text(LocatorsForCheckout.ERROR_MSG_UNDER_INPUT_INDEX).lower()}"'
+    assert 'оле "индекс" обязатель' in checkout.check_text(LocatorsForCheckout.ERROR_ALERT_2).lower(), f'Ожидали ошибку про ...оле "индекс" обязатель..., получили: "{checkout.check_text(LocatorsForCheckout.ERROR_ALERT_2).lower()}"'
+    assert 'оле "индекс" обязатель' in checkout.check_text(LocatorsForCheckout.ERROR_MSG_UNDER_INPUT_INDEX).lower(), f'Ожидали ошибку про ...оле "индекс" обязатель..., получили: "{checkout.check_text(LocatorsForCheckout.ERROR_MSG_UNDER_INPUT_INDEX).lower()}"'
 
     #    Ошибки в блоке "Итого": (алерт)
-    assert 'огласитесь с услов' in checkout.check_text(LocatorsForCheckout.ERROR_MSG_UNDER_CHECKBOX_1).lower(), \
-        f'Ожидали ошибку про ...огласитесь с услов..., получили: "{checkout.check_text(LocatorsForCheckout.ERROR_MSG_UNDER_CHECKBOX_1).lower()}"'
-    assert 'огласитесь с услов' in checkout.check_text(LocatorsForCheckout.ERROR_MSG_UNDER_CHECKBOX_2).lower(), \
-        f'Ожидали ошибку про ...огласитесь с услов..., получили: "{checkout.check_text(LocatorsForCheckout.ERROR_MSG_UNDER_CHECKBOX_2).lower()}"'
+    assert 'огласитесь с услов' in checkout.check_text(LocatorsForCheckout.ERROR_MSG_UNDER_CHECKBOX_1).lower(), f'Ожидали ошибку про ...огласитесь с услов..., получили: "{checkout.check_text(LocatorsForCheckout.ERROR_MSG_UNDER_CHECKBOX_1).lower()}"'
+    assert 'огласитесь с услов' in checkout.check_text(LocatorsForCheckout.ERROR_MSG_UNDER_CHECKBOX_2).lower(), f'Ожидали ошибку про ...огласитесь с услов..., получили: "{checkout.check_text(LocatorsForCheckout.ERROR_MSG_UNDER_CHECKBOX_2).lower()}"'
 
 
 @allure.feature('Корзина > Оформление заказа')
 @allure.story('Проверка ошибок на табах "Покупатель: Юридическое лицо + Способ доставки: Самовывоз"')
 @pytest.mark.smoke
-def test_check_error_messages_2(browser):
+def test_check_all_error_messages_2(browser):
     """
         Проверка отображения ошибок на странице таба: "Покупатель: Юридическое лицо + Способ доставки: Самовывоз"
     """
@@ -342,16 +314,105 @@ def test_check_error_messages_2(browser):
     )
 
     #    Ошибки в блоке "Покупатель": (алерт: один алерт с 3 ошибками на разных строках (в HTML так: ошибка_1 <br> ошибка_2 <br> ошибка_3))
-    assert 'оле "название компании" обязатель' in checkout.check_text(LocatorsForCheckout.ERROR_ALERT_1).lower(), \
-        f'Ожидали ошибку про ...оле "название компании" обязатель..., получили: "{checkout.check_text(LocatorsForCheckout.ERROR_ALERT_1).lower()}"'
-    assert 'оле "контактное лицо" обязатель' in checkout.check_text(LocatorsForCheckout.ERROR_ALERT_1).lower(), \
-        f'Ожидали ошибку про ...оле "контактное лицо" обязатель..., получили: "{checkout.check_text(LocatorsForCheckout.ERROR_ALERT_1).lower()}"'
-    assert 'оле "e-mail" обязатель' in checkout.check_text(LocatorsForCheckout.ERROR_ALERT_1).lower(), \
-        f'Ожидали ошибку про ...оле "e-mail" обязатель..., получили: "{checkout.check_text(LocatorsForCheckout.ERROR_ALERT_1).lower()}"'
+    assert 'оле "название компании" обязатель' in checkout.check_text(LocatorsForCheckout.ERROR_ALERT_1).lower(), f'Ожидали ошибку про ...оле "название компании" обязатель..., получили: "{checkout.check_text(LocatorsForCheckout.ERROR_ALERT_1).lower()}"'
+    assert 'оле "контактное лицо" обязатель' in checkout.check_text(LocatorsForCheckout.ERROR_ALERT_1).lower(), f'Ожидали ошибку про ...оле "контактное лицо" обязатель..., получили: "{checkout.check_text(LocatorsForCheckout.ERROR_ALERT_1).lower()}"'
+    assert 'оле "e-mail" обязатель' in checkout.check_text(LocatorsForCheckout.ERROR_ALERT_1).lower(), f'Ожидали ошибку про ...оле "e-mail" обязатель..., получили: "{checkout.check_text(LocatorsForCheckout.ERROR_ALERT_1).lower()}"'
     #    Ошибки в блоке "Покупатель": (ошибки под инпутами)
-    assert 'оле "название компании" обязатель' in checkout.check_text(LocatorsForCheckout.ERROR_MSG_UNDER_INPUT_ENTER_ADRESS_COMPANY).lower(), \
-        f'Ожидали ошибку про ...оле "название компании" обязатель..., получили: "{checkout.check_text(LocatorsForCheckout.ERROR_MSG_UNDER_INPUT_ENTER_ADRESS_COMPANY).lower()}"'
-    assert 'оле "контактное лицо" обязатель' in checkout.check_text(LocatorsForCheckout.ERROR_MSG_UNDER_INPUT_ENTER_CONTACT_NAME).lower(), \
-        f'Ожидали ошибку про ...оле "контактное лицо" обязатель..., получили: "{checkout.check_text(LocatorsForCheckout.ERROR_MSG_UNDER_INPUT_ENTER_CONTACT_NAME).lower()}"'
-    assert 'оле "e-mail" обязатель' in checkout.check_text(LocatorsForCheckout.ERROR_MSG_UNDER_INPUT_ENTER_EMAIL_2).lower(), \
-        f'Ожидали ошибку про ...оле "e-mail" обязатель..., получили: "{checkout.check_text(LocatorsForCheckout.ERROR_MSG_UNDER_INPUT_ENTER_EMAIL_2).lower()}"'
+    assert 'оле "название компании" обязатель' in checkout.check_text(LocatorsForCheckout.ERROR_MSG_UNDER_INPUT_ENTER_NAME_COMPANY).lower(), f'Ожидали ошибку про ...оле "название компании" обязатель..., получили: "{checkout.check_text(LocatorsForCheckout.ERROR_MSG_UNDER_INPUT_ENTER_ADRESS_COMPANY).lower()}"'
+    assert 'оле "контактное лицо" обязатель' in checkout.check_text(LocatorsForCheckout.ERROR_MSG_UNDER_INPUT_ENTER_CONTACT_NAME).lower(), f'Ожидали ошибку про ...оле "контактное лицо" обязатель..., получили: "{checkout.check_text(LocatorsForCheckout.ERROR_MSG_UNDER_INPUT_ENTER_CONTACT_NAME).lower()}"'
+    assert 'оле "e-mail" обязатель' in checkout.check_text(LocatorsForCheckout.ERROR_MSG_UNDER_INPUT_ENTER_EMAIL_2).lower(), f'Ожидали ошибку про ...оле "e-mail" обязатель..., получили: "{checkout.check_text(LocatorsForCheckout.ERROR_MSG_UNDER_INPUT_ENTER_EMAIL_2).lower()}"'
+
+
+@allure.feature('Корзина > Оформление заказа')
+@allure.story('Проверка уникальных ошибок в поле "Телефон"')
+@pytest.mark.parametrize(
+    'phone, expected_error_text',
+    [
+        ('92947929479294', 'неверный номер'),  # Неверный номер
+        ('9999999999999', 'неверный код страны'),  # Неверный код страны
+        ('79294', 'номер слишком короткий'),  # Номер слишком короткий
+        ('1 514-124-124141', 'номер слишком длинный')  # Номер слишком длинный
+    ]
+)
+@pytest.mark.smoke
+def test_check_uniq_errors_phone_field(browser, phone, expected_error_text):
+    """ Проверить, что при вводе некорректного номера под полем "Телефон" отображаются ошибки: "Неверный номер, Неверный код страны, Номер слишком короткий/длинный" """
+    listing = ListingPage(browser)
+    cart = Basket(browser)
+    checkout = CheckoutPage(browser)
+
+    (
+        listing.open_page_category_with_sorting_filters()  # Предварительный шаг: Переходим на страницу с товарами
+        .product_card.click_button_add_cart_in_basket()  # Предварительный шаг: Добавляем товар в корзину
+    )
+
+    (
+        cart.open_basket_page()  # Предварительный шаг: Переходим в корзину
+        .click_element(LocatorsForCart.BUTTON_OFORMLENIE)  # Предварительный шаг: Прожимаем кнопку "Перейти к оформлению"
+    )
+    #    1) Проверка ошибок в поле "Телефон" блока "Физическое лицо":
+    (
+        checkout.wait_visible_element(LocatorsForCheckout.BTN_PRODOL_1)  # Жду полной загрузки блока: когда в неём появится кнопка "Продолжить"
+        .enter_text(LocatorsForCheckout.INPUT_ENTER_PHONE_1, phone)
+        .click_element(LocatorsForCheckout.BTN_PRODOL_1)  # Кликаю по кнопки "Продолжить", чтобы под полем появилось сообщение об ошибке
+    )
+
+    fact_error_msg_in_personal_block = checkout.check_text(LocatorsForCheckout.ERROR_MSG_UNDER_PHONE_INPUT)
+    assert expected_error_text in fact_error_msg_in_personal_block.lower(), f'Под полем "Телефон" ожидали ошибку "{expected_error_text}", получили: "{fact_error_msg_in_personal_block}"'
+    #    2) Проверка ошибок в поле "Телефон" блока "Юридическое лицо":
+    (
+        checkout.click_element(LocatorsForCheckout.TAB_LEGAL)  # Переключаюсь на таб "Юридическое лицо"
+        .wait_visible_element(LocatorsForCheckout.BTN_PRODOL_2)  # Жду полной загрузки блока: когда в нём появится кнопка "Продолжить"
+        .enter_text(LocatorsForCheckout.INPUT_ENTER_PHONE_2, phone)
+        .click_element(LocatorsForCheckout.BTN_PRODOL_2)  # Кликаю по кнопки "Продолжить", чтобы под полем появилось сообщение об ошибке
+    )
+    fact_error_msg_in_legal_block = checkout.check_text(LocatorsForCheckout.ERROR_MSG_UNDER_INPUT_ENTER_PHONE_2)
+    assert expected_error_text in fact_error_msg_in_legal_block.lower(), f'Под полем "Телефон" ожидали ошибку "{expected_error_text}", получили: "{fact_error_msg_in_legal_block}"'
+
+
+@allure.feature('Корзина > Оформление заказа')
+@allure.story('Проверка уникальных ошибок в поле "E-mail"')  # там сейчас одна только != "Поле пустое"
+@pytest.mark.parametrize(
+    'email, expected_error_text',
+    [
+        ('@gmail', 'введен неверный e-mail')  # Введен неверный e-mail
+    ]
+)
+@pytest.mark.smoke
+def test_check_uniq_errors_email_field(browser, email, expected_error_text):
+    """ Проверить, что при вводе некорректного номера под полем "E-mail" отображаются ошибки: "Введен неверный e-mail" """
+    listing = ListingPage(browser)
+    cart = Basket(browser)
+    checkout = CheckoutPage(browser)
+
+    (
+        listing.open_page_category_with_sorting_filters()  # Предварительный шаг: Переходим на страницу с товарами
+        .product_card.click_button_add_cart_in_basket()  # Предварительный шаг: Добавляем товар в корзину
+    )
+
+    (
+        cart.open_basket_page()  # Предварительный шаг: Переходим в корзину
+        .click_element(LocatorsForCart.BUTTON_OFORMLENIE)  # Предварительный шаг: Прожимаем кнопку "Перейти к оформлению"
+    )
+
+    #    1) Проверка ошибок в поле "E-mail" блока "Физическое лицо":
+    (
+        checkout.wait_visible_element(LocatorsForCheckout.BTN_PRODOL_1)  # Жду полной загрузки блока: когда в неём появится кнопка "Продолжить"
+        .enter_text(LocatorsForCheckout.INPUT_ENTER_EMAIL_1, email)
+        .enter_text(LocatorsForCheckout.INPUT_ENTER_FIO_1, 'Тест >>>')  ### ВОЗМОЖНО НАДО СДЕЛАТЬ КАКОЙ-НИБУДЬ МИСКЛИК, т.к. по клику "Продолжить, Изменить" ошибка под полем на секунду появляется и исчезает
+    )
+
+    fact_error_msg_in_personal_block = checkout.check_text(LocatorsForCheckout.ERROR_MSG_UNDER_EMAIL_INPUT)
+    assert expected_error_text in fact_error_msg_in_personal_block.lower(), f'Под полем "Телефон" ожидали ошибку "{expected_error_text}", получили: "{fact_error_msg_in_personal_block}"'
+
+    #    2) Проверка ошибок в поле "Телефон" блока "Юридическое лицо":
+    (
+        checkout.click_element(LocatorsForCheckout.TAB_LEGAL)  # Переключаюсь на таб "Юридическое лицо"
+        .wait_visible_element(LocatorsForCheckout.BTN_PRODOL_2)  # Жду полной загрузки блока: когда в нём появится кнопка "Продолжить"
+        .enter_text(LocatorsForCheckout.INPUT_ENTER_EMAIL_2, email)
+        .enter_text(LocatorsForCheckout.INPUT_ENTER_CONTACT_NAME, 'Тест >>>')  ### ВОЗМОЖНО НАДО СДЕЛАТЬ КАКОЙ-НИБУДЬ МИСКЛИК, т.к. по клику "Продолжить, Изменить" ошибка под полем на секунду появляется и исчезает
+    )
+    fact_error_msg_in_legal_block = checkout.check_text(LocatorsForCheckout.ERROR_MSG_UNDER_INPUT_ENTER_EMAIL_2)
+    assert expected_error_text in fact_error_msg_in_legal_block.lower(), f'Под полем "Телефон" ожидали ошибку "{expected_error_text}", получили: "{fact_error_msg_in_legal_block}"'
+# Телефон: Неверный номер (92947929479294), Неверный код страны (9999999999999),Номер слишком короткий (79294), Номер слишком длинный (1 514-124-124141)
+# Е-мэйл: Введен неверный e-mail (@gmail)
