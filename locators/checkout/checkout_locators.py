@@ -70,7 +70,6 @@ class LocatorsForCheckout:
     # ОФОРМЛЕНИЕ ЗАКАЗА > БЛОК "ИТОГО"
     # ==================================================================================================================
     INPUT_ENTER_PROMOCODE = (By.CSS_SELECTOR, 'div#bx-soa-total div.bx-soa-coupon input.form-control')  # Блок "Итого" > Поле "Введите промокод или сертификат"
-    ### ПРИМЕНЕНИЕ ПРОМОКОДА МОЖНО ПРОВЕРИТЬ МИСКЛИКОМ ПОСЛЕ ВВОДА ###
     MSG_AFTER_ENTER_PROMOCODE = (By.XPATH, '(//span[contains(@class, "bx-soa-tooltip")]//span[text()="Не найден"])[2]')  # Блок "Итого" > Сообщение "Не найден" после ввода промика в поле "Введите промокод или сертификат"
     BTN_OFORM_ZAKAZ = (By.CSS_SELECTOR, 'div#bx-soa-total div.bx-soa-cart-total-button-container a.btn')  # Блок "Итого" > Кнопка "Оформить заказ"
     CHECKBOX_1 = (By.CSS_SELECTOR, 'div.bx-soa-cart-conditions label[for="licenses_order"]')  # Блок "Итого" > 1 чекбокс
@@ -80,5 +79,6 @@ class LocatorsForCheckout:
     CHECKBOX_3 = (By.CSS_SELECTOR, 'div.bx-soa-cart-conditions label[for="marketing_consent"]')  # Блок "Итого" > 3 чекбокс//div[contains(@class, "bx-soa-cart")]//label[contains(@for, "marketing_consent")]
     CHECKED_CHECKBOX_3 = (By.CSS_SELECTOR, 'div.bx-soa-cart-conditions input#marketing_consent')  # Блок "Итого" > "Квадратик" 3 чекбокса (для проверки флажка в нём)
 
+    MSG_AFTER_ENTER_INVALIDATE_PROMOCODE = (By.CSS_SELECTOR, 'div#bx-soa-total div.bx-soa-coupon span.tooltip-inner')  # Блок "Итого" > Поле "Введите промокод или сертификат" > Сообщение "Не найден" после ввода недействительного промика
     ERROR_MSG_UNDER_CHECKBOX_1 = (By.CSS_SELECTOR, 'div#bx-soa-total div.bx-soa-cart-conditions label[data-for="licenses_order"]')  # Блок "Итого" > 1 чекбокс > Ошибка под полем
     ERROR_MSG_UNDER_CHECKBOX_2 = (By.CSS_SELECTOR, 'div#bx-soa-total div.bx-soa-cart-conditions label[data-for="offer_order"]')  # Блок "Итого" > 2 чекбокс > Ошибка под полем

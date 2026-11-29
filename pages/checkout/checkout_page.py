@@ -2,7 +2,7 @@ import allure
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
-import time # Добавляем для микро-паузы анимации карусели
+from selenium.webdriver.common.keys import Keys
 
 from pages.base_page import BasePage
 from locators.main_page_locators import LocatorsForMainPage
@@ -45,6 +45,16 @@ class CheckoutPage(BasePage):
         """ Универсальный метод ввода данных в любое текстовое поле """
         WebDriverWait(self.driver, 10).until(EC.visibility_of_element_located(locator))
         self.type(locator, value)
+        return self
+
+    @allure.step('Нажатие клавиши Enter в поле {locator}')
+    def press_enter(self, locator):
+        """
+        Универсальный метод нажатия Enter после ввода данных.
+        Нужен для триггера AJAX-валидации (промокоды, поиск и т.д.).
+        """
+        element = self.find(locator)
+        element.send_keys(Keys.ENTER)
         return self
 
     @allure.step('Универсальный метод очистки поля')
