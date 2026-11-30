@@ -36,6 +36,13 @@ def pytest_addoption(parser):
 
 @pytest.fixture(scope="function")
 def browser(request):
+    """Запускает браузер ТОЛЬКО для UI-тестов."""
+
+    # Проверяем маркер ДО запуска драйвера
+    if request.node.get_closest_marker("api"):
+        yield None  # ВАЖНО: используем yield, а не return
+        return
+
     browser = request.config.getoption("--browser")
     headless = request.config.getoption("--headless").lower() == "true"
 
@@ -85,9 +92,14 @@ def pytest_runtest_makereport(item, call):
 
 
 @pytest.fixture(autouse=True)
-def clean_browser_state(browser):
-    """Автоматически очищает состояние браузера после каждого теста."""
+def clean_browser_state(browser, request):
+    """ Автоматически очищает состояние браузера после каждого UI-теста """
+
     yield  # Выполняем тест
+
+    # Проверяем, есть ли вообще браузер (для API-тестов его нет) + Пропускаем очистку для API-тестов
+    if request.node.get_closest_marker("api") or browser is None:
+        return
 
     # После теста:
     try:

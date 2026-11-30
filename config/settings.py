@@ -19,11 +19,13 @@ class Settings(BaseSettings):
         env_file_encoding="utf-8",
         extra="ignore",
     )
-
+    # UI
     base_url: str = Field(default="https://pfbereg.ru", alias="BASE_URL")
     browser: str = Field(default="chrome", alias="BROWSER")
     headless: bool = Field(default=False, alias="HEADLESS")    # вернуть Тру, если не хочу, чтоб браузер при прогоне открывался
     timeout: int = Field(default=20, alias="DEFAULT_TIMEOUT")
+    # API
+    api_base_url: str = Field(default="https://restful-booker.herokuapp.com", alias="API_BASE_URL")
 
     # пути
     logs_dir: Path = ROOT_DIR / "logs"
