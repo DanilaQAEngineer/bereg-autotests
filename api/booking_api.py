@@ -42,7 +42,7 @@ class BookingAPI(BaseAPI):
 
     @allure.step("Метод полного обновления бронирования {booking_id}")
     def full_update_booking(self, booking_id: int, token: str, data: dict) -> dict:
-        """PUT /booking/{id}: полное обновление бронирования """
+        """ PUT /booking/{id}: полное обновление бронирования """
         headers = {"Cookie": f"token={token}"}
         response = self.put(f"/booking/{booking_id}", json=data, headers=headers)
         assert response.status_code == 200, f"Ожидали 200, получили: {response.status_code}: {response.text}"  # Это ассерт на техническую корректность ответа («Запрос ушёл?», «Сервер ответил 200?», «Ответ вообще JSON?»)
