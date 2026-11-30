@@ -1,0 +1,21 @@
+# Запуск PostgreSQL
+
+
+# version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: bereg_test_db
+    environment:
+      POSTGRES_DB: bereg_test
+      POSTGRES_USER: test_user
+      POSTGRES_PASSWORD: test_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  pgdata:

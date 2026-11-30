@@ -1,13 +1,12 @@
 import allure
 import pytest
 
-
-from api.booking_api import BookingAPI
 from api.auth_api import AuthAPI
+from api.booking_api import BookingAPI
 
 
 @allure.feature("Booking API")
-@allure.story("Создание нового бронирования")
+@allure.story("Создание нового бронирования = POST: /booking")
 @pytest.mark.api
 def test_create_booking(booking_api):
     """ Проверить успешное создание бронирования """
@@ -24,7 +23,7 @@ def test_create_booking(booking_api):
         "additionalneeds": "WiFi"
     }
 
-    response = booking_api.create_booking(booking_data); print(response)
+    response = booking_api.create_booking(booking_data)#; print(response)
 
     # Проверяем структуру ответа
     assert "bookingid" in response, "В ответе нет bookingid"
@@ -41,7 +40,7 @@ def test_create_booking(booking_api):
 
 
 @allure.feature("Booking API")
-@allure.story("Получение бронирования по ID")
+@allure.story("Получение бронирования по ID = GET: /booking/{bookingId}")
 @pytest.mark.api
 def test_get_booking_by_id(booking_api):
     """ Проверить получение бронирования по существующему ID """
@@ -89,7 +88,7 @@ def test_get_booking_ids_with_filters(booking_api):
 
 
 @allure.feature("Booking API")
-@allure.story("Авторизация")
+@allure.story("Авторизация = POST: /auth")
 @pytest.mark.parametrize(
     'username, password',
     [

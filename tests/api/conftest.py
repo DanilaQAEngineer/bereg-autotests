@@ -5,13 +5,14 @@
 import pytest
 
 
+from config.settings import settings
 from api.booking_api import BookingAPI
 from api.auth_api import AuthAPI
 
 
 @pytest.fixture(scope="session")
 def booking_api():
-    """Фикстура для API бронирований."""
+    """ Фикстура для API бронирований """
     return BookingAPI()
 
 
@@ -23,7 +24,13 @@ def auth_api():
 
 @pytest.fixture(scope="function")
 def created_booking(booking_api):
-    """ Фикстура: создает тестовое бронирование и удаляет после теста """
+    """
+    Фикстура жизненного цикла бронирования:
+        1. Создаёт в боевой БД
+        2. Отдаёт ID и токен тесту
+        3. Удаляет из боевой БД после теста
+    """
+
     # Данные для создания
     booking_data = {
         "firstname": "Jim",
