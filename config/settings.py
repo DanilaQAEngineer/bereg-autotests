@@ -26,11 +26,6 @@ class Settings(BaseSettings):
     timeout: int = Field(default=20, alias="DEFAULT_TIMEOUT")
     # API
     api_base_url: str = Field(default="https://restful-booker.herokuapp.com", alias="API_BASE_URL")
-    # База данных
-    database_url: str = Field(
-        default="postgresql://test_user:test_password@localhost:5432/bereg_test",
-        alias="DATABASE_URL"
-    )
 
     # пути
     logs_dir: Path = ROOT_DIR / "logs"
