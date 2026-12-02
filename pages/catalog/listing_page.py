@@ -6,6 +6,7 @@ from pages.base_page import BasePage
 from pages.components.sort_panel import SortPanelComponent
 from pages.components.product_card import ProductCardComponent
 from pages.components.filter_panel import FilterPanelComponent
+
 from locators.catalog.listing_locators import LocatorsForListing
 
 

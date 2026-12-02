@@ -2,6 +2,7 @@
 
 
 from sqlalchemy import Column, Integer, String, Boolean, DateTime, func
+
 from db.database import Base
 
 

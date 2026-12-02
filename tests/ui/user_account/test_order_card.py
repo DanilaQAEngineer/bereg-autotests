@@ -1,8 +1,6 @@
 import pytest
 import allure
 
-
-from pages.catalog.listing_page import ListingPage
 from pages.user_account.account_page import AccountPage
 from pages.components.modals import ModalsComponent
 

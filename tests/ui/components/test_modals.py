@@ -1,14 +1,12 @@
-import time
-
 import allure
 import pytest
-from time import sleep
-
 
 from config.settings import settings
+
 from pages.components.header import HeaderComponents
 from pages.components.modals import ModalsComponent
 from pages.catalog.listing_page import ListingPage
+
 from locators.components.modals_locators import LocatorsForModals
 
 
@@ -73,7 +71,6 @@ def test_enter_data_in_inputs_callback_modal(browser, name, phone):
     (
         modals.enter_name(name)
         .enter_phone(phone)
-        #.click_captcha()
         .click_confidential_checkbox()
     )
 

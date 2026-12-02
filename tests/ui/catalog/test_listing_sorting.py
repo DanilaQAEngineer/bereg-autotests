@@ -16,9 +16,7 @@ def test_asc_sort_by_price(browser):
 
     page = ListingPage(browser)
 
-    (
-        page.open_page_category_with_sorting_filters()
-    )
+    page.open_page_category_with_sorting_filters()
 
     #    1. Проверяю, что на странице раздела есть карточки товаров:
     assert page.get_product_count() > 0, 'На странице раздела нет карточек товаров'
@@ -38,9 +36,7 @@ def test_desc_sort_by_price(browser):
 
     page = ListingPage(browser)
 
-    (
-        page.open_page_category_with_sorting_filters()
-    )
+    page.open_page_category_with_sorting_filters()
 
     #    1. Проверяю, что на странице раздела есть карточки товаров:
     assert page.get_product_count() > 0, 'На странице раздела нет карточек товаров'

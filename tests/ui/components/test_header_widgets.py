@@ -39,8 +39,7 @@ def test_compare_widget(browser):
     )
     #    Проверка 1: Появился ли счетчик
     assert listing.product_card.check_notification_after_added_in_compare(), 'Уведомления об успешности добавления товара в сравнение не появилось'
-    count = header.get_compare_counter_value()
-    print(f'\nВ иконке с количеством добавленных товаров виджета "В сравнении": {count}')
+    count = header.get_compare_counter_value()#; print(f'\nВ иконке с количеством добавленных товаров виджета "В сравнении": {count}')
     assert count != '', 'Иконка с количеством добавленных товаров в виджете сравнения отсутствует'
 
     #    Проверки 2,3: Появился ли дропдаун + Есть ли в нём карточка товара
@@ -49,22 +48,18 @@ def test_compare_widget(browser):
     assert header.compare_widget.check_card_in_widget(), 'В выпадающем списке нет товаров'
 
     #    Проверка 4: Происходит ли переход в карточку товара по клику на его название
-    url_before_click_title_card = browser.current_url
-    print(f'\nURL до клика по названию товара: {url_before_click_title_card}')
+    url_before_click_title_card = browser.current_url#; print(f'\nURL до клика по названию товара: {url_before_click_title_card}')
     header.compare_widget.click_title_card_in_dropdown()    # Кликаю по название товара
-    url_after_click_title_card = browser.current_url
-    print(f'\nURL до клика по названию товара: {url_after_click_title_card}')
+    url_after_click_title_card = browser.current_url#; print(f'\nURL до клика по названию товара: {url_after_click_title_card}')
     assert url_before_click_title_card != url_after_click_title_card, 'URL после перехода в карточку товара не изменился'
 
     #    Проверка_5: Открывается ли страница раздела "Главная–Каталог–Сравнение товаров" по клику кнопки "В сравнение"
-    url_before_click_button_in_compare = browser.current_url
-    print(f'\nURL до клика кнопки "В сравнение": {url_before_click_button_in_compare}')
+    url_before_click_button_in_compare = browser.current_url#; print(f'\nURL до клика кнопки "В сравнение": {url_before_click_button_in_compare}')
     (
         header.compare_widget.hover_icon()    # Повторно навожу курсор на виджет "В сравнении"
         .click_btn_in_widget()    # Кликаю кнопку "В сравнение"
     )
-    url_after_click_button_in_compare = browser.current_url
-    print(f'\nURL после клика кнопки "В сравнение": {url_after_click_button_in_compare}')
+    url_after_click_button_in_compare = browser.current_url#; print(f'\nURL после клика кнопки "В сравнение": {url_after_click_button_in_compare}')
     assert url_before_click_button_in_compare != url_after_click_button_in_compare, 'URL после клика кнопки "В сравнение" не изменился'
 
     #    Проверка_6: Удаляется ли товар из виджета "В сравнении"

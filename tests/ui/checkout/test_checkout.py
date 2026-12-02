@@ -5,6 +5,7 @@ import allure
 from pages.cart.cart_page import Basket
 from pages.checkout.checkout_page import CheckoutPage
 from pages.catalog.listing_page import ListingPage
+
 from locators.cart.cart_locators import LocatorsForCart
 from locators.checkout.checkout_locators import LocatorsForCheckout
 

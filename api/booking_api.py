@@ -1,7 +1,6 @@
 import allure
 import requests
 
-
 from api.base_api import BaseAPI
 
 

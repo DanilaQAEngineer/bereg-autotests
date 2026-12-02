@@ -82,10 +82,8 @@ def test_add_card_in_basket(browser):
 
     assert product.check_notification_after_added_card_in_basket(), 'Уведомление о добавлении товара в корзину отсутствует'
 
-    title_notification = product.check_title_in_notification()
-    #print(f'\nУведомление заголовка: {title_notification}')
+    title_notification = product.check_title_in_notification(); #print(f'\nУведомление заголовка: {title_notification}')
     assert title_notification != '', 'Заголовок в уведомлении отсутствует'
 
-    text_notification = product.check_name_card_in_notification()
-    #print(f'Содержание уведомления заголовка: {text_notification}')
+    text_notification = product.check_name_card_in_notification(); #print(f'Содержание уведомления заголовка: {text_notification}')
     assert text_notification == product.get_title_card(), 'Название в уведомлении не совпадает с заголовком карточки'

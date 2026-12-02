@@ -5,6 +5,7 @@ import allure
 from config.settings import settings
 from pages.user_account.account_page import AccountPage
 from pages.components.modals import ModalsComponent
+
 from locators.components.modals_locators import LocatorsForModals
 
 

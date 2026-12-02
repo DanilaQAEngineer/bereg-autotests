@@ -1,8 +1,8 @@
 import pytest
 import allure
 
-
 from pages.user_account.account_page import AccountPage
+
 from locators.user_account.account_locators import LocatorsForAccount
 
 

@@ -30,7 +30,7 @@ def test_add_first_product_to_compare(browser):
     assert page.product_card.check_notification_after_added_in_compare() > 0, 'Уведомление об успешности добавления товара в сравнение не появилось на странице'
 
     #    3. Проверяю счетчик
-    counter_value = header.get_compare_counter_value(); print(f'\nТоваров в сравнении:  {counter_value}')
+    counter_value = header.get_compare_counter_value()#; print(f'\nТоваров в сравнении:  {counter_value}')
     assert counter_value != "", 'Счетчик сравнения не появился в иконке "Сравнение" или он пуст'
     assert int(counter_value) > 0, f'Счетчик сравнения не увеличился, сейчас: {counter_value}'
 
@@ -59,7 +59,7 @@ def test_add_first_product_to_favorite(browser):
     assert page.product_card.check_notification_after_added_in_favorite() > 0, 'Уведомление об успешности добавления товара в избранное не появилось на странице'
 
     #    3. Проверяю счетчик
-    counter_value = header.get_favorite_counter_value(); print(f'\nТоваров в избранном:  {counter_value}')
+    counter_value = header.get_favorite_counter_value()#; print(f'\nТоваров в избранном:  {counter_value}')
     assert counter_value != "", 'Счетчик сравнения не появился в иконке "Избранное" или он пуст'
     assert int(counter_value) > 0, f'Счетчик избранного не увеличился, сейчас: {counter_value}'
 
@@ -88,6 +88,6 @@ def test_add_first_product_to_basket(browser):
     assert page.product_card.check_notification_after_added_in_basket() > 0, 'Уведомление об успешности добавления товара в корзину не появилось на странице'
 
     #    3. Проверяю счетчик
-    counter_value = header.get_basket_counter_value(); print(f'\nТоваров в корзине:  {counter_value}')
+    counter_value = header.get_basket_counter_value()#; print(f'\nТоваров в корзине:  {counter_value}')
     assert counter_value != "", 'Счетчик корзины не появился в иконке "Корзина" или он пуст'
     assert int(counter_value) > 0, f'Счетчик корзины не увеличился, сейчас: {counter_value}'
