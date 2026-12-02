@@ -7,7 +7,7 @@ class LocatorsForAuthModal:
     # ==================================================================================================================
     # МОДАЛКА "ВХОД В ЛИЧНЫЙ КАБИНЕТ" :
     # ==================================================================================================================
-    MODAL_VHOD_V_LK = (By.CSS_SELECTOR, 'div.form')  # Див с модалкой Вход в ЛК
+    MODAL_LOGIN = (By.CSS_SELECTOR, 'div.form')  # Див с модалкой Вход в ЛК
     TITLE_IN_AUTH_MODAL = (By.CSS_SELECTOR, 'div.form div.switcher-title')  # Заголовок "Вход в ЛК"
     INPUT_LOGIN = (By.CSS_SELECTOR, 'div.form input[name="USER_LOGIN"]')
     INPUT_PASSWORD = (By.CSS_SELECTOR, 'div.form input[name="USER_PASSWORD"]')
@@ -18,8 +18,8 @@ class LocatorsForAuthModal:
     BTN_LOGIN = (By.CSS_SELECTOR, 'div.form button[name="Login1"]')
     BTN_REGISTRATION = (By.CSS_SELECTOR, 'div.form a.auth__bottom-btn')
 
-    ERROR_MSG_LOGIN = (By.CSS_SELECTOR, 'div.form label#USER_LOGIN_POPUP_91popup-error')    # Ошибка под полем логина: "Заполните это поле!"
-    ERROR_MSG_PASSWORD = (By.CSS_SELECTOR, 'div.form label#USER_PASSWORD_POPUP_91popup-error')  # Ошибка под полем пароля: "Заполните это поле!"
+    ERROR_MSG_LOGIN = (By.XPATH, '(//div[contains(@class, "form-body")]//label[@class="error"])[1]')    # Ошибка под полем логина: "Заполните это поле!"
+    ERROR_MSG_PASSWORD = (By.XPATH, '(//div[contains(@class, "form-body")]//label[@class="error"])[2]')  # Ошибка под полем пароля: "Заполните это поле!"
     ERROR_NOTIFICATION = (By.CSS_SELECTOR, 'div.form div.alert-danger')  # Ошибка "Неверный логин или пароль." под заголовком (когда логинимся с недействительными данными)
 
     # ==================================================================================================================

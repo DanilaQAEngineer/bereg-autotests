@@ -55,11 +55,6 @@ class HeaderComponents(BasePage):
     # ==================================================================================================================
     # === ДЕЙСТВИЯ ===
     # ==================================================================================================================
-    @allure.step('Метод перехода на главную страницу')
-    def open_main_page(self):
-        self.open(settings.base_url)
-        return self
-
     @allure.step('Метод клика по элементу {locator} (через JS)')
     def click_element(self, locator):
         """ Универсальный метод клика по элементу через JS (чтобы игнорировать перекрытия (попапы, баннеры)) """
@@ -113,6 +108,13 @@ class HeaderComponents(BasePage):
         WebDriverWait(self.driver, 10).until(EC.visibility_of_element_located(locator))
         return self.get_text(locator)
 
+    @allure.step('Метод проверки заполнения инпут-полей ("в полях есть данные?")')
+    def is_field_filled(self, locator) -> bool:
+        """ Универсальная проверка любого input-поля на наличие в нём значения """
+        element = self.find(locator)
+        value = element.get_attribute('value')
+        return bool(value and value.strip())
+
     @allure.step('Метод проверки наличия карточек в результирующем списке (в выпадашке)')
     def get_search_results_count(self, locator) -> int:
         """Возвращает количество найденных элементов в выпадашке"""
@@ -121,12 +123,6 @@ class HeaderComponents(BasePage):
         #    2) Возвращаю длину полученного списка
         return len(self.find_all(locator))
 
-    @allure.step('Метод проверки заполнения инпут-полей ("в полях есть данные?")')
-    def is_field_filled(self, locator) -> bool:
-        """ Универсальная проверка любого input-поля на наличие в нём значения """
-        element = self.find(locator)
-        value = element.get_attribute('value')
-        return bool(value and value.strip())
 
     #    Методы работы с виджетами (иконки "Сравнение/Избранное/Корзина"): (подумать, как их упростить)
     # @allure.step('Метод получения количества товаров в сравнении')

@@ -121,8 +121,8 @@ def authorized_user(browser):
     browser.get(settings.base_url)
     header = HeaderComponents(browser)
     auth = AuthModalComponent(browser)
-    email = os.getenv('TEST_USER_EMAIL')
-    password = os.getenv('TEST_USER_PASSWORD')
+    email = settings.test_user_email
+    password = settings.test_user_password
 
     header.click_voity_button()
     (
