@@ -1,7 +1,6 @@
 import pytest
 import allure
 
-
 from pages.cart.cart_page import Basket
 from pages.checkout.checkout_page import CheckoutPage
 from pages.catalog.listing_page import ListingPage

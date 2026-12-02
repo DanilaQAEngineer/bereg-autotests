@@ -52,102 +52,103 @@ class HeaderComponents(BasePage):
             remove_btn=LocatorsForWidgets.BTN_REMOVE_FIRST_CARD_IN_BASKET
         )
 
-
+    # ==================================================================================================================
+    # === ДЕЙСТВИЯ ===
+    # ==================================================================================================================
     @allure.step('Метод перехода на главную страницу')
     def open_main_page(self):
         self.open(settings.base_url)
         return self
 
-    @allure.step('Метод закрытия модалки подтверждения города')
-    def close_modal_verifid_city(self):
-        self.click(LocatorsForHeader.CLOSE_MODAL_VERIFID_CITY)
+    @allure.step('Метод клика по элементу {locator} (через JS)')
+    def click_element(self, locator):
+        """ Универсальный метод клика по элементу через JS (чтобы игнорировать перекрытия (попапы, баннеры)) """
+        WebDriverWait(self.driver, 10).until(EC.element_to_be_clickable(locator))
+        element = self.find(locator)
+        self.driver.execute_script("arguments[0].click();", element)  # Клик через JS, чтобы игнорировать перекрытия (попапы, баннеры)
         return self
 
-    @allure.step('Метод клика по лого в хедере')
-    def click_logo(self):
-        self.click(LocatorsForHeader.LOGO)
+    @allure.step('Метод ввод текста "{value}" в поле {locator}')
+    def enter_text(self, locator, value: str) -> "HeaderComponents":
+        """ Универсальный метод ввода данных в любое текстовое поле """
+        WebDriverWait(self.driver, 10).until(EC.visibility_of_element_located(locator))
+        self.type(locator, value)
         return self
 
-    @allure.step('Метод клика по кнопке выбора города + Открытия модалки выбора города')
-    def open_city_modal(self):
-        self.click(LocatorsForHeader.CITY_BUTTON)
-        # Жду появления модалки выбора города
-        self.find(LocatorsForHeader.CITY_MODAL)
-        return self
-
-    @allure.step('Метод открытия выпадающего меню "Номер телефона" в хедере')
-    def hover_phone(self):
+    @allure.step('Метод расткрытия выпадающего меню_списка (ховер)')
+    def hover(self):
         # Selenium не имеет встроенного hover, поэтому для наведения курсора на номер телефона (чтоб появилась выпадашка) используем ActionChains
         element = self.find(LocatorsForHeader.PHONE_ICON)
         ActionChains(self.driver).move_to_element(element).perform()
         return self
 
-    @allure.step('Метод проверки наличия кнопки в выпадающем меню "Номер телефона"')
-    def is_call_request_visible(self) -> bool:
-        return self.is_visible(LocatorsForHeader.BTN_CALL_ME)
-
-    @allure.step('Метод клика по кнопке "Заказать звонок"')
-    def click_call_request(self):
-        self.click(LocatorsForHeader.BTN_CALL_ME)
+    @allure.step('Универсальный метод очистки поля')
+    def clear_field(self, locator):
+        """ Универсальный метод удаления значений из инпут-полей """
+        WebDriverWait(self.driver, 10).until(EC.visibility_of_element_located(locator))
+        self.find(locator).clear()
         return self
 
-    #                                    Методы работы с поиском в хедере:
-
-    @allure.step('Метод ввода запроса в поисковую строку в хедере: {query}')
-    def search_input(self, query: str):
-        self.type(LocatorsForHeader.SEARCH_INPUT, query)
-        #    Жду, когда JS отрисует выпадашку с результатами поиска
-        self.find(LocatorsForHeader.SEARCH_DROPDOWN)
+    # ==================================================================================================================
+    # === ПРОВЕРКИ ===
+    # ==================================================================================================================
+    @allure.step('Метод ожидания видимости элемента {locator}')
+    def wait_visible_element(self, locator, timeout=10):
+        """
+        Ждет, пока элемент станет видимым на странице (метод нужен для того, чтобы искать какой-то элемент перед действием (замена time.sleep))
+        (ставлю его перед прогрузкой какого-то элемента на странице)
+        """
+        WebDriverWait(self.driver, timeout).until(EC.visibility_of_element_located(locator))
         return self
 
-    @allure.step('Метод проверки появления выпадающего списка с результатами поиска')
-    def is_search_dropdown_result_visible(self) -> bool:
-        return self.is_visible(LocatorsForHeader.SEARCH_DROPDOWN)
+    @allure.step('Метод проверки_наличия_отображения элемента на странице')
+    def is_visible_element(self, locator) -> bool:
+        """ Универсальный метод проверки_наличия_отображения элемента на странице """
+        WebDriverWait(self.driver, 10).until(EC.visibility_of_element_located(locator))
+        return self.is_visible(locator)
+
+    @allure.step('Метод получения текста')
+    def check_text(self, locator) -> str:
+        """ Универсальный метод проверки текста заголовков или ошибок под полями """
+        WebDriverWait(self.driver, 10).until(EC.visibility_of_element_located(locator))
+        return self.get_text(locator)
 
     @allure.step('Метод проверки наличия карточек в результирующем списке (в выпадашке)')
-    def get_search_results_count(self) -> int:
+    def get_search_results_count(self, locator) -> int:
         """Возвращает количество найденных элементов в выпадашке"""
         #    1) Жду, когда хотя бы один элемент появится в списке (на случай долгой загрузки)
-        self.find(LocatorsForHeader.SEARCH_RESULT_ITEMS)
+        self.find(locator)
         #    2) Возвращаю длину полученного списка
-        return len(self.find_all(LocatorsForHeader.SEARCH_RESULT_ITEMS))
+        return len(self.find_all(locator))
 
-    @allure.step('Метод проверки значения в поисковой строке (что она не пустая)')
-    def get_search_input_value(self) -> str:
-        return self.find(LocatorsForHeader.SEARCH_INPUT).get_attribute("value")
+    @allure.step('Метод проверки заполнения инпут-полей ("в полях есть данные?")')
+    def is_field_filled(self, locator) -> bool:
+        """ Универсальная проверка любого input-поля на наличие в нём значения """
+        element = self.find(locator)
+        value = element.get_attribute('value')
+        return bool(value and value.strip())
 
-    @allure.step('Метод клика по кнопке поиска (лупа)')
-    def click_button_search(self):
-        self.click(LocatorsForHeader.SEARCH_BUTTON)
-        return self
+    #    Методы работы с виджетами (иконки "Сравнение/Избранное/Корзина"): (подумать, как их упростить)
+    # @allure.step('Метод получения количества товаров в сравнении')
+    # def get_compare_counter_value(self, expected_value: str = '1', timeout: int = 10) -> str:
+    #     # Значение '1' здесь только для удобства, можно передать любое другое значение
+    #     WebDriverWait(self.driver, 10).until(EC.text_to_be_present_in_element(LocatorsForHeader.COMPARE_COUNTER, expected_value))  # Жду, когда там появится хотя бы 1
+    #     return self.get_text(LocatorsForHeader.COMPARE_COUNTER)
+    #
+    # @allure.step('Метод получения количества товаров в избранном')
+    # def get_favorite_counter_value(self, expected_value: str = '1', timeout: int = 10) -> str:
+    #     # Значение '1' здесь только для удобства, можно передать любое другое значение
+    #     WebDriverWait(self.driver, 10).until(EC.text_to_be_present_in_element(LocatorsForHeader.FAVORITE_COUNTER, expected_value))  # Жду, когда там появится хотя бы 1
+    #     return self.get_text(LocatorsForHeader.FAVORITE_COUNTER)
+    #
+    # @allure.step('Метод получения количества товаров в корзине')
+    # def get_basket_counter_value(self, expected_value: str = '1', timeout: int = 10) -> str:
+    #     # Значение '1' здесь только для удобства, можно передать любое другое значение
+    #     WebDriverWait(self.driver, 10).until(EC.text_to_be_present_in_element(LocatorsForHeader.BASKET_COUNTER, expected_value))  # Жду, когда там появится хотя бы 1
+    #     return self.get_text(LocatorsForHeader.BASKET_COUNTER)
 
-    @allure.step('Метод клика по кнопке "х" в поисковой строке (удаление запроса из поля поиска)')
-    def click_clear_button(self):
-        self.click(LocatorsForHeader.SEARCH_CLEAR_BTN)
-        return self
-
-    #                                    Методы работы с виджетами (иконки "Сравнение/Избранное/Корзина"):
-
-    @allure.step('Метод получения количества товаров в сравнении')
-    def get_compare_counter_value(self, expected_value: str = '1', timeout: int = 10) -> str:
+    @allure.step('Метод получения количества товаров в сравнении')  # ВОЗМОЖНО, ТАК НОРМ БУДЕТ
+    def get_counter_value_in_widget(self, locator, expected_value: str = '1', timeout: int = 10) -> str:
         # Значение '1' здесь только для удобства, можно передать любое другое значение
-        WebDriverWait(self.driver, 10).until(EC.text_to_be_present_in_element(LocatorsForHeader.COMPARE_COUNTER, expected_value))    # Жду, когда там появится хотя бы 1
-        return self.get_text(LocatorsForHeader.COMPARE_COUNTER)
-
-    @allure.step('Метод получения количества товаров в избранном')
-    def get_favorite_counter_value(self, expected_value: str = '1', timeout: int = 10) -> str:
-        # Значение '1' здесь только для удобства, можно передать любое другое значение
-        WebDriverWait(self.driver, 10).until(EC.text_to_be_present_in_element(LocatorsForHeader.FAVORITE_COUNTER, expected_value))    # Жду, когда там появится хотя бы 1
-        return self.get_text(LocatorsForHeader.FAVORITE_COUNTER)
-
-    @allure.step('Метод получения количества товаров в корзине')
-    def get_basket_counter_value(self, expected_value: str = '1', timeout: int = 10) -> str:
-        # Значение '1' здесь только для удобства, можно передать любое другое значение
-        WebDriverWait(self.driver, 10).until(EC.text_to_be_present_in_element(LocatorsForHeader.BASKET_COUNTER, expected_value))    # Жду, когда там появится хотя бы 1
-        return self.get_text(LocatorsForHeader.BASKET_COUNTER)
-
-    #                                    Методы для авторизации/регистрации на сайте:
-    @allure.step('Метод клика кнопки "Войти"')
-    def click_voity_button(self):
-        self.click(LocatorsForHeader.LK_WIDGET_ICON)
-        return self
+        WebDriverWait(self.driver, 10).until(EC.text_to_be_present_in_element(locator, expected_value))  # Жду, когда там появится хотя бы 1
+        return self.get_text(locator)

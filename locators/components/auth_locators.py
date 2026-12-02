@@ -5,25 +5,29 @@ class LocatorsForAuthModal:
     """ Локаторы модалки "Вход в личный кабинет" """
 
     # ==================================================================================================================
-    # МОДАЛКА "ВХОД В ЛИЧНЫЙ КАБИНЕТ"
+    # МОДАЛКА "ВХОД В ЛИЧНЫЙ КАБИНЕТ" :
     # ==================================================================================================================
+    MODAL_VHOD_V_LK = (By.CSS_SELECTOR, 'div.form')  # Див с модалкой Вход в ЛК
+    TITLE_IN_AUTH_MODAL = (By.CSS_SELECTOR, 'div.form div.switcher-title')  # Заголовок "Вход в ЛК"
+    INPUT_LOGIN = (By.CSS_SELECTOR, 'div.form input[name="USER_LOGIN"]')
+    INPUT_PASSWORD = (By.CSS_SELECTOR, 'div.form input[name="USER_PASSWORD"]')
+    CHECKBOX_REMEMBER_ME = (By.CSS_SELECTOR, 'div.form-footer label.form-checkbox__label')
+    CHECKED_CHECKBOX_REMEMBER_ME = (By.CSS_SELECTOR, 'div.form input[type="checkbox"]')  # квадратик чекбокса (для проверки наличия флажка в нём)
+    FARGOT_PASSWORD = (By.CSS_SELECTOR, 'div.form a.forgot')  # Забыли пароль?
 
-    INPUT_LOGIN = (By.CSS_SELECTOR, 'input[name="USER_LOGIN"]')
-    INPUT_PASSWORD = (By.CSS_SELECTOR, 'input[name="USER_PASSWORD"]')
-    CHECKBOX_REMEMBER_ME = (By.CSS_SELECTOR, 'label[for="USER_REMEMBER_frm_64popup"]')
-    FARGOT_PASSWORD = (By.CSS_SELECTOR, 'a.forgot')    # Забыли пароль?
+    BTN_LOGIN = (By.CSS_SELECTOR, 'div.form button[name="Login1"]')
+    BTN_REGISTRATION = (By.CSS_SELECTOR, 'div.form a.auth__bottom-btn')
 
-    BTN_VITY = (By.CSS_SELECTOR, 'div.auth__bottom button.auth__bottom-btn')
-    BTN_REGISTRATION = (By.CSS_SELECTOR, 'div.auth__bottom a.auth__bottom-btn')
+    ERROR_MSG_LOGIN = (By.CSS_SELECTOR, 'div.form label#USER_LOGIN_POPUP_91popup-error')    # Ошибка под полем логина: "Заполните это поле!"
+    ERROR_MSG_PASSWORD = (By.CSS_SELECTOR, 'div.form label#USER_PASSWORD_POPUP_91popup-error')  # Ошибка под полем пароля: "Заполните это поле!"
+    ERROR_NOTIFICATION = (By.CSS_SELECTOR, 'div.form div.alert-danger')  # Ошибка "Неверный логин или пароль." под заголовком (когда логинимся с недействительными данными)
 
-    ERROR_MSG_LOGIN = (By.XPATH, '(//*[@class="error"])[1]')    # Ошибка под полем логина: "Заполните это поле!"
-    ERROR_MSG_PASSWORD = (By.XPATH, '(//*[@class="error"])[2]')  # Ошибка под полем пароля: "Заполните это поле!"
-
-    #    Уведомления:
-    AFTER_AUTH_NOTIFICATION = (By.CSS_SELECTOR, 'div.notice__inner')    # Уведомление после успешной авторизации
-    TITLE_AFTER_AUTH_NOTIFICATION = (By.CSS_SELECTOR, 'div.notice__title ')  # Заголовок уведомления после успешной авторизации: "Вы успешно авторизовались"
-    EMAIL_AFTER_AUTH_NOTIFICATION = (By.CSS_SELECTOR,'div.notice__detail')    # Почта, под которой залогинились в системе (должна быть = логину)
-    ERROR_NOTIFICATION = (By.CSS_SELECTOR, 'div.alert-danger')    # Ошибка под заголовком (когда логинимся с недействительными данными)
+    # ==================================================================================================================
+    # УВЕДОМЛЕНИЯ (АВТОРИЗАЦИЯ) :
+    # ==================================================================================================================
+    NOTICE_AFTER_SUCCESS_AUTH = (By.CSS_SELECTOR, 'div.notice-surface div.notice__inner')  # Уведомление "Вы успешно авторизовались" после успешной авторизации
+    TITLE_NOTICE_AFTER_SUCCESS_AUTH = (By.CSS_SELECTOR, 'div.notice__title ')  # Заголовок уведомления после успешной авторизации: "Вы успешно авторизовались"
+    #EMAIL_IN_NOTICE_AFTER_SUCCESS_AUTH = (By.CSS_SELECTOR, 'div.notice-surface div.notice__detail')  # Почта, под которой залогинились в системе (должна быть = логину) == Можно забрать для ассерта (что из логина корректная почта выводится)
 
     # ==================================================================================================================
     # СТРАНИЦА "РЕГИСТРАЦИЯ"

@@ -19,7 +19,7 @@ class LocatorsForHeader:
     BTN_CALL_ME = (By.XPATH, '(//*[text()="Заказать звонок"])[1]')    # Кнопка "Заказать звонок" в выпадашке
 
     # Виджеты (иконки в шапке)
-    LK_WIDGET_ICON = (By.CSS_SELECTOR, '.line-block__item[data-ajax-load-block="HEADER_TOGGLE_CABINET"]')    # Кнопка_иконка "Войти"
+    LK_WIDGET_ICON = (By.XPATH, '(//div[contains(@class, "header-cabinet")]//a[@title="Войти"])[1]')    # Кнопка_иконка "Войти"
     COMPARE_WIDGET_ICON = (By.CSS_SELECTOR, '.line-block__item[data-ajax-load-block="HEADER_TOGGLE_COMPARE"]')    # Кнопка_иконка "Список сравниваемых элементов"
     COMPARE_COUNTER = (By.CSS_SELECTOR, 'span.icon-count--compare')  # Иконка с количеством товаров в сравнении
     FAVORITES_WIDGET_ICON = (By.CSS_SELECTOR, '.line-block__item[data-ajax-load-block="HEADER_TOGGLE_FAVORITE"]')    # Кнопка_иконка "Избранные товары"

@@ -1,6 +1,6 @@
 import allure
-from selenium.webdriver.common.by import By
-
+from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.support.ui import WebDriverWait
 
 from pages.base_page import BasePage
 from locators.components.auth_locators import LocatorsForAuthModal
@@ -8,51 +8,64 @@ from locators.components.auth_locators import LocatorsForAuthModal
 class AuthModalComponent(BasePage):
     """ Методы модалки авторизации """
 
-    @allure.step('Метод клика по кнопке "Регистрация" в модалке "Вход в ЛК')
+    # ==================================================================================================================
+    # === ДЕЙСТВИЯ ===
+    # ==================================================================================================================
+    @allure.step('Метод клика по элементу {locator} (через JS)')
     def click_element(self, locator):
-        self.find(locator).click()
+        """ Универсальный метод клика по элементу через JS (чтобы игнорировать перекрытия (попапы, баннеры)) """
+        WebDriverWait(self.driver, 10).until(EC.element_to_be_clickable(locator))
+        element = self.find(locator)
+        self.driver.execute_script("arguments[0].click();", element)  # Клик через JS, чтобы игнорировать перекрытия (попапы, баннеры)
         return self
 
-    @allure.step('Метод ввода логина')
-    def enter_login(self, email: str):
-        self.type(LocatorsForAuthModal.INPUT_LOGIN, email)
+    @allure.step('Метод ввод текста "{value}" в поле {locator}')
+    def enter_text(self, locator, value: str) -> "AuthModalComponent":
+        """ Универсальный метод ввода данных в любое текстовое поле """
+        WebDriverWait(self.driver, 10).until(EC.visibility_of_element_located(locator))
+        self.type(locator, value)
         return self
 
-    @allure.step('Метод проверки сообщения с ошибкой под полем "Логин"')
-    def check_error_message_login(self) -> bool:
-        return self.is_visible(LocatorsForAuthModal.ERROR_MSG_LOGIN)
-
-    @allure.step('Метод ввода пароля')
-    def enter_password(self, password: str):
-        self.type(LocatorsForAuthModal.INPUT_PASSWORD, password)
+    @allure.step('Универсальный метод очистки поля')
+    def clear_field(self, locator):
+        """ Универсальный метод удаления значений из инпут-полей """
+        WebDriverWait(self.driver, 10).until(EC.visibility_of_element_located(locator))
+        self.find(locator).clear()
         return self
 
-    @allure.step('Метод проверки сообщения с ошибкой под полем "Пароль"')
-    def check_error_message_password(self) -> bool:
-        return self.is_visible(LocatorsForAuthModal.ERROR_MSG_PASSWORD)
-
-    @allure.step('Метод клика чекбокса "Запомнить меня"')
-    def click_checkbox_remember_me(self):
-        self.click(LocatorsForAuthModal.CHECKBOX_REMEMBER_ME)
+    # ==================================================================================================================
+    # === ПРОВЕРКИ ===
+    # ==================================================================================================================
+    @allure.step('Метод ожидания видимости элемента {locator}')
+    def wait_visible_element(self, locator, timeout=10):
+        """
+        Ждет, пока элемент станет видимым на странице (метод нужен для того, чтобы искать какой-то элемент перед действием (замена time.sleep))
+        (ставлю его перед прогрузкой какого-то элемента на странице)
+        """
+        WebDriverWait(self.driver, timeout).until(EC.visibility_of_element_located(locator))
         return self
 
-    @allure.step('Метод клика кнопки "Войти"')
-    def click_auth_button(self):
-        self.click(LocatorsForAuthModal.BTN_VITY)
-        return self
+    @allure.step('Метод проверки_наличия_отображения элемента на странице')
+    def is_visible_element(self, locator) -> bool:
+        """ Универсальный метод проверки_наличия_отображения элемента на странице """
+        WebDriverWait(self.driver, 10).until(EC.visibility_of_element_located(locator))
+        return self.is_visible(locator)
 
-    @allure.step('Метод проверки уведомления об успешной авторизации на сайте')
-    def check_notification_after_auth(self) -> bool:
-        return self.is_visible(LocatorsForAuthModal.AFTER_AUTH_NOTIFICATION)
+    @allure.step('Метод получения текста')
+    def check_text(self, locator) -> str:
+        """ Универсальный метод проверки текста заголовков или ошибок под полями """
+        WebDriverWait(self.driver, 10).until(EC.visibility_of_element_located(locator))
+        return self.get_text(locator)
 
-    @allure.step('Метод проверки заголовка в уведомлении об успешной авторизации на сайте')
-    def check_title_notification_after_auth(self) -> str:
-        return self.get_text(LocatorsForAuthModal.TITLE_AFTER_AUTH_NOTIFICATION)
+    @allure.step('Метод проверки заполнения инпут-полей ("в полях есть данные?")')
+    def is_field_filled(self, locator) -> bool:
+        """ Универсальная проверка любого input-поля на наличие в нём значения """
+        element = self.find(locator)
+        value = element.get_attribute('value')
+        return bool(value and value.strip())
 
-    @allure.step('Метод проверки логина в уведомлении об успешной авторизации на сайте')
-    def check_email_notification_after_auth(self) -> str:
-        return self.get_text(LocatorsForAuthModal.EMAIL_AFTER_AUTH_NOTIFICATION)
-
-    @allure.step('Метод проверки уведомления об ошибке при авторизации с недействительными данными')
-    def check_error_notification(self) -> bool:
-        return self.is_visible(LocatorsForAuthModal.ERROR_NOTIFICATION)
+    @allure.step('Метод проверки состояния чекбокса ("флажок в чекбоксе выставлен?")')
+    def is_checkbox_checked(self, locator) -> bool:
+        """ Универсальная проверка любого чекбокса, что он отмечен """
+        element = self.driver.find_element(*locator)
+        return element.is_selected()

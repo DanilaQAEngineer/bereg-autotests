@@ -1,5 +1,5 @@
 import allure
-from selenium.webdriver.common.by import By
+
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.common.keys import Keys
@@ -16,10 +16,10 @@ class CheckoutPage(BasePage):
     # ==================================================================================================================
     @allure.step('Метод клика по элементу {locator} (через JS)')
     def click_element(self, locator):
+        """ Универсальный метод клика по элементу через JS (чтобы игнорировать перекрытия (попапы, баннеры)) """
         WebDriverWait(self.driver, 10).until(EC.element_to_be_clickable(locator))
         element = self.find(locator)
-        # Клик через JS, чтобы игнорировать перекрытия (попапы, баннеры)
-        self.driver.execute_script("arguments[0].click();", element)
+        self.driver.execute_script("arguments[0].click();", element)  # Клик через JS, чтобы игнорировать перекрытия (попапы, баннеры)
         return self
 
     @allure.step('Клик по табу и ожидание его активации')
@@ -59,7 +59,7 @@ class CheckoutPage(BasePage):
 
     @allure.step('Универсальный метод очистки поля')
     def clear_field(self, locator):
-        """ Универсальный метод удаления значений из полей """
+        """ Универсальный метод удаления значений из инпут-полей """
         WebDriverWait(self.driver, 10).until(EC.visibility_of_element_located(locator))
         self.find(locator).clear()
         return self
@@ -70,32 +70,33 @@ class CheckoutPage(BasePage):
     @allure.step('Метод ожидания видимости элемента {locator}')
     def wait_visible_element(self, locator, timeout=10):
         """
-        Ждет, пока элемент станет видимым на странице (метод нужен для того, чтобы искать какой-то элемент перед действием (замена таймслипов))
+        Ждет, пока элемент станет видимым на странице (метод нужен для того, чтобы искать какой-то элемент перед действием (замена time.sleep))
+        (ставлю его перед прогрузкой какого-то элемента на странице)
         """
         WebDriverWait(self.driver, timeout).until(EC.visibility_of_element_located(locator))
         return self
 
-    @allure.step('Универсальный метод проверки_наличия_отображения элемента на странице')
+    @allure.step('Метод проверки_наличия_отображения элемента на странице')
     def is_visible_element(self, locator) -> bool:
+        """ Универсальный метод проверки_наличия_отображения элемента на странице """
         WebDriverWait(self.driver, 10).until(EC.visibility_of_element_located(locator))
         return self.is_visible(locator)
 
-    @allure.step('Универсальный метод получения текста')
+    @allure.step('Метод получения текста')
     def check_text(self, locator) -> str:
-        """ Для проверки заголовков или ошибок под полями """
+        """ Универсальный метод проверки текста заголовков или ошибок под полями """
         WebDriverWait(self.driver, 10).until(EC.visibility_of_element_located(locator))
         return self.get_text(locator)
 
-    @allure.step('Универсальный метод проверки наличия значения в инпут-полях (в полях есть данные?)')
+    @allure.step('Метод проверки заполнения инпут-полей ("в полях есть данные?")')
     def is_field_filled(self, locator) -> bool:
-        """ Универсальная проверка любого input-поля на наличие значения """
+        """ Универсальная проверка любого input-поля на наличие в нём значения """
         element = self.find(locator)
         value = element.get_attribute('value')
         return bool(value and value.strip())
 
-    @allure.step('Универсальная проверка состояния Универсальная проверка чекбокса (флажок в чекбоксе выставлен?)')
+    @allure.step('Метод проверки состояния чекбокса ("флажок в чекбоксе выставлен?")')
     def is_checkbox_checked(self, locator) -> bool:
         """ Универсальная проверка любого чекбокса, что он отмечен """
-        # Ищем элемент напрямую, без ожидания видимости (чекбоксы часто скрыты)
         element = self.driver.find_element(*locator)
         return element.is_selected()
