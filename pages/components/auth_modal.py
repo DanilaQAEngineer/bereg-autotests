@@ -26,7 +26,7 @@ class AuthModalComponent(BasePage):
         self.type(locator, value)
         return self
 
-    @allure.step('Универсальный метод очистки поля')
+    @allure.step('Метод очистки поля')
     def clear_field(self, locator):
         """ Универсальный метод удаления значений из инпут-полей """
         WebDriverWait(self.driver, 10).until(EC.visibility_of_element_located(locator))
@@ -39,32 +39,32 @@ class AuthModalComponent(BasePage):
     @allure.step('Метод ожидания видимости элемента {locator}')
     def wait_visible_element(self, locator, timeout=10):
         """
-        Ждет, пока элемент станет видимым на странице (метод нужен для того, чтобы искать какой-то элемент перед действием (замена time.sleep))
-        (ставлю его перед прогрузкой какого-то элемента на странице)
+        Ждём, когда элемент станет видимым на странице (нужен для того, чтобы искать какой-то элемент перед действием (замена time.sleep))
+        (ставлю его перед прогрузкой какого-то элемента на странице -- полная загрузка страницы)
         """
         WebDriverWait(self.driver, timeout).until(EC.visibility_of_element_located(locator))
         return self
 
-    @allure.step('Метод проверки_наличия_отображения элемента на странице')
+    @allure.step('Метод проверки/наличия/отображения элемента на странице')
     def is_visible_element(self, locator) -> bool:
-        """ Универсальный метод проверки_наличия_отображения элемента на странице """
+        """ Универсальный метод проверки/наличия/отображения элемента на странице """
         WebDriverWait(self.driver, 10).until(EC.visibility_of_element_located(locator))
         return self.is_visible(locator)
 
     @allure.step('Метод получения текста')
     def check_text(self, locator) -> str:
-        """ Универсальный метод проверки текста заголовков или ошибок под полями """
+        """ Универсальный метод проверки текста заголовков/содержания или ошибок под полями """
         WebDriverWait(self.driver, 10).until(EC.visibility_of_element_located(locator))
         return self.get_text(locator)
 
-    @allure.step('Метод проверки заполнения инпут-полей ("в полях есть данные?")')
+    @allure.step('Метод проверки заполнения инпут-полей: "в полях есть данные?"')
     def is_field_filled(self, locator) -> bool:
         """ Универсальная проверка любого input-поля на наличие в нём значения """
         element = self.find(locator)
         value = element.get_attribute('value')
         return bool(value and value.strip())
 
-    @allure.step('Метод проверки состояния чекбокса ("флажок в чекбоксе выставлен?")')
+    @allure.step('Метод проверки состояния чекбокса: "флажок в чекбоксе появился?"')
     def is_checkbox_checked(self, locator) -> bool:
         """ Универсальная проверка любого чекбокса, что он отмечен """
         element = self.driver.find_element(*locator)

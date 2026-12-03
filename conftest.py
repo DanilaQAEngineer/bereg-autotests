@@ -1,16 +1,16 @@
 # Нужен для фикстуры driver + скриншот при падении + браузер через параметр
 
-import os
-from dotenv import load_dotenv
+
 import pytest
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options as ChromeOptions
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 
-
+from locators.components.auth_locators import LocatorsForAuthModal
 from pages.components.header import HeaderComponents
 from locators.components.auth_locators import LocatorsForAuthModal
+from locators.components.header_locators import LocatorsForHeader
 from pages.components.auth_modal import AuthModalComponent
 from config.settings import settings
 from utils.logger import get_logger
@@ -124,17 +124,12 @@ def authorized_user(browser):
     email = settings.test_user_email
     password = settings.test_user_password
 
-    header.click_voity_button()
+    header.click_element(LocatorsForHeader.LK_WIDGET_ICON)  # Кликаю виджет "Войти" в хедере
     (
-        auth.enter_login(email)
-        .enter_password(password)
-        .click_auth_button()
-    )
-
-    # Ждем, пока кнопка "Войти" сменится на аватарку/ЛК (подтверждение успеха)
-    # КРИТИЧНО: ждём, пока авторизация реально завершится: проверяем по элементу, который появляется ТОЛЬКО после успешного входа
-    WebDriverWait(browser, 15).until(
-        EC.presence_of_element_located(LocatorsForAuthModal.AFTER_AUTH_NOTIFICATION)  # < уведомление после успешной авторизации
+        auth.enter_text(LocatorsForAuthModal.INPUT_LOGIN, email)
+        .enter_text(LocatorsForAuthModal.INPUT_PASSWORD, password)
+        .click_element(LocatorsForAuthModal.BTN_LOGIN)  # Кликаю кнопку "Войти"
+        .wait_visible_element(LocatorsForAuthModal.NOTICE_AFTER_SUCCESS_AUTH)  # Жду появления уведомления об успешности авторизации
     )
 
     yield browser  # Отдаем драйвер в тест

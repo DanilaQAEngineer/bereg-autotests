@@ -10,34 +10,29 @@ class RegisterPage(BasePage):
     """ Методы для страницы регистрации: Главная–Авторизация–Регистрация """
 
     # ==================================================================================================================
-    # === НАВИГАЦИЯ ===
+    # === ДЕЙСТВИЯ ===
     # ==================================================================================================================
-    @allure.step('Универсальный метод очистки поля')
-    def clear_field(self, locator):
-        """ Универсальный метод удаления значений из полей """
-        WebDriverWait(self.driver, 10).until(EC.visibility_of_element_located(locator))
-        self.find(locator).clear()
-        return self
-
-    # @allure.step('Универсальный метод клика')
-    # def click_element(self, locator):
-    #     """ Универсальный метод лика по чему-либо на странице """
-    #     WebDriverWait(self.driver, 10).until(EC.visibility_of_element_located(locator))
-    #     self.find(locator).click()
-    #     return self
-    @allure.step('Универсальный метод клика (JS)')
+    @allure.step('Метод клика по элементу {locator} (через JS)')
     def click_element(self, locator):
-        """Универсальный метод клика. Используем JS-клик, чтобы обойти перекрытия (оверлеи)"""
-        WebDriverWait(self.driver, 10).until(EC.presence_of_element_located(locator))
+        """ Универсальный метод клика по элементу через JS (чтобы игнорировать перекрытия (попапы, баннеры)) """
+        WebDriverWait(self.driver, 10).until(EC.element_to_be_clickable(locator))
         element = self.find(locator)
-        self.driver.execute_script("arguments[0].click();", element)
+        self.driver.execute_script("arguments[0].click();",
+                                   element)  # Клик через JS, чтобы игнорировать перекрытия (попапы, баннеры)
         return self
 
-    @allure.step('Ввод текста "{value}" в поле {locator}')
+    @allure.step('Метод ввод текста "{value}" в поле {locator}')
     def enter_text(self, locator, value: str) -> "RegisterPage":
         """ Универсальный метод ввода данных в любое текстовое поле """
         WebDriverWait(self.driver, 10).until(EC.visibility_of_element_located(locator))
         self.type(locator, value)
+        return self
+
+    @allure.step('Метод очистки поля')
+    def clear_field(self, locator):
+        """ Универсальный метод удаления значений из инпут-полей """
+        WebDriverWait(self.driver, 10).until(EC.visibility_of_element_located(locator))
+        self.find(locator).clear()
         return self
 
     # ==================================================================================================================
@@ -46,38 +41,33 @@ class RegisterPage(BasePage):
     @allure.step('Метод ожидания видимости элемента {locator}')
     def wait_visible_element(self, locator, timeout=10):
         """
-        Ждет, пока элемент станет видимым на странице (метод нужен для того, чтобы искать какой-то элемент перед действием (замена time.sleep))
-        (ставлю его перед прогрузкой какого-то элемента на странице)
+        Ждём, когда элемент станет видимым на странице (нужен для того, чтобы искать какой-то элемент перед действием (замена time.sleep))
+        (ставлю его перед прогрузкой какого-то элемента на странице -- полная загрузка страницы)
         """
         WebDriverWait(self.driver, timeout).until(EC.visibility_of_element_located(locator))
         return self
 
-    @allure.step('Универсальный метод получения текста')
-    def check_text(self, locator):
-        WebDriverWait(self.driver, 10).until(EC.visibility_of_element_located(locator))
-        return self.get_text(locator)
-
-    @allure.step('Универсальный метод проверки_наличия_отображения элемента на странице')
+    @allure.step('Метод проверки/наличия/отображения элемента на странице')
     def is_visible_element(self, locator) -> bool:
+        """ Универсальный метод проверки/наличия/отображения элемента на странице """
         WebDriverWait(self.driver, 10).until(EC.visibility_of_element_located(locator))
         return self.is_visible(locator)
 
-    @allure.step('Универсальный метод проверки наличия значения в инпут-полях (в полях есть данные?)')
+    @allure.step('Метод получения текста')
+    def check_text(self, locator) -> str:
+        """ Универсальный метод проверки текста заголовков/содержания или ошибок под полями """
+        WebDriverWait(self.driver, 10).until(EC.visibility_of_element_located(locator))
+        return self.get_text(locator)
+
+    @allure.step('Метод проверки заполнения инпут-полей: "в полях есть данные?"')
     def is_field_filled(self, locator) -> bool:
-        """ Универсальная проверка любого input-поля на наличие значения """
+        """ Универсальная проверка любого input-поля на наличие в нём значения """
         element = self.find(locator)
         value = element.get_attribute('value')
         return bool(value and value.strip())
 
-    @allure.step('Универсальная проверка состояния Универсальная проверка чекбокса (флажок в чекбоксе выставлен?)')
+    @allure.step('Метод проверки состояния чекбокса: "флажок в чекбоксе появился?"')
     def is_checkbox_checked(self, locator) -> bool:
         """ Универсальная проверка любого чекбокса, что он отмечен """
-        # Ищем элемент напрямую, без ожидания видимости (чекбоксы часто скрыты)
         element = self.driver.find_element(*locator)
         return element.is_selected()
-
-    @allure.step('Метод проверки_получения_отображения ошибки под полями')
-    def check_errors(self, locator) -> str:
-        """ Универсальная проверка ошибок под полями """
-        WebDriverWait(self.driver, 10).until(EC.visibility_of_element_located(locator))
-        return self.get_text(locator)

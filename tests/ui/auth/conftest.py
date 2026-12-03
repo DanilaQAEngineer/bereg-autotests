@@ -43,5 +43,6 @@ def registration_page_opened(browser):
     auth_modal.wait_visible_element(LocatorsForAuthModal.MODAL_LOGIN)  # Жду появления модалки на странице
     auth_modal.click_element(LocatorsForAuthModal.BTN_REGISTRATION)  # В модалке "Вход в личный кабинет" жму кнопку "Регистрация"
     registration.wait_visible_element(LocatorsForAuthModal.BTN_REGISTRATION_IN_REGISTRATION_PAGE)  # Жду полной загрузки страницы: когда на ней появится кнопка "Зарегистрироваться"
+    registration.click_element(LocatorsForAuthModal.CHECKBOX_2_IN_REGISTRATION_PAGE)  # Снимаю чекбокс у второго поля (шаг нужен для полной очистки формы "Регистрация")
 
     return registration

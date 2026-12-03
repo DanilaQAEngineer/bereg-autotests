@@ -1,12 +1,6 @@
 import allure
 import pytest
 
-from config.settings import settings
-
-from pages.components.header import HeaderComponents
-from pages.components.auth_modal import AuthModalComponent
-from pages.auth.register_page import RegisterPage
-
 from locators.components.auth_locators import LocatorsForAuthModal
 
 
@@ -32,23 +26,17 @@ def test_open_registration_page(browser, registration_page_opened):
 
 @allure.feature('Регистрация')
 @allure.story('Успешное заполнение формы регистрации')
-@pytest.mark.parametrize(
-    'fio, email, phone, password, confirm_password', [
-        ('Тестов Тест Тестович', 'itsamono@gmail.com', '89294336688', 'Parol_808', 'Parol_808')
-    ]
-)
 @pytest.mark.smoke
-def test_enter_data(registration_page_opened, fio, email, phone, password, confirm_password):
+def test_enter_data(registration_page_opened):
     """ Проверить, что в поля можно ввести данные + Доступен клик по чекбоксам """
     registration = registration_page_opened  # Фикстура с предварительными шагами: Перейти на главную > Кликнуть на виджет ЛК в хедере > Подождать появление модалки на странице > Кликнуть кнопку "Зарегистрироваться" > Подождать полной загрузки страницы
 
     (
-        registration.click_element(LocatorsForAuthModal.CHECKBOX_2_IN_REGISTRATION_PAGE)  # Снимаю чекбокс у второго поля
-        .enter_text(LocatorsForAuthModal.INPUT_FIO_IN_REGISTRATION_PAGE, fio)  # Заполняю поле "ФИО"
-        .enter_text(LocatorsForAuthModal.INPUT_EMAIL_IN_REGISTRATION_PAGE, email)  # Заполняю поле "E-mail"
-        .enter_text(LocatorsForAuthModal.INPUT_PHONE_IN_REGISTRATION_PAGE, phone)  # Заполняю поле "Телефон"
-        .enter_text(LocatorsForAuthModal.INPUT_PASSWORD_IN_REGISTRATION_PAGE, password)  # Заполняю поле "Пароль"
-        .enter_text(LocatorsForAuthModal.INPUT_CONFIRM_PASSWORD_IN_REGISTRATION_PAGE, confirm_password)  # Заполняю поле "Подтверждение пароля"
+        registration.enter_text(LocatorsForAuthModal.INPUT_FIO_IN_REGISTRATION_PAGE, 'Тестов Тест Тестович')  # Заполняю поле "ФИО"
+        .enter_text(LocatorsForAuthModal.INPUT_EMAIL_IN_REGISTRATION_PAGE, 'itsamono@gmail.com')  # Заполняю поле "E-mail"
+        .enter_text(LocatorsForAuthModal.INPUT_PHONE_IN_REGISTRATION_PAGE, '89294336688')  # Заполняю поле "Телефон"
+        .enter_text(LocatorsForAuthModal.INPUT_PASSWORD_IN_REGISTRATION_PAGE, 'Parol_808')  # Заполняю поле "Пароль"
+        .enter_text(LocatorsForAuthModal.INPUT_CONFIRM_PASSWORD_IN_REGISTRATION_PAGE, 'Parol_808')  # Заполняю поле "Подтверждение пароля"
         .click_element(LocatorsForAuthModal.CHECKBOX_1_IN_REGISTRATION_PAGE)  # Кликаю по первому чекбоксу
         .click_element(LocatorsForAuthModal.CHECKBOX_2_IN_REGISTRATION_PAGE)  # Кликаю по второму чекбоксу
     )
@@ -82,12 +70,11 @@ def test_check_all_errors(registration_page_opened, locator, expected_text, fiel
     registration = registration_page_opened  # Фикстура с предварительными шагами: Перейти на главную > Кликнуть на виджет ЛК в хедере > Подождать появление модалки на странице > Кликнуть кнопку "Зарегистрироваться" > Подождать полной загрузки страницы
 
     (
-        registration.click_element(LocatorsForAuthModal.CHECKBOX_2_IN_REGISTRATION_PAGE)  # Снимаю чекбокс у второго поля
-        .click_element(LocatorsForAuthModal.BTN_REGISTRATION_IN_REGISTRATION_PAGE)  # Кликаю по кнопке "Зарегистрироваться"
-        .wait_visible_element(LocatorsForAuthModal.ERROR_MSG_UNDER_CHECKBOX_2_IN_REGISTRATION_PAGE)  # Жду появления ошибки под втром чекбоксом, т.к. оно последнее на странице (в самом низу)
+        registration.click_element(LocatorsForAuthModal.BTN_REGISTRATION_IN_REGISTRATION_PAGE)  # Кликаю по кнопке "Зарегистрироваться"
+        .wait_visible_element(LocatorsForAuthModal.ERROR_MSG_UNDER_CHECKBOX_2_IN_REGISTRATION_PAGE)  # Жду появления ошибки под вторым чекбоксом (просто для ожидания)
     )
 
-    error_msg = registration.check_errors(locator)
+    error_msg = registration.check_text(locator)
     assert expected_text in error_msg.lower(), f'Ожидаемый текст ошибки "{expected_text}" под полем "{field_name}", получили: "{error_msg}"'
 
 
@@ -111,8 +98,8 @@ def test_check_errors_email(registration_page_opened, email):
         .wait_visible_element(LocatorsForAuthModal.ERROR_MSG_UNDER_INPUT_EMAIL_IN_REGISTRATION_PAGE)  # Жду появления ошибки под полем "E-mail"
     )
 
-    error_msg = registration.check_errors(LocatorsForAuthModal.ERROR_MSG_UNDER_INPUT_EMAIL_IN_REGISTRATION_PAGE)
-    assert 'неверный формат' in error_msg.lower(), f'Ожидали ошибку про неверный формат, получили: "{error_msg}"'
+    error_msg = registration.check_text(LocatorsForAuthModal.ERROR_MSG_UNDER_INPUT_EMAIL_IN_REGISTRATION_PAGE)
+    assert 'неверный формат' in error_msg.lower(), f'Ожидали ошибку про "неверный формат", получили: "{error_msg}"'
 
 
 @allure.feature('Регистрация')
@@ -136,52 +123,40 @@ def test_check_errors_phone(registration_page_opened, phone, expected_error_text
         .wait_visible_element(LocatorsForAuthModal.ERROR_MSG_UNDER_INPUT_PHONE_IN_REGISTRATION_PAGE)  # Жду появления ошибки под полем "Телефон"
     )
 
-    error_msg = registration.check_errors(LocatorsForAuthModal.ERROR_MSG_UNDER_INPUT_PHONE_IN_REGISTRATION_PAGE)
+    error_msg = registration.check_text(LocatorsForAuthModal.ERROR_MSG_UNDER_INPUT_PHONE_IN_REGISTRATION_PAGE)
     assert expected_error_text in error_msg.lower(), f'Под полем "Телефон" ожидали ошибку "{expected_error_text}", получили: "{error_msg}"'
 
 
 @allure.feature('Регистрация')
 @allure.story('Валидация поля "Пароль"')
-@pytest.mark.parametrize(
-    'password, expected_error_text',
-    [
-        ('Parol', 'минимум 6 символов')  # Пароль короткий
-    ]
-)
 @pytest.mark.smoke
-def test_check_errors_password(registration_page_opened, password, expected_error_text):
+def test_check_errors_password(registration_page_opened):
     """ Проверить, что при вводе короткого пароля под полем "Пароль" отображается ошибка: "Минимум 6 символов!" """
     registration = registration_page_opened  # Фикстура с предварительными шагами: Перейти на главную > Кликнуть на виджет ЛК в хедере > Подождать появление модалки на странице > Кликнуть кнопку "Зарегистрироваться" > Подождать полной загрузки страницы
 
     (
-        registration.enter_text(LocatorsForAuthModal.INPUT_PASSWORD_IN_REGISTRATION_PAGE, password)
+        registration.enter_text(LocatorsForAuthModal.INPUT_PASSWORD_IN_REGISTRATION_PAGE, 'Parol')
         .click_element(LocatorsForAuthModal.BTN_REGISTRATION_IN_REGISTRATION_PAGE)  # Кликаю по кнопке "Зарегистрироваться"
         .wait_visible_element(LocatorsForAuthModal.ERROR_MSG_UNDER_INPUT_PASSWORD_IN_REGISTRATION_PAGE)  # Жду появления ошибки под полем "Пароль"
     )
 
-    error_msg = registration.check_errors(LocatorsForAuthModal.ERROR_MSG_UNDER_INPUT_PASSWORD_IN_REGISTRATION_PAGE)
-    assert expected_error_text in error_msg.lower(), f'Под полем "Пароль" ожидали ошибку "{expected_error_text}", получили: "{error_msg}"'
+    error_msg = registration.check_text(LocatorsForAuthModal.ERROR_MSG_UNDER_INPUT_PASSWORD_IN_REGISTRATION_PAGE)
+    assert 'минимум 6 символов' in error_msg.lower(), f'Под полем "Пароль" ожидали ошибку про "минимум 6 символов", получили: "{error_msg}"'
 
 
 @allure.feature('Регистрация')
 @allure.story('Валидация поля "Телефон"')
-@pytest.mark.parametrize(
-    'password, confirm_password, expected_error_text',
-    [
-        ('Parol_808', 'Parol_809', 'пароли не совпадают')  # Разные пароли
-    ]
-)
 @pytest.mark.smoke
-def test_check_errors_confirm_password(registration_page_opened, password, confirm_password, expected_error_text):
+def test_check_errors_confirm_password(registration_page_opened):
     """ Проверить, что при вводе разных паролей под полем "Подтверждение пароля" отображаются ошибки: "Пароли не совпадают!" """
     registration = registration_page_opened  # Фикстура с предварительными шагами: Перейти на главную > Кликнуть на виджет ЛК в хедере > Подождать появление модалки на странице > Кликнуть кнопку "Зарегистрироваться" > Подождать полной загрузки страницы
 
     (
-        registration.enter_text(LocatorsForAuthModal.INPUT_PASSWORD_IN_REGISTRATION_PAGE, password)
-        .enter_text(LocatorsForAuthModal.INPUT_CONFIRM_PASSWORD_IN_REGISTRATION_PAGE, confirm_password)
+        registration.enter_text(LocatorsForAuthModal.INPUT_PASSWORD_IN_REGISTRATION_PAGE, 'Parol_808')
+        .enter_text(LocatorsForAuthModal.INPUT_CONFIRM_PASSWORD_IN_REGISTRATION_PAGE, 'parol_808')
         .click_element(LocatorsForAuthModal.BTN_REGISTRATION_IN_REGISTRATION_PAGE)  # Кликаю по кнопке "Зарегистрироваться"
-        .wait_visible_element(LocatorsForAuthModal.ERROR_MSG_UNDER_INPUT_CONFIRM_PASSWORD_IN_REGISTRATION_PAGE)  # Жду появления ошибки под полем "Телефон"
+        .wait_visible_element(LocatorsForAuthModal.ERROR_MSG_UNDER_INPUT_CONFIRM_PASSWORD_IN_REGISTRATION_PAGE)  # Жду появления ошибки под полем "Подтверждение пароля"
     )
 
-    error_msg = registration.check_errors(LocatorsForAuthModal.ERROR_MSG_UNDER_INPUT_CONFIRM_PASSWORD_IN_REGISTRATION_PAGE)
-    assert expected_error_text in error_msg.lower(), f'Под полем "Подтверждение пароля" ожидали ошибку "{expected_error_text}", получили: "{error_msg}"'
+    error_msg = registration.check_text(LocatorsForAuthModal.ERROR_MSG_UNDER_INPUT_CONFIRM_PASSWORD_IN_REGISTRATION_PAGE)
+    assert 'пароли не совпадают' in error_msg.lower(), f'Под полем "Подтверждение пароля" ожидали ошибку про "пароли не совпадают", получили: "{error_msg}"'
