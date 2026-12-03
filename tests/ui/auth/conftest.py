@@ -7,16 +7,41 @@ from locators.components.auth_locators import LocatorsForAuthModal
 
 from pages.components.header import HeaderComponents
 from pages.components.auth_modal import AuthModalComponent
+from pages.auth.register_page import RegisterPage
 
 
 @pytest.fixture
 def auth_modal_opened(browser):
-    """ Фикстура для действия: Перейти на главную + Кликнуть на виджет "Войти" в хедере """
+    """
+        Фикстура с предварительными шагами до тестирования авторизации
+    """
+
+    browser.get(settings.base_url)  # Перехожу на главную
 
     header = HeaderComponents(browser)
     auth_modal = AuthModalComponent(browser)
 
-    browser.get(settings.base_url)  # Предусловие: перейти на главную страницу сайта
-    header.click_element(LocatorsForHeader.LK_WIDGET_ICON)  # Кликаю по виджету "Войти" в хедере
-    auth_modal.wait_visible_element(LocatorsForAuthModal.MODAL_LOGIN)  # Жду появления на странице модалки "Вход в личный кабинет"
+    header.click_element(LocatorsForHeader.LK_WIDGET_ICON)  # Кликаю на виджет ЛК в хедере
+    auth_modal.wait_visible_element(LocatorsForAuthModal.MODAL_LOGIN)  # Жду появления модалки на странице
+
     return auth_modal
+
+
+@pytest.fixture
+def registration_page_opened(browser):
+    """
+        Фикстура с предварительными шагами до тестирования регистрации
+    """
+
+    browser.get(settings.base_url)  # Перехожу на главную
+
+    header = HeaderComponents(browser)
+    auth_modal = AuthModalComponent(browser)
+    registration = RegisterPage(browser)
+
+    header.click_element(LocatorsForHeader.LK_WIDGET_ICON)  # Кликаю на виджет ЛК в хедере
+    auth_modal.wait_visible_element(LocatorsForAuthModal.MODAL_LOGIN)  # Жду появления модалки на странице
+    auth_modal.click_element(LocatorsForAuthModal.BTN_REGISTRATION)  # В модалке "Вход в личный кабинет" жму кнопку "Регистрация"
+    registration.wait_visible_element(LocatorsForAuthModal.BTN_REGISTRATION_IN_REGISTRATION_PAGE)  # Жду полной загрузки страницы: когда на ней появится кнопка "Зарегистрироваться"
+
+    return registration

@@ -70,9 +70,9 @@ class HeaderComponents(BasePage):
         self.type(locator, value)
         return self
 
-    @allure.step('Метод расткрытия выпадающего меню_списка (ховер)')
-    def hover(self):
-        # Selenium не имеет встроенного hover, поэтому для наведения курсора на номер телефона (чтоб появилась выпадашка) используем ActionChains
+    @allure.step('Метод раскрытия выпадающего меню_списка (ховер)')
+    def open_hover(self):
+        # Selenium не имеет встроенного hover, поэтому для наведения курсора на элемент (чтоб появилась выпадашка) используем ActionChains
         element = self.find(LocatorsForHeader.PHONE_ICON)
         ActionChains(self.driver).move_to_element(element).perform()
         return self
@@ -96,7 +96,7 @@ class HeaderComponents(BasePage):
         WebDriverWait(self.driver, timeout).until(EC.visibility_of_element_located(locator))
         return self
 
-    @allure.step('Метод проверки_наличия_отображения элемента на странице')
+    @allure.step('Метод проверки_наличия_отображения_появления элемента на странице')
     def is_visible_element(self, locator) -> bool:
         """ Универсальный метод проверки_наличия_отображения элемента на странице """
         WebDriverWait(self.driver, 10).until(EC.visibility_of_element_located(locator))

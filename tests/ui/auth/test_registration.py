@@ -1,27 +1,21 @@
 import allure
 import pytest
 
-
 from config.settings import settings
+
 from pages.components.header import HeaderComponents
 from pages.components.auth_modal import AuthModalComponent
 from pages.auth.register_page import RegisterPage
+
 from locators.components.auth_locators import LocatorsForAuthModal
 
 
 @allure.feature('Регистрация')
 @allure.story('Открытие страницы регистрации')
 @pytest.mark.smoke
-def test_open_registration_page(browser):
+def test_open_registration_page(browser, registration_page_opened):
     """ Проверить, что по клику кнопки "Регистрация" открывается страница с формой регистрации на сайте """
-    header = HeaderComponents(browser)
-    auth = AuthModalComponent(browser)
-    registration = RegisterPage(browser)
-
-    browser.get(settings.base_url)  # Переходим на главную страницу сайта
-
-    header.click_voity_button()  # Жмём кнопку "Войти" в хедере
-    auth.click_element(LocatorsForAuthModal.BTN_REGISTRATION)  # В модалке "Вход в личный кабинет" жмём кнопку "Регистрация"
+    registration = registration_page_opened  # Фикстура с предварительными шагами: Перейти на главную > Кликнуть на виджет ЛК в хедере > Подождать появление модалки на странице > Кликнуть кнопку "Зарегистрироваться" > Подождать полной загрузки страницы
 
     assert "/auth/registration/" in browser.current_url, 'Переход на страницу "Регистрация" не произошел'
     assert registration.is_visible_element(LocatorsForAuthModal.BREADCRUMBS_IN_REGISTRATION_PAGE), 'Хлебных крошек на странице нет'
@@ -44,16 +38,9 @@ def test_open_registration_page(browser):
     ]
 )
 @pytest.mark.smoke
-def test_enter_data(browser, fio, email, phone, password, confirm_password):
+def test_enter_data(registration_page_opened, fio, email, phone, password, confirm_password):
     """ Проверить, что в поля можно ввести данные + Доступен клик по чекбоксам """
-    header = HeaderComponents(browser)
-    auth = AuthModalComponent(browser)
-    registration = RegisterPage(browser)
-
-    browser.get(settings.base_url)  # Переходим на главную страницу сайта
-
-    header.click_voity_button()  # Жмём кнопку "Войти" в хедере
-    auth.click_element(LocatorsForAuthModal.BTN_REGISTRATION)  # В модалке "Вход в личный кабинет" жмём кнопку "Регистрация"
+    registration = registration_page_opened  # Фикстура с предварительными шагами: Перейти на главную > Кликнуть на виджет ЛК в хедере > Подождать появление модалки на странице > Кликнуть кнопку "Зарегистрироваться" > Подождать полной загрузки страницы
 
     (
         registration.click_element(LocatorsForAuthModal.CHECKBOX_2_IN_REGISTRATION_PAGE)  # Снимаю чекбокс у второго поля
@@ -90,20 +77,14 @@ def test_enter_data(browser, fio, email, phone, password, confirm_password):
     ]
 )
 @pytest.mark.smoke
-def test_check_all_errors(browser, locator, expected_text, field_name):
+def test_check_all_errors(registration_page_opened, locator, expected_text, field_name):
     """ Проверить, что по клику кнопки "Регистрация" (без заполнения всех обязательных полей) под полями отображаются ошибки """
-    header = HeaderComponents(browser)
-    auth = AuthModalComponent(browser)
-    registration = RegisterPage(browser)
-
-    browser.get(settings.base_url)  # Переходим на главную страницу сайта
-
-    header.click_voity_button()  # Жмём кнопку "Войти" в хедере
-    auth.click_element(LocatorsForAuthModal.BTN_REGISTRATION)  # В модалке "Вход в личный кабинет" жмём кнопку "Регистрация"
+    registration = registration_page_opened  # Фикстура с предварительными шагами: Перейти на главную > Кликнуть на виджет ЛК в хедере > Подождать появление модалки на странице > Кликнуть кнопку "Зарегистрироваться" > Подождать полной загрузки страницы
 
     (
         registration.click_element(LocatorsForAuthModal.CHECKBOX_2_IN_REGISTRATION_PAGE)  # Снимаю чекбокс у второго поля
         .click_element(LocatorsForAuthModal.BTN_REGISTRATION_IN_REGISTRATION_PAGE)  # Кликаю по кнопке "Зарегистрироваться"
+        .wait_visible_element(LocatorsForAuthModal.ERROR_MSG_UNDER_CHECKBOX_2_IN_REGISTRATION_PAGE)  # Жду появления ошибки под втром чекбоксом, т.к. оно последнее на странице (в самом низу)
     )
 
     error_msg = registration.check_errors(locator)
@@ -120,20 +101,14 @@ def test_check_all_errors(browser, locator, expected_text, field_name):
     ]
 )
 @pytest.mark.smoke
-def test_check_errors_email(browser, email):
+def test_check_errors_email(registration_page_opened, email):
     """ Проверить, что при вводе некорректной почты под полем "E-mail" отображается ошибка: "Неверный формат!" """
-    header = HeaderComponents(browser)
-    auth = AuthModalComponent(browser)
-    registration = RegisterPage(browser)
-
-    browser.get(settings.base_url)  # Переходим на главную страницу сайта
-
-    header.click_voity_button()  # Жмём кнопку "Войти" в хедере
-    auth.click_element(LocatorsForAuthModal.BTN_REGISTRATION)  # В модалке "Вход в личный кабинет" жмём кнопку "Регистрация"
+    registration = registration_page_opened  # Фикстура с предварительными шагами: Перейти на главную > Кликнуть на виджет ЛК в хедере > Подождать появление модалки на странице > Кликнуть кнопку "Зарегистрироваться" > Подождать полной загрузки страницы
 
     (
         registration.enter_text(LocatorsForAuthModal.INPUT_EMAIL_IN_REGISTRATION_PAGE, email)
         .click_element(LocatorsForAuthModal.BTN_REGISTRATION_IN_REGISTRATION_PAGE)  # Кликаю по кнопке "Зарегистрироваться"
+        .wait_visible_element(LocatorsForAuthModal.ERROR_MSG_UNDER_INPUT_EMAIL_IN_REGISTRATION_PAGE)  # Жду появления ошибки под полем "E-mail"
     )
 
     error_msg = registration.check_errors(LocatorsForAuthModal.ERROR_MSG_UNDER_INPUT_EMAIL_IN_REGISTRATION_PAGE)
@@ -151,20 +126,14 @@ def test_check_errors_email(browser, email):
     ]
 )
 @pytest.mark.smoke
-def test_check_errors_phone(browser, phone, expected_error_text):
+def test_check_errors_phone(registration_page_opened, phone, expected_error_text):
     """ Проверить, что при вводе некорректного номера под полем "Телефон" отображаются ошибки: "Номер слишком короткий, Неверный номер, Номер слишком длинный" """
-    header = HeaderComponents(browser)
-    auth = AuthModalComponent(browser)
-    registration = RegisterPage(browser)
-
-    browser.get(settings.base_url)  # Переходим на главную страницу сайта
-
-    header.click_voity_button()  # Жмём кнопку "Войти" в хедере
-    auth.click_element(LocatorsForAuthModal.BTN_REGISTRATION)  # В модалке "Вход в личный кабинет" жмём кнопку "Регистрация"
+    registration = registration_page_opened  # Фикстура с предварительными шагами: Перейти на главную > Кликнуть на виджет ЛК в хедере > Подождать появление модалки на странице > Кликнуть кнопку "Зарегистрироваться" > Подождать полной загрузки страницы
 
     (
         registration.enter_text(LocatorsForAuthModal.INPUT_PHONE_IN_REGISTRATION_PAGE, phone)
         .click_element(LocatorsForAuthModal.BTN_REGISTRATION_IN_REGISTRATION_PAGE)  # Кликаю по кнопке "Зарегистрироваться"
+        .wait_visible_element(LocatorsForAuthModal.ERROR_MSG_UNDER_INPUT_PHONE_IN_REGISTRATION_PAGE)  # Жду появления ошибки под полем "Телефон"
     )
 
     error_msg = registration.check_errors(LocatorsForAuthModal.ERROR_MSG_UNDER_INPUT_PHONE_IN_REGISTRATION_PAGE)
@@ -172,7 +141,7 @@ def test_check_errors_phone(browser, phone, expected_error_text):
 
 
 @allure.feature('Регистрация')
-@allure.story('Валидация поля "Телефон"')
+@allure.story('Валидация поля "Пароль"')
 @pytest.mark.parametrize(
     'password, expected_error_text',
     [
@@ -180,20 +149,14 @@ def test_check_errors_phone(browser, phone, expected_error_text):
     ]
 )
 @pytest.mark.smoke
-def test_check_errors_password(browser, password, expected_error_text):
+def test_check_errors_password(registration_page_opened, password, expected_error_text):
     """ Проверить, что при вводе короткого пароля под полем "Пароль" отображается ошибка: "Минимум 6 символов!" """
-    header = HeaderComponents(browser)
-    auth = AuthModalComponent(browser)
-    registration = RegisterPage(browser)
-
-    browser.get(settings.base_url)  # Переходим на главную страницу сайта
-
-    header.click_voity_button()  # Жмём кнопку "Войти" в хедере
-    auth.click_element(LocatorsForAuthModal.BTN_REGISTRATION)  # В модалке "Вход в личный кабинет" жмём кнопку "Регистрация"
+    registration = registration_page_opened  # Фикстура с предварительными шагами: Перейти на главную > Кликнуть на виджет ЛК в хедере > Подождать появление модалки на странице > Кликнуть кнопку "Зарегистрироваться" > Подождать полной загрузки страницы
 
     (
         registration.enter_text(LocatorsForAuthModal.INPUT_PASSWORD_IN_REGISTRATION_PAGE, password)
         .click_element(LocatorsForAuthModal.BTN_REGISTRATION_IN_REGISTRATION_PAGE)  # Кликаю по кнопке "Зарегистрироваться"
+        .wait_visible_element(LocatorsForAuthModal.ERROR_MSG_UNDER_INPUT_PASSWORD_IN_REGISTRATION_PAGE)  # Жду появления ошибки под полем "Пароль"
     )
 
     error_msg = registration.check_errors(LocatorsForAuthModal.ERROR_MSG_UNDER_INPUT_PASSWORD_IN_REGISTRATION_PAGE)
@@ -209,21 +172,15 @@ def test_check_errors_password(browser, password, expected_error_text):
     ]
 )
 @pytest.mark.smoke
-def test_check_errors_confirm_password(browser, password, confirm_password, expected_error_text):
+def test_check_errors_confirm_password(registration_page_opened, password, confirm_password, expected_error_text):
     """ Проверить, что при вводе разных паролей под полем "Подтверждение пароля" отображаются ошибки: "Пароли не совпадают!" """
-    header = HeaderComponents(browser)
-    auth = AuthModalComponent(browser)
-    registration = RegisterPage(browser)
-
-    browser.get(settings.base_url)  # Переходим на главную страницу сайта
-
-    header.click_voity_button()  # Жмём кнопку "Войти" в хедере
-    auth.click_element(LocatorsForAuthModal.BTN_REGISTRATION)  # В модалке "Вход в личный кабинет" жмём кнопку "Регистрация"
+    registration = registration_page_opened  # Фикстура с предварительными шагами: Перейти на главную > Кликнуть на виджет ЛК в хедере > Подождать появление модалки на странице > Кликнуть кнопку "Зарегистрироваться" > Подождать полной загрузки страницы
 
     (
         registration.enter_text(LocatorsForAuthModal.INPUT_PASSWORD_IN_REGISTRATION_PAGE, password)
         .enter_text(LocatorsForAuthModal.INPUT_CONFIRM_PASSWORD_IN_REGISTRATION_PAGE, confirm_password)
         .click_element(LocatorsForAuthModal.BTN_REGISTRATION_IN_REGISTRATION_PAGE)  # Кликаю по кнопке "Зарегистрироваться"
+        .wait_visible_element(LocatorsForAuthModal.ERROR_MSG_UNDER_INPUT_CONFIRM_PASSWORD_IN_REGISTRATION_PAGE)  # Жду появления ошибки под полем "Телефон"
     )
 
     error_msg = registration.check_errors(LocatorsForAuthModal.ERROR_MSG_UNDER_INPUT_CONFIRM_PASSWORD_IN_REGISTRATION_PAGE)

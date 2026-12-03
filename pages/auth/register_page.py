@@ -43,6 +43,15 @@ class RegisterPage(BasePage):
     # ==================================================================================================================
     # === ПРОВЕРКИ ===
     # ==================================================================================================================
+    @allure.step('Метод ожидания видимости элемента {locator}')
+    def wait_visible_element(self, locator, timeout=10):
+        """
+        Ждет, пока элемент станет видимым на странице (метод нужен для того, чтобы искать какой-то элемент перед действием (замена time.sleep))
+        (ставлю его перед прогрузкой какого-то элемента на странице)
+        """
+        WebDriverWait(self.driver, timeout).until(EC.visibility_of_element_located(locator))
+        return self
+
     @allure.step('Универсальный метод получения текста')
     def check_text(self, locator):
         WebDriverWait(self.driver, 10).until(EC.visibility_of_element_located(locator))

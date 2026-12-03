@@ -13,6 +13,7 @@ class LocatorsForHeader:
     # Город (слева сверху + его модалка)
     CITY_BUTTON = (By.XPATH, '(//*[@data-name="city_chooser"])[1]')
     CITY_MODAL = (By.CSS_SELECTOR, 'div.city_chooser_frame')  # Модалка выбора города
+    CLOSE_MODAL_VERIFID_CITY = (By.XPATH, '//div[contains(@id, "popup_iframe_wrapper")]//span[@title="Закрыть"]')
 
     # Контакты в шапке сайта:
     PHONE_ICON = (By.CSS_SELECTOR, '.header__top-item[data-ajax-load-block="HEADER_TOGGLE_PHONE"]')  # Иконка/блок наведения на телефон
@@ -33,9 +34,3 @@ class LocatorsForHeader:
     SEARCH_CLEAR_BTN = (By.CSS_SELECTOR, 'button.btn-clear-search')  # Кнопка удаления запроса из поля (х)
     SEARCH_DROPDOWN = (By.CSS_SELECTOR, 'div.searche-result.scrollbar')  # Выпадающий список с результатами поиска
     SEARCH_RESULT_ITEMS = (By.CSS_SELECTOR, 'a.bx_item_block')  # Карточка товара в результирующем списке (в выпадашке)
-
-    # ==================================================================================================================
-    # ХЕДЕР > МОДАЛКА "ВЫБОР ГОРОДА"
-    # ==================================================================================================================
-    CLOSE_MODAL_VERIFID_CITY = (By.XPATH, '//div[contains(@id, "popup_iframe_wrapper")]//span[@title="Закрыть"]')
-
