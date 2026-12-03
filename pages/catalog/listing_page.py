@@ -22,6 +22,7 @@ class ListingPage(BasePage):
 
     @allure.step('Метод открытия какой-нибудь дефолтной страницы раздела, на которой есть сортировка, фильтры и карточки товара: {category_url}')
     def open_page_category_with_sorting_filters(self, category_url: str = '/catalog/aerolodki/'):
+        """ Метод открытия страницы каталога с карточками товаров """
         self.driver.get(f'{settings.base_url}{category_url}')
         return self
 

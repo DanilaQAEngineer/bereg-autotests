@@ -1,17 +1,9 @@
 # Нужен для фикстуры driver + скриншот при падении + браузер через параметр
 
-
 import pytest
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options as ChromeOptions
-from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.support.ui import WebDriverWait
 
-from locators.components.auth_locators import LocatorsForAuthModal
-from pages.components.header import HeaderComponents
-from locators.components.auth_locators import LocatorsForAuthModal
-from locators.components.header_locators import LocatorsForHeader
-from pages.components.auth_modal import AuthModalComponent
 from config.settings import settings
 from utils.logger import get_logger
 
@@ -115,22 +107,22 @@ def clean_browser_state(browser, request):
     # browser.get("https://pfbereg.ru/")
 
 
-@pytest.fixture
-def authorized_user(browser):
-    """ Фикстура, возвращающая драйвер, в котором пользователь уже авторизован """
-    browser.get(settings.base_url)
-    header = HeaderComponents(browser)
-    auth = AuthModalComponent(browser)
-    email = settings.test_user_email
-    password = settings.test_user_password
-
-    header.click_element(LocatorsForHeader.LK_WIDGET_ICON)  # Кликаю виджет "Войти" в хедере
-    (
-        auth.enter_text(LocatorsForAuthModal.INPUT_LOGIN, email)
-        .enter_text(LocatorsForAuthModal.INPUT_PASSWORD, password)
-        .click_element(LocatorsForAuthModal.BTN_LOGIN)  # Кликаю кнопку "Войти"
-        .wait_visible_element(LocatorsForAuthModal.NOTICE_AFTER_SUCCESS_AUTH)  # Жду появления уведомления об успешности авторизации
-    )
-
-    yield browser  # Отдаем драйвер в тест
+# @pytest.fixture
+# def authorized_user(browser):
+#     """ Фикстура, возвращающая драйвер, в котором пользователь уже авторизован """
+#     browser.get(settings.base_url)
+#     header = HeaderComponents(browser)
+#     auth = AuthModalComponent(browser)
+#     email = settings.test_user_email
+#     password = settings.test_user_password
+#
+#     header.click_element(LocatorsForHeader.LK_WIDGET_ICON)  # Кликаю виджет "Войти" в хедере
+#     (
+#         auth.enter_text(LocatorsForAuthModal.INPUT_LOGIN, email)
+#         .enter_text(LocatorsForAuthModal.INPUT_PASSWORD, password)
+#         .click_element(LocatorsForAuthModal.BTN_LOGIN)  # Кликаю кнопку "Войти"
+#         .wait_visible_element(LocatorsForAuthModal.NOTICE_AFTER_SUCCESS_AUTH)  # Жду появления уведомления об успешности авторизации
+#     )
+#
+#     yield browser  # Отдаем драйвер в тест
     # (Здесь можно добавить разлогин, если нужно, но при закрытии браузера сессия и так сбросится)

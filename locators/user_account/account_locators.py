@@ -17,7 +17,7 @@ class LocatorsForAccount:
     TAB_HELP = (By.CSS_SELECTOR, 'div.left_block a[href="/help/faq/"]')  # Помощь
 
     #    Заголовки:
-    TITLE_IN_TAB = (By.CSS_SELECTOR, 'div.page-top-info h1[id="pagetitle"]')  # Заголовок в табах кабинет
+    TITLE_IN_TAB = (By.CSS_SELECTOR, 'div.main div.page-top-info h1[id="pagetitle"]')  # Заголовок в табах кабинет
 
     #    Хлебные крошки:  (нужен для возврата в ЛК, т.к. в некоторых табах непонятно куда редиректит (не в пределах ЛК))
     BREADCRUMBS_PERSONAL_CABINET = (By.CSS_SELECTOR, 'div.cowl a[title="Личный кабинет"]')
@@ -28,9 +28,9 @@ class LocatorsForAccount:
     TEXT_EMPTY_PAGE_FAVORITE = (By.CSS_SELECTOR, 'div.cabinte-page div.alert-success')  # Избранные товары > Текстовка на странице пустого раздела
 
     #    Кнопки:
-    BTN_EXIT = (By.XPATH, '(//*[@class="dark_link top-level-link rounded-x  link-with-flag"])[8]')  # Выйти
+    BTN_EXIT = (By.XPATH, '(//*[@class="dark_link top-level-link rounded-x  link-with-flag"])[8]')  # Выйти из ЛК
     #BTN_WRITE_MESSAGE = (By.CLASS_NAME, 'div.rounded-x span[data-name="question"]')  # Помощь > Кнопка "Написаться сообщение"
-    BTN_WRITE_MESSAGE = (By.XPATH, '(//span[text()="Написать сообщение"])')  # Помощь > Кнопка "Написаться сообщение"
+    BTN_WRITE_MESSAGE = (By.CSS_SELECTOR, 'div.rounded-x span[data-name="question"]')  # Помощь > Кнопка "Написаться сообщение"
     BTN_CLEAR = (By.CSS_SELECTOR, 'div.topic div.js_clear_favorits')  # Избранные товары > Кнопка "Очистить"
 
     # ==================================================================================================================

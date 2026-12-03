@@ -12,10 +12,7 @@ class LocatorsForProductCard:
     IMG_CARD = (By.CSS_SELECTOR, 'div.sticker--upper')  # Фото карточки товара на странице (чтобы попасть на кнопку - надо навести курсор на фото)
     BTN_FAST_WATCH = (By.CSS_SELECTOR, 'div.btn-default[data-name="fast_view"]')  # Кнопка "Быстрый просмотр"
 
-    NOTIFICATION_AFTER_ADDED_IN_COMPARE = (
-    By.CSS_SELECTOR, 'div.notice--link')  # Уведомление после успешного добавления товара в сравнение (сам его див)
-    NOTIFICATION_AFTER_ADDED_IN_FAVORITE = (
-    By.CSS_SELECTOR, 'div.notice__inner')  # Уведомление после успешного добавления товара в избранное (сам его див)
-    NOTIFICATION_AFTER_ADDED_IN_BASKET = (
-    By.CSS_SELECTOR, 'div.notice__inner')  # Уведомление после успешного добавления товара в корзину (сам его див)
+    NOTIFICATION_AFTER_ADDED_IN_COMPARE = (By.CSS_SELECTOR, 'div.notice--link')  # Уведомление после успешного добавления товара в сравнение (сам его див)
+    NOTIFICATION_AFTER_ADDED_IN_FAVORITE = (By.CSS_SELECTOR, 'div.notice__inner')  # Уведомление после успешного добавления товара в избранное (сам его див)
+    NOTIFICATION_AFTER_ADDED_IN_BASKET = (By.CSS_SELECTOR, 'div.notice__inner')  # Уведомление после успешного добавления товара в корзину (сам его див)
 

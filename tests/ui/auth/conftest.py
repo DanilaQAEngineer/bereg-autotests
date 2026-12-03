@@ -15,11 +15,10 @@ def auth_modal_opened(browser):
     """
         Фикстура с предварительными шагами до тестирования авторизации
     """
-
-    browser.get(settings.base_url)  # Перехожу на главную
-
     header = HeaderComponents(browser)
     auth_modal = AuthModalComponent(browser)
+
+    browser.get(settings.base_url)  # Перехожу на главную
 
     header.click_element(LocatorsForHeader.LK_WIDGET_ICON)  # Кликаю на виджет ЛК в хедере
     auth_modal.wait_visible_element(LocatorsForAuthModal.MODAL_LOGIN)  # Жду появления модалки на странице
