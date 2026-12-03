@@ -86,8 +86,8 @@ def test_account_tabs_navigation(browser, user_account):
         f'Ожидали заголовок про "вопросы и ответы", получили: "{account.check_text(LocatorsForAccount.TITLE_IN_TAB).lower()}"'
 
 
-@allure.feature('')
-@allure.story('')
+@allure.feature('Личный кабинет')
+@allure.story('Выход из ЛК')
 @pytest.mark.smoke
 def test_account_logout(browser, user_account):
     """
@@ -95,7 +95,6 @@ def test_account_logout(browser, user_account):
     """
     account = user_account  # Фикстура с предварительными шагами: Перейти на главную > Кликнуть виджет "Войти" > Залогиниться с действительными данными (внутри фикстура) > Подождать уведомления об успешности авторизации > Открыть ЛК
 
-    url_before_click_btn_exit = browser.current_url#; print(f'URL до клика таба "Избранные товары": {url_before_click_btn_exit}')
-    account.click_btn_exit()
-    url_after_click_btn_exit = browser.current_url#; print(f'URL после клика таба "Избранные товары": {url_after_click_btn_exit}')
-    assert url_before_click_btn_exit != url_after_click_btn_exit, 'URL не изменился после выхода из учётной записи'
+    account.click_element(LocatorsForAccount.BTN_EXIT)
+
+    assert "/?login=yes" in browser.current_url, 'URL не изменился: выход из ЛК не произошёл'
