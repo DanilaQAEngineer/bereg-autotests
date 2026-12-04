@@ -3,8 +3,15 @@ import pytest
 from config.settings import settings
 
 from pages.components.footer import FooterPage
+from pages.components.header import HeaderComponents
 
 from locators.components.footer_locators import LocatorsForFooterMenu
+from locators.components.header_locators import LocatorsForHeader
+
+
+    # ==================================================================================================================
+    # ХЕДЕР
+    # ==================================================================================================================
 
 
     # ==================================================================================================================

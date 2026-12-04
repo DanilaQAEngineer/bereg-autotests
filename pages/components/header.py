@@ -63,6 +63,13 @@ class HeaderComponents(BasePage):
         self.driver.execute_script("arguments[0].click();", element)  # Клик через JS, чтобы игнорировать перекрытия (попапы, баннеры)
         return self
 
+    @allure.step('Метод наведения курсора на элемент ховера")')
+    def get_hover(self, locator):
+        """ Универсальный метод наведению курсора на элемент, чтобы появился ховер """
+        element = self.find(locator)
+        ActionChains(self.driver).move_to_element(element).perform()
+        return self
+
     @allure.step('Метод ввод текста "{value}" в поле {locator}')
     def enter_text(self, locator, value: str) -> "HeaderComponents":
         """ Универсальный метод ввода данных в любое текстовое поле """
@@ -101,6 +108,12 @@ class HeaderComponents(BasePage):
         """ Универсальный метод проверки_наличия_отображения элемента на странице """
         WebDriverWait(self.driver, 10).until(EC.visibility_of_element_located(locator))
         return self.is_visible(locator)
+
+    @allure.step('Метод проверки, что элемента нет на странице')
+    def is_invisible_element(self, locator, timeout=5):
+        """ Универсальный метод проверки, что элемент НЕ виден или отсутствует в DOM """
+        WebDriverWait(self.driver, timeout).until(EC.invisibility_of_element_located(locator))
+        return self
 
     @allure.step('Метод получения текста')
     def check_text(self, locator) -> str:
