@@ -1,25 +1,21 @@
 import pytest
 import allure
-import time
-
 
 from config.settings import settings
 from locators.components.header_locators import LocatorsForHeader
 from pages.components.header import HeaderComponents
 
 
-#    smoke-тесты для функционала хедера:
 @allure.feature('Хедер')
-@allure.story('Клик по логотипу перенаправляет на главную страницу')
+@allure.story('Клик по логотипу в хедере перенаправляет на главную страницу')
 @pytest.mark.smoke
 def test_header_logo_navigation(browser):
     """ Тест проверяет, что по клику на лого в хедере открывается главная страница сайта https://pfbereg.ru/ """
     header = HeaderComponents(browser)
-
     browser.get(f'{settings.base_url}/catalog/')  # Предусловие: Открыть любую страницу != https://pfbereg.ru/
 
     (
-        header.click_element(LocatorsForHeader.LOGO)
+        header.click_element(LocatorsForHeader.LOGO)  # Кликаю по логотипу в хедере
         .wait_visible_element(LocatorsForHeader.LOGO)  # Жду загрузки страницы: Появления на ней логотипа
     )
 
@@ -31,13 +27,12 @@ def test_header_logo_navigation(browser):
 @allure.story('Клик по городу в хедере открывается модалка "Выбрать город" в хедере открывается модалка выбора города')
 @pytest.mark.smoke
 def test_header_city_modal(browser):
-    """ Тест проверяет, что по клику "Выбрать город" в хедере открывается модалка выбора города """
+    """ Проверить, что клик по городу в хедере открывает модалка выбора города """
     header = HeaderComponents(browser)
-
-    browser.get(settings.base_url)  # Переходим на главную
+    browser.get(settings.base_url)  # Предусловие: Перейти на главную
 
     (
-        header.click_element(LocatorsForHeader.CITY_BUTTON)
+        header.click_element(LocatorsForHeader.CITY_BUTTON)  # Кликаю по городу в хедере
         .wait_visible_element(LocatorsForHeader.CITY_MODAL)  # Жду появления заголовка в модалке
     )
 
@@ -52,8 +47,7 @@ def test_header_city_modal(browser):
 def test_header_call_request_hover(browser):
     """ Тест проверяет, что при наведении курсора на номер в хедере открывается выпадашка, в которой есть кнопка "Заказать звонок" """
     header = HeaderComponents(browser)
-
-    browser.get(settings.base_url)  # Переходим на главную
+    browser.get(settings.base_url)  # Предусловие: Перейти на главную
 
     # Проверяю, что до наведения курсора на номер в хедере кнопки "Заказать звонок" нет
     assert header.is_invisible_element(LocatorsForHeader.BTN_CALL_ME), 'Кнопка "Заказать звонок" видна до наведения курсора'
@@ -70,17 +64,16 @@ def test_header_call_request_hover(browser):
 @allure.story('Проверить, что: 1) при вводе действительного значения в поисковую строку появляется выпадающий список с результатами поиска; 2) в выпадающем_результирующем списке действительно есть карточки товаров')
 @pytest.mark.smoke
 def test_check_search_dropdown(browser):
-    """ Проверить, что:
+    """ Тест проверяет, что:
             1) при вводе действительного значения в поисковую строку появляется выпадающий список с результатами поиска
             2) в выпадающем_результирующем списке действительно есть карточки товаров
     """
     header = HeaderComponents(browser)
-
-    browser.get(settings.base_url)  # Переходим на главную
+    browser.get(settings.base_url)  # Предусловие: Перейти на главную
 
     (
-        header.enter_text(LocatorsForHeader.SEARCH_INPUT, 'Палатка')
-        .wait_visible_element(LocatorsForHeader.SEARCH_RESULT_ITEMS)  # Жду прогрузки дропдауна: Когда в нём появятся карточки
+        header.enter_text(LocatorsForHeader.SEARCH_INPUT, 'Палатка')  # Ввожу в глобальный поиск запрос
+        .wait_visible_element(LocatorsForHeader.SEARCH_RESULT_ITEMS)  # Жду прогрузки дропдауна: Когда в нём появятся карточки товаров
     )
 
     #    1. Проверяю, что выпадающий_результирующий список появился на странице
@@ -95,23 +88,22 @@ def test_check_search_dropdown(browser):
 @allure.story('Проверить, что запрос из поисковой строки удаляется по клику кнопки "х" (очистить поле)')
 @pytest.mark.smoke
 def test_click_clear_button_in_search(browser):
-    """
-        Проверить, что:
-            запрос из поисковой строки удаляется по клику кнопки "х" (очистить поле)
-    """
-
+    """ Тест проверяет, что запрос из поисковой строки удаляется по клику кнопки "х" (очистить поле) """
     header = HeaderComponents(browser)
+    browser.get(settings.base_url)  # Предусловие: Перейти на главную
 
     (
-        header.open_main_page()
-        .search_input('Палатка')
+        header.enter_text(LocatorsForHeader.SEARCH_INPUT, 'Палатка')  # Предусловие: Ввести в глобальный поиск запрос
+        .wait_visible_element(LocatorsForHeader.SEARCH_RESULT_ITEMS)  # *жду прогрузки дропдауна: Когда в нём появятся карточки товаров
     )
 
     #    Проверяю, что в поисковой строке появился запрос:
-    assert header.get_search_input_value() != '', 'В поисковой строке нет запроса'
-    # assert header.get_search_input_value() == "Палатка", 'В поисковой строке нет запроса "Палатка"'
+    assert header.is_visible_element(LocatorsForHeader.SEARCH_DROPDOWN), 'Под полем "Поиск" нет дропдауна с результатами поиска'
+    assert header.is_field_filled(LocatorsForHeader.SEARCH_INPUT), 'В поисковой строке нет запроса'
 
-    header.click_clear_button()
-
+    (
+        header.click_element(LocatorsForHeader.SEARCH_CLEAR_BTN)  # Кликаю кнопку "х" в глобальном поиске
+    )
     #    Проверяю, что по клику "х" запрос удалился из поисковой строки:
-    assert header.get_search_input_value() == '', 'Клик по кнопке "х" не сработал: в поисковой строке есть запрос'
+    assert header.check_text(LocatorsForHeader.SEARCH_INPUT).strip() == '', 'Клик по кнопке "х" не сработал: текст запроса остался в поле'
+    assert header.is_invisible_element(LocatorsForHeader.SEARCH_DROPDOWN), 'После клика кнопки "х" под полем "Поиск" по-прежнему есть дропдаун с результатами поиска'

@@ -3,8 +3,6 @@ from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.common.action_chains import ActionChains
 
-
-from config.settings import settings
 from pages.base_page import BasePage
 from pages.components.mini_widget import MiniWidgetComponent
 from locators.components.header_locators import LocatorsForHeader
@@ -66,6 +64,7 @@ class HeaderComponents(BasePage):
     @allure.step('Метод наведения курсора на элемент ховера")')
     def get_hover(self, locator):
         """ Универсальный метод наведению курсора на элемент, чтобы появился ховер """
+        WebDriverWait(self.driver, 10).until(EC.element_to_be_clickable(locator))
         element = self.find(locator)
         ActionChains(self.driver).move_to_element(element).perform()
         return self
