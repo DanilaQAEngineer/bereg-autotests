@@ -3,10 +3,7 @@ from selenium.webdriver import ActionChains
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 
-
-from config.settings import settings
 from pages.base_page import BasePage
-from locators.cart.cart_locators import LocatorsForCart
 
 
 class Basket(BasePage):
@@ -20,8 +17,7 @@ class Basket(BasePage):
         """ Универсальный метод клика по элементу через JS (чтобы игнорировать перекрытия (попапы, баннеры)) """
         WebDriverWait(self.driver, 10).until(EC.element_to_be_clickable(locator))
         element = self.find(locator)
-        self.driver.execute_script("arguments[0].click();",
-                                   element)  # Клик через JS, чтобы игнорировать перекрытия (попапы, баннеры)
+        self.driver.execute_script("arguments[0].click();", element)  # Клик через JS, чтобы игнорировать перекрытия (попапы, баннеры)
         return self
 
     @allure.step('Метод наведения курсора на элемент ховера")')

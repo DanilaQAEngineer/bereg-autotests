@@ -22,24 +22,6 @@ class CheckoutPage(BasePage):
         self.driver.execute_script("arguments[0].click();", element)  # Клик через JS, чтобы игнорировать перекрытия (попапы, баннеры)
         return self
 
-    @allure.step('Клик по табу и ожидание его активации')
-    def click_tab_and_wait(self, tab_locator):
-        """Кликает по табу и ждёт, пока у него появится класс 'active'."""
-        self.click_element(tab_locator)
-        WebDriverWait(self.driver, 5).until(
-            lambda d: 'active' in d.find_element(*tab_locator).get_attribute('class')
-        )
-        return self
-
-    @allure.step('Клик по радиокнопке и ожидание её активации')
-    def click_radio_and_wait(self, radio_locator):
-        """Кликает по радиокнопке и ждёт, пока она станет выбранной."""
-        self.click_element(radio_locator)
-        WebDriverWait(self.driver, 5).until(
-            lambda d: d.find_element(*radio_locator).is_selected()
-        )
-        return self
-
     @allure.step('Ввод текста "{value}" в поле {locator}')
     def enter_text(self, locator, value: str) -> "CheckoutPage":
         """ Универсальный метод ввода данных в любое текстовое поле """

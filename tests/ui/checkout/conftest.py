@@ -34,7 +34,7 @@ def fixture_for_cart_testing(browser):
         .wait_visible_element(LocatorsForProductCard.NOTIFICATION_AFTER_ADDED_IN_BASKET)  # Жду появление уведомления об успешном добавлении товара в корзину
     )
 
-    header.click_element(LocatorsForHeader.BASKET_WIDGET_ICON)  # Предусловие: Перейти в корзину (можно и так, в принципе: browser.get(f'{settings.base_url}/basket/'))
+    header.click_element(LocatorsForHeader.BASKET_WIDGET_ICON)  # Предусловие: Перейти в корзину (рабочая альтернатива -- browser.get(f'{settings.base_url}/basket/'))
 
     (
         cart.click_element(LocatorsForCart.BUTTON_OFORMLENIE)

@@ -16,14 +16,14 @@ def test_check_main_interface(browser, fixture_for_cart_testing):
     """ Проверить полноту раздела "Оформление заказа": есть блоки, табы, поля, кнопки """
     checkout = fixture_for_cart_testing  # Фикстура с предварительными шагами: Перейти на страницу с товарами > Добавить товар в корзину > Перейти в корзину > Нажать кнопку "Перейти к оформлению" > Подождать полной загрузки страницы раздела
 
-    #    1. Общие поверки страницы "Оформление заказа" :
+    #    1. Общие проверки страницы "Оформление заказа" :
     assert "/order/" in browser.current_url, 'Переход на страницу "Оформление заказа" не произошел'
     assert "оформление" in checkout.check_text(LocatorsForCheckout.TITLE_ON_PAGE).lower(), f'Ожидали заголовок про оформление, получили: "{checkout.check_text(LocatorsForCheckout.TITLE_ON_PAGE).lower()}"'
     assert checkout.is_visible_element(LocatorsForCheckout.BLOCK_POKUPATEL), 'Блока "Покупатель" на странице нет'
     assert checkout.is_visible_element(LocatorsForCheckout.BLOCK_DOSTAVKA), 'Блока "Способ доставки" на странице нет'
     assert checkout.is_visible_element(LocatorsForCheckout.BLOCK_ITOGO), 'Блока "Итого" на странице нет'
 
-    #    2. Поверки таба "Физическое лицо" :
+    #    2. Проверки таба "Физическое лицо" :
     assert checkout.is_visible_element(LocatorsForCheckout.INPUT_ENTER_FIO_1), 'Поля "ФИО" на странице нет'
     assert checkout.is_visible_element(LocatorsForCheckout.INPUT_ENTER_EMAIL_1),'Поля "E-mail" на странице нет'
     assert checkout.is_visible_element(LocatorsForCheckout.INPUT_ENTER_PHONE_1), 'Поля "Телефон" на странице нет'
@@ -34,7 +34,7 @@ def test_check_main_interface(browser, fixture_for_cart_testing):
         .click_element(LocatorsForCheckout.TAB_LEGAL)  # Кликаю по табу "Юридическое лицо"
         .wait_visible_element(LocatorsForCheckout.BTN_PRODOL_2)  # Жду полной прогрузке таба (когда в нём появится кнопка "Продолжить")
     )
-    #    3. Поверки таба "Юридическое лицо" :
+    #    3. Проверки таба "Юридическое лицо" :
     assert checkout.is_visible_element(LocatorsForCheckout.INPUT_ENTER_COMPANY_NAME), 'Поля "Название компании" на странице нет'
     assert checkout.is_visible_element(LocatorsForCheckout.INPUT_ENTER_ADRESS_COMPANY), 'Поля "Юридический адрес" на странице нет'
     assert checkout.is_visible_element(LocatorsForCheckout.INPUT_ENTER_INN), 'Поля "ИНН" на странице нет'
@@ -50,7 +50,7 @@ def test_check_main_interface(browser, fixture_for_cart_testing):
         .click_element(LocatorsForCheckout.BTN_IZMENIT_1)  # Кликаю по кнопке "Изменить"
         .wait_visible_element(LocatorsForCheckout.BTN_PRODOL_3)  # Жду полной прогрузки блока (когда в нём появится кнопка "Продолжить")
     )
-    #    4. Поверки блока "Способ доставки > Доставка компанией" :
+    #    4. Проверки блока "Способ доставки > Доставка компанией" :
     assert checkout.is_visible_element(LocatorsForCheckout.INPUT_ENTER_ADRESS), 'Поля "Адрес доставки" на странице нет'
     assert checkout.is_visible_element(LocatorsForCheckout.INPUT_ENTER_INDEX), 'Поля "Индекс" на странице нет'
     assert checkout.is_visible_element(LocatorsForCheckout.INPUT_ENTER_COMMENT_1), 'Поля "Комментарий к заказу" на странице нет'
@@ -61,13 +61,13 @@ def test_check_main_interface(browser, fixture_for_cart_testing):
         .click_element(LocatorsForCheckout.RADIO_SAMOVYVOZ)  # Кликаю по радиокнопке "Самовывоз"
         .wait_visible_element(LocatorsForCheckout.KARTA)  # Жду появления Яндекс-карты в блоке "Способ доставки > Самовывоз..."
     )
-    #    5. Поверки блока "Способ доставки > Самовывоз" :
+    #    5. Проверки блока "Способ доставки > Самовывоз" :
     assert checkout.is_visible_element(LocatorsForCheckout.KARTA), 'Яндекс-карты на странице нет'
     assert checkout.is_visible_element(LocatorsForCheckout.INPUT_ENTER_COMMENT_2), 'Поля "Комментарий к заказу" на странице нет'
     assert checkout.is_visible_element(LocatorsForCheckout.BTN_PRODOL_3), 'Кнопки "Продолжить" на странице нет'
 
     checkout.wait_visible_element(LocatorsForCheckout.BTN_OFORM_ZAKAZ)  # Жду, когда блок "Итого" отрисуется на странице (когда в нём появится кнопка "Оформить заказ")
-    #    6. Поверки блока "Итого" :
+    #    6. Проверки блока "Итого" :
     assert checkout.is_visible_element(LocatorsForCheckout.INPUT_ENTER_PROMOCODE), 'Поля "Введите промокод или сертификат" на странице нет'
     assert checkout.is_visible_element(LocatorsForCheckout.BTN_OFORM_ZAKAZ), 'Кнопки "Оформить заказ" на странице нет'
     assert checkout.is_visible_element(LocatorsForCheckout.CHECKBOX_1), 'Поля-чекбокса "Продолжая, вы соглашаетесь с политикой конфиденциальности" на странице нет'
@@ -165,7 +165,7 @@ def test_successful_checkout_data_entry_legal_person(fixture_for_cart_testing):
 @allure.feature('Корзина > Оформление заказа')
 @allure.story('Проверка отображения ошибок на табах "Покупатель: Физическое лицо + Способ доставки: Доставка транспортной компанией или Озон Доставкой + Итого"')
 @pytest.mark.smoke
-def test_check_all_error_messages_1(fixture_for_cart_testing):
+def test_validation_errors_physical_person_and_delivery(fixture_for_cart_testing):
     """ Проверка отображения ошибок на странице таба: "Покупатель: Физическое лицо + Способ доставки: Доставка транспортной компанией или Озон Доставкой" + Блок "Итого" """
     checkout = fixture_for_cart_testing  # Фикстура с предварительными шагами: Перейти на страницу с товарами > Добавить товар в корзину > Перейти в корзину > Нажать кнопку "Перейти к оформлению" > Подождать полной загрузки страницы раздела
 
@@ -175,6 +175,7 @@ def test_check_all_error_messages_1(fixture_for_cart_testing):
         .clear_field(LocatorsForCheckout.INPUT_ENTER_INDEX)  # Очищаю поле "Индекс" (т.к. оно по умолчанию предзаполнено и под ним 100% должна отобразиться ошибка)
         .wait_visible_element(LocatorsForCheckout.BTN_OFORM_ZAKAZ) # Жду полной прогрузки страницы (в "Итого" должна появиться кнопка "Продолжить")
         .click_element(LocatorsForCheckout.BTN_OFORM_ZAKAZ)  # Кликаю по кнопке "Оформить заказ"
+        .wait_visible_element(LocatorsForCheckout.ERROR_MSG_UNDER_CHECKBOX_2)  # Жду появления ошибки под вторым чекбоксом
     )
 
     #    Ошибки в блоке "Покупатель": (алерт с ошибками: один алерт с 3 ошибками на разных строках (в HTML так: ошибка_1 <br> ошибка_2 <br> ошибка_3))
@@ -198,7 +199,7 @@ def test_check_all_error_messages_1(fixture_for_cart_testing):
 @allure.feature('Корзина > Оформление заказа')
 @allure.story('Проверка ошибок на табах "Покупатель: Юридическое лицо + Способ доставки: Самовывоз"')
 @pytest.mark.smoke
-def test_check_all_error_messages_2(fixture_for_cart_testing):
+def test_validation_errors_legal_person_and_pickup(fixture_for_cart_testing):
     """ Проверка отображения ошибок на странице таба: "Покупатель: Юридическое лицо + Способ доставки: Самовывоз" """
     checkout = fixture_for_cart_testing  # Фикстура с предварительными шагами: Перейти на страницу с товарами > Добавить товар в корзину > Перейти в корзину > Нажать кнопку "Перейти к оформлению" > Подождать полной загрузки страницы раздела
 
@@ -210,6 +211,7 @@ def test_check_all_error_messages_2(fixture_for_cart_testing):
         .click_element(LocatorsForCheckout.RADIO_SAMOVYVOZ)  # Кликаю по радио-кнопке "Самовывоз"
         .wait_visible_element(LocatorsForCheckout.KARTA)  # Жду, когда появится Яндекс-карта
         .click_element(LocatorsForCheckout.BTN_OFORM_ZAKAZ)  # Кликаю по кнопке "Оформить заказ"
+        .wait_visible_element(LocatorsForCheckout.ERROR_MSG_UNDER_INPUT_ENTER_EMAIL_2)  # Жду появления ошибки под полем "E-mail"
     )
 
     #    Ошибки в блоке "Покупатель": (алерт: один алерт с 3 ошибками на разных строках (в HTML так: ошибка_1 <br> ошибка_2 <br> ошибка_3))
@@ -248,7 +250,7 @@ def test_check_uniq_errors_phone_field(fixture_for_cart_testing, phone, expected
         checkout.wait_visible_element(LocatorsForCheckout.BTN_PRODOL_1)  # Жду полной загрузки блока: когда в неём появится кнопка "Продолжить"
         .enter_text(LocatorsForCheckout.INPUT_ENTER_PHONE_1, phone)
         .click_element(LocatorsForCheckout.BTN_PRODOL_1)  # Кликаю по кнопки "Продолжить", чтобы под полем появилось сообщение об ошибке
-        .check_text(LocatorsForCheckout.ERROR_MSG_UNDER_PHONE_INPUT)  # Жду появление сообщения об ошибке
+        .wait_visible_element(LocatorsForCheckout.ERROR_MSG_UNDER_PHONE_INPUT)  # Жду появления ошибки под полем "Телефон"
     )
 
     fact_error_msg_in_personal_block = checkout.check_text(LocatorsForCheckout.ERROR_MSG_UNDER_PHONE_INPUT)
@@ -259,7 +261,7 @@ def test_check_uniq_errors_phone_field(fixture_for_cart_testing, phone, expected
         .wait_visible_element(LocatorsForCheckout.BTN_PRODOL_2)  # Жду полной загрузки блока: когда в нём появится кнопка "Продолжить"
         .enter_text(LocatorsForCheckout.INPUT_ENTER_PHONE_2, phone)
         .click_element(LocatorsForCheckout.BTN_PRODOL_2)  # Кликаю по кнопки "Продолжить", чтобы под полем появилось сообщение об ошибке
-        .check_text(LocatorsForCheckout.ERROR_MSG_UNDER_INPUT_ENTER_PHONE_2)  # Жду появление сообщения об ошибке
+        .wait_visible_element(LocatorsForCheckout.ERROR_MSG_UNDER_INPUT_ENTER_PHONE_2)  # Жду появления ошибки под полем "Телефон"
     )
     fact_error_msg_in_legal_block = checkout.check_text(LocatorsForCheckout.ERROR_MSG_UNDER_INPUT_ENTER_PHONE_2)
     assert expected_error_text in fact_error_msg_in_legal_block.lower(), f'Под полем "Телефон" ожидали ошибку "{expected_error_text}", получили: "{fact_error_msg_in_legal_block}"'
@@ -283,19 +285,20 @@ def test_check_uniq_errors_email_field(fixture_for_cart_testing, email, expected
         checkout.wait_visible_element(LocatorsForCheckout.BTN_PRODOL_1)  # Жду полной загрузки блока: когда в нём появится кнопка "Продолжить"
         .enter_text(LocatorsForCheckout.INPUT_ENTER_EMAIL_1, email)
         .press_enter(LocatorsForCheckout.INPUT_ENTER_EMAIL_1)  # Жму клавишу ENTER, чтобы под полем появилось сообщение об ошибке
-        .check_text(LocatorsForCheckout.ERROR_MSG_UNDER_EMAIL_INPUT)  # Жду появление сообщения об ошибке
+        .wait_visible_element(LocatorsForCheckout.ERROR_MSG_UNDER_EMAIL_INPUT)  # Жду появления ошибки под полем "E-mail"
     )
 
     fact_error_msg_in_personal_block = checkout.check_text(LocatorsForCheckout.ERROR_MSG_UNDER_EMAIL_INPUT)
     assert expected_error_text in fact_error_msg_in_personal_block.lower(), f'Под полем "Телефон" ожидали ошибку "{expected_error_text}", получили: "{fact_error_msg_in_personal_block}"'
 
-    #    2) Проверка ошибок в поле "Телефон" блока "Юридическое лицо":
+    #    2) Проверка ошибок в поле "E-mail" блока "Юридическое лицо":
     (
         checkout.click_element(LocatorsForCheckout.TAB_LEGAL)  # Переключаюсь на таб "Юридическое лицо"
         .wait_visible_element(LocatorsForCheckout.BTN_PRODOL_2)  # Жду полной загрузки блока: когда в нём появится кнопка "Продолжить"
         .enter_text(LocatorsForCheckout.INPUT_ENTER_EMAIL_2, email)
         .press_enter(LocatorsForCheckout.INPUT_ENTER_EMAIL_2)  # Жму клавишу ENTER, чтобы под полем появилось сообщение об ошибке
-        .check_text(LocatorsForCheckout.ERROR_MSG_UNDER_INPUT_ENTER_EMAIL_2)  # Жду появление сообщения об ошибке
+        .wait_visible_element(LocatorsForCheckout.ERROR_MSG_UNDER_INPUT_ENTER_EMAIL_2)  # Жду появления ошибки под полем "E-mail"
     )
     fact_error_msg_in_legal_block = checkout.check_text(LocatorsForCheckout.ERROR_MSG_UNDER_INPUT_ENTER_EMAIL_2)
-    assert expected_error_text in fact_error_msg_in_legal_block.lower(), f'Под полем "Телефон" ожидали ошибку "{expected_error_text}", получили: "{fact_error_msg_in_legal_block}"'
+    assert expected_error_text in fact_error_msg_in_legal_block.lower(), f'Под полем "E-mail" ожидали ошибку "{expected_error_text}", получили: "{fact_error_msg_in_legal_block}"'
+
