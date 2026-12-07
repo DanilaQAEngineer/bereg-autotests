@@ -12,53 +12,87 @@ from locators.components.product_card_locators import LocatorsForProductCard
 class ProductCardComponent(BasePage):
     """ Компонент карточки товара в листинге (сетке_странице раздела каталога) """
 
-    ###    1) Методы проверки элементов
-
-    @allure.step('Метод проверки появления на странице уведомления после успешного добавления товара в сравнение')
-    def check_notification_after_added_in_compare(self) -> bool:
-        return self.is_visible(LocatorsForProductCard.NOTIFICATION_AFTER_ADDED_IN_COMPARE)
-
-    @allure.step('Метод проверки появления на странице уведомления после успешного добавления товара в избранное')
-    def check_notification_after_added_in_favorite(self) -> bool:
-        return self.is_visible(LocatorsForProductCard.NOTIFICATION_AFTER_ADDED_IN_FAVORITE)
-
-    @allure.step('Метод проверки появления на странице уведомления после успешного добавления товара в корзину')
-    def check_notification_after_added_in_basket(self) -> bool:
-        return self.is_visible(LocatorsForProductCard.NOTIFICATION_AFTER_ADDED_IN_BASKET)
-
-    ###    2) Методы действий с элементами
-
-    @allure.step('Метод клика по кнопке "В сравнение" в карточке товара')
-    def click_button_add_cart_in_compare(self):
-        self.click(LocatorsForProductCard.IN_COMPARE_BUTTON)
+    # ==================================================================================================================
+    # === ДЕЙСТВИЯ ===
+    # ==================================================================================================================
+    @allure.step('Метод клика по элементу {locator} (через JS)')
+    def click_element(self, locator):
+        """ Универсальный метод клика по элементу через JS (чтобы игнорировать перекрытия (попапы, баннеры)) """
+        WebDriverWait(self.driver, 10).until(EC.element_to_be_clickable(locator))
+        element = self.find(locator)
+        self.driver.execute_script("arguments[0].click();", element)  # Клик через JS, чтобы игнорировать перекрытия (попапы, баннеры)
         return self
 
-    @allure.step('Метод клика по кнопке "В избранное" в карточке товара')
-    def click_button_add_cart_in_favorite(self):
-        self.click(LocatorsForProductCard.IN_FAVORITE_BUTTON)
-        return self
-
-    @allure.step('Метод клика по кнопке "В корзину" в карточке товара')
-    def click_button_add_cart_in_basket(self):
-        self.click(LocatorsForProductCard.IN_BASKET_BUTTON)
-        WebDriverWait(self.driver, 10).until(EC.element_to_be_clickable(LocatorsForProductCard.NOTIFICATION_AFTER_ADDED_IN_BASKET))
-        return self
-
-    @allure.step('Метод наведения курсора на фото карточки в листинге (нужно для появления кнопки "Быстрый просмотр")')
-    def hover_img_for_get_quick_view_btn(self):
-        element = self.find(LocatorsForProductCard.IMG_CARD)
+    @allure.step('Метод наведения курсора на элемент ховера")')
+    def get_hover(self, locator):
+        """ Универсальный метод наведению курсора на элемент, чтобы появился ховер """
+        WebDriverWait(self.driver, 10).until(EC.element_to_be_clickable(locator))
+        element = self.find(locator)
         ActionChains(self.driver).move_to_element(element).perform()
         return self
 
-    @allure.step('Метод клика по кнопке "Быстрый просмотр"')
-    def click_quick_view(self):
-        self.click(LocatorsForProductCard.BTN_FAST_WATCH)
+    @allure.step('Метод ввод текста "{value}" в поле {locator}')
+    def enter_text(self, locator, value: str) -> "ProductCardComponent":
+        """ Универсальный метод ввода данных в любое текстовое поле """
+        WebDriverWait(self.driver, 10).until(EC.visibility_of_element_located(locator))
+        self.type(locator, value)
         return self
 
-    # МЕТОД ДЛЯ ТЕСТИРОВАНИЯ СТРАНИЦЫ КАРТОЧКИ ТОВАРА (СМЕЖНЫЙ МЕТОД ДЛЯ СКВОЗНОГО ТЕСТИРОВАНИЯ = ПЕРЕХОД В КАРТОЧКУ ЧЕРЕЗ КАТАЛОГ)
-    @allure.step('Метод перехода в карточку первого товара на странице каталога')
-    def open_first_card(self):
-        self.click(LocatorsForProductCard.PRODUCT_NAME)
+    @allure.step('Метод раскрытия выпадающего меню_списка (ховер)')
+    def open_hover(self, locator):
+        # Selenium не имеет встроенного hover, поэтому для наведения курсора на элемент (чтоб появилась выпадашка) используем ActionChains
+        element = self.find(locator)
+        ActionChains(self.driver).move_to_element(element).perform()
         return self
 
-    # В LocatorsForListing добавь QUICK_VIEW_BTN (кнопка лупы/глаза на карточке)
+    @allure.step('Универсальный метод очистки поля')
+    def clear_field(self, locator):
+        """ Универсальный метод удаления значений из инпут-полей """
+        WebDriverWait(self.driver, 10).until(EC.visibility_of_element_located(locator))
+        self.find(locator).clear()
+        return self
+
+    # ==================================================================================================================
+    # === ПРОВЕРКИ ===
+    # ==================================================================================================================
+    @allure.step('Метод ожидания видимости элемента {locator}')
+    def wait_visible_element(self, locator, timeout=10):
+        """
+        Ждет, пока элемент станет видимым на странице (метод нужен для того, чтобы искать какой-то элемент перед действием (замена time.sleep))
+        (ставлю его перед прогрузкой какого-то элемента на странице)
+        """
+        WebDriverWait(self.driver, timeout).until(EC.visibility_of_element_located(locator))
+        return self
+
+    @allure.step('Метод проверки_наличия_отображения_появления элемента на странице')
+    def is_visible_element(self, locator) -> bool:
+        """ Универсальный метод проверки_наличия_отображения элемента на странице """
+        WebDriverWait(self.driver, 10).until(EC.visibility_of_element_located(locator))
+        return self.is_visible(locator)
+
+    @allure.step('Метод проверки, что элемента нет на странице')
+    def is_invisible_element(self, locator, timeout=5):
+        """ Универсальный метод проверки, что элемент НЕ виден или отсутствует в DOM """
+        WebDriverWait(self.driver, timeout).until(EC.invisibility_of_element_located(locator))
+        return self
+
+    @allure.step('Метод получения текста')
+    def check_text(self, locator) -> str:
+        """ Универсальный метод проверки текста заголовков или ошибок под полями """
+        WebDriverWait(self.driver, 10).until(EC.visibility_of_element_located(locator))
+        return self.get_text(locator)
+
+    @allure.step('Метод проверки заполнения инпут-полей ("в полях есть данные?")')
+    def is_field_filled(self, locator) -> bool:
+        """ Универсальная проверка любого input-поля на наличие в нём значения """
+        element = self.find(locator)
+        value = element.get_attribute('value')
+        return bool(value and value.strip())
+
+    @allure.step('Метод проверки наличия карточек в результирующем списке (в выпадашке)')
+    def get_search_results_count(self, locator) -> int:
+        """Возвращает количество найденных элементов в выпадашке"""
+        #    1) Жду, когда хотя бы один элемент появится в списке (на случай долгой загрузки)
+        self.find(locator)
+        #    2) Возвращаю длину полученного списка
+        return len(self.find_all(locator))

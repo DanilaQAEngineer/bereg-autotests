@@ -22,11 +22,11 @@ class LocatorsForHeader:
 
     # Виджеты (иконки в шапке)
     LK_WIDGET_ICON = (By.CSS_SELECTOR, 'div.header__main-item div[data-ajax-load-block="HEADER_TOGGLE_CABINET"] a.header-cabinet__link')  # Кнопка_иконка "Войти"
-    COMPARE_WIDGET_ICON = (By.CSS_SELECTOR, 'div.line-block div[data-ajax-load-block="HEADER_TOGGLE_COMPARE"]')  # Кнопка_иконка "Список сравниваемых элементов"
+    COMPARE_WIDGET_ICON = (By.CSS_SELECTOR, 'div.line-block div[data-ajax-load-block="HEADER_TOGGLE_COMPARE"] a[title="Список сравниваемых элементов"]')  # Кнопка_иконка "Список сравниваемых элементов"
     COMPARE_COUNTER = (By.XPATH, '(//div[contains(@class, "line-block__item")]//span[@class="icon-count icon-count--compare bg-more-theme count"])[1]')  # Иконка с количеством товаров в сравнении
-    FAVORITES_WIDGET_ICON = (By.CSS_SELECTOR, 'div.line-block div[data-ajax-load-block="HEADER_TOGGLE_FAVORITE"]"]')  # Кнопка_иконка "Избранные товары"
+    FAVORITES_WIDGET_ICON = (By.CSS_SELECTOR, 'div.line-block div[data-ajax-load-block="HEADER_TOGGLE_FAVORITE"] a[title="Избранные товары"]')  # Кнопка_иконка "Избранные товары"
     FAVORITE_COUNTER = (By.XPATH, '(//div[contains(@class, "line-block__item ")]//span[@class="icon-count icon-count--favorite bg-more-theme count"])[1]')  # Иконка с количеством товаров в избранном
-    BASKET_WIDGET_ICON = (By.CSS_SELECTOR, 'div.line-block div[data-ajax-load-block="HEADER_TOGGLE_BASKET"]')  # Кнопка_иконка "Корзина"
+    BASKET_WIDGET_ICON = (By.CSS_SELECTOR, 'div.line-block div[data-ajax-load-block="HEADER_TOGGLE_BASKET"] span.header-cart__inner')  # Кнопка_иконка "Корзина"
     BASKET_COUNTER = (By.XPATH, '(//div[contains(@class, "line-block__item ")]//span[@class="header-cart__count bg-more-theme count"])[1]')  # Иконка с количеством товаров в корзине
 
     # Глобальный поиск

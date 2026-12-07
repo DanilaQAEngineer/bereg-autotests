@@ -77,9 +77,9 @@ class HeaderComponents(BasePage):
         return self
 
     @allure.step('Метод раскрытия выпадающего меню_списка (ховер)')
-    def open_hover(self):
+    def open_hover(self, locator):
         # Selenium не имеет встроенного hover, поэтому для наведения курсора на элемент (чтоб появилась выпадашка) используем ActionChains
-        element = self.find(LocatorsForHeader.PHONE_ICON)
+        element = self.find(locator)
         ActionChains(self.driver).move_to_element(element).perform()
         return self
 

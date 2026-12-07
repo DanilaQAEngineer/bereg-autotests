@@ -6,7 +6,7 @@ class LocatorsForProductCard:
 
     IN_FAVORITE_BUTTON = (By.CSS_SELECTOR, 'div.item-action--favorite')  # Локатор кнопки добавления товара в избранное
     IN_COMPARE_BUTTON = (By.CSS_SELECTOR, 'div.item-action--compare')  # Локатор кнопки добавления товара в сравнение
-    IN_BASKET_BUTTON = (By.CSS_SELECTOR, 'span.item-action--basket')  # Локатор кнопки добавления товара в корзину
+    IN_BASKET_BUTTON = (By.CSS_SELECTOR, 'div.catalog-block__info-bottom span.to_cart')  # Локатор кнопки добавления товара в корзину
 
     PRODUCT_NAME = (By.CSS_SELECTOR, 'div.catalog-item a.dark_link')  # Локатор названия карточки (для дальнейшего перехода карточку товара)
     IMG_CARD = (By.CSS_SELECTOR, 'div.sticker--upper')  # Фото карточки товара на странице (чтобы попасть на кнопку - надо навести курсор на фото)
