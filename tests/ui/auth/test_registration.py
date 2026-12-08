@@ -54,8 +54,7 @@ def test_enter_data(registration_page_opened):
 @allure.feature('Регистрация')
 @allure.story('Валидация обязательных полей')
 @pytest.mark.parametrize(
-    'locator, expected_text, field_name',
-    [
+    'locator, expected_text, field_name', [
         (LocatorsForAuthModal.ERROR_MSG_UNDER_INPUT_FIO_IN_REGISTRATION_PAGE, 'заполните это поле', 'ФИО'),
         (LocatorsForAuthModal.ERROR_MSG_UNDER_INPUT_EMAIL_IN_REGISTRATION_PAGE, 'заполните это поле', 'Email'),
         (LocatorsForAuthModal.ERROR_MSG_UNDER_INPUT_PASSWORD_IN_REGISTRATION_PAGE, 'заполните это поле', 'Пароль'),
@@ -72,18 +71,18 @@ def test_check_all_errors(registration_page_opened, locator, expected_text, fiel
 
     (
         registration.click_element(LocatorsForAuthModal.BTN_REGISTRATION_IN_REGISTRATION_PAGE)  # Кликаю по кнопке "Зарегистрироваться"
-        .wait_visible_element(LocatorsForAuthModal.ERROR_MSG_UNDER_CHECKBOX_2_IN_REGISTRATION_PAGE)  # Жду появления ошибки под вторым чекбоксом (просто для ожидания)
+        .wait_visible_element(locator)  # Жду появления ошибки под соответствующим полем
     )
 
     error_msg = registration.check_text(locator)
-    assert expected_text in error_msg.lower(), f'Ожидаемый текст ошибки "{expected_text}" под полем "{field_name}", получили: "{error_msg}"'
+    assert expected_text in error_msg.lower(), \
+        f'Ожидаемый текст ошибки "{expected_text}" под полем "{field_name}", получили: "{error_msg}"'
 
 
 @allure.feature('Регистрация')
 @allure.story('Валидация обязательных полей')
 @pytest.mark.parametrize(
-    'email',
-    [
+    'email', [
         ('abcdgmail.com'),
         ('абвгд@mail.ru')
     ]
@@ -106,8 +105,7 @@ def test_check_errors_email(registration_page_opened, email):
 @allure.feature('Регистрация')
 @allure.story('Валидация поля "Телефон"')
 @pytest.mark.parametrize(
-    'phone, expected_error_text',
-    [
+    'phone, expected_error_text', [
         ('7929433', 'номер слишком короткий'),  # Номер короткий
         ('792943355111', 'неверный номер'),  # Неверный номер
         ('79292929292929292', 'номер слишком длинный')  # Номер длинный
