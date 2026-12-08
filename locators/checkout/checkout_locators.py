@@ -10,7 +10,7 @@ class LocatorsForCheckout:
     TITLE_ON_PAGE = (By.CSS_SELECTOR, 'div.topic h1#pagetitle')  # Заголовок на странице "Оформление заказа"
     BLOCK_POKUPATEL = (By.CSS_SELECTOR, 'div.bx-soa div#bx-soa-properties')  # Див блока "Покупатель"
     BLOCK_DOSTAVKA = (By.CSS_SELECTOR, 'div.bx-soa div.pandd')  # Див блока "Способ доставки"
-    BLOCK_ITOGO = (By.CSS_SELECTOR, 'div.bx-soa div#bx-soa-total')  # Див блока "Итого"
+    BLOCK_ITOGO = (By.CSS_SELECTOR, 'div#bx-soa-total div.bx-soa-total-wrapper')  # Див блока "Итого"
 
     # ==================================================================================================================
     # ОФОРМЛЕНИЕ ЗАКАЗА > БЛОК "ПОКУПАТЕЛЬ" > ТАБ "ФИЗИЧЕСКОЕ ЛИЦО"

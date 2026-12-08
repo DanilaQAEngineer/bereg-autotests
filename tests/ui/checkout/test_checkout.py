@@ -32,7 +32,7 @@ def test_check_main_interface(browser, fixture_for_cart_testing):
     (
         checkout.wait_visible_element(LocatorsForCheckout.TAB_LEGAL)  # Жду перед кликом, когда таб "Юридическое лицо" станет видимым на странице оформления
         .click_element(LocatorsForCheckout.TAB_LEGAL)  # Кликаю по табу "Юридическое лицо"
-        .wait_visible_element(LocatorsForCheckout.BTN_PRODOL_2)  # Жду полной прогрузке таба (когда в нём появится кнопка "Продолжить")
+        .wait_visible_element(LocatorsForCheckout.INPUT_ENTER_OPERATOR_EDO)  # Жду полной прогрузки таба (когда в нём появится поле "ЭДО")
     )
     #    3. Проверки таба "Юридическое лицо" :
     assert checkout.is_visible_element(LocatorsForCheckout.INPUT_ENTER_COMPANY_NAME), 'Поля "Название компании" на странице нет'
@@ -48,7 +48,7 @@ def test_check_main_interface(browser, fixture_for_cart_testing):
     (
         checkout.wait_visible_element(LocatorsForCheckout.BTN_IZMENIT_1)  # Жду перед кликом, когда кнопка "Изменить" в блоке "Способ доставки" станет видимой
         .click_element(LocatorsForCheckout.BTN_IZMENIT_1)  # Кликаю по кнопке "Изменить"
-        .wait_visible_element(LocatorsForCheckout.BTN_PRODOL_3)  # Жду полной прогрузки блока (когда в нём появится кнопка "Продолжить")
+        .wait_visible_element(LocatorsForCheckout.INPUT_ENTER_COMMENT_1)  # Жду полной прогрузки блока (когда в нём появится поле "Комментарий к заказу")
     )
     #    4. Проверки блока "Способ доставки > Доставка компанией" :
     assert checkout.is_visible_element(LocatorsForCheckout.INPUT_ENTER_ADRESS), 'Поля "Адрес доставки" на странице нет'
@@ -66,7 +66,7 @@ def test_check_main_interface(browser, fixture_for_cart_testing):
     assert checkout.is_visible_element(LocatorsForCheckout.INPUT_ENTER_COMMENT_2), 'Поля "Комментарий к заказу" на странице нет'
     assert checkout.is_visible_element(LocatorsForCheckout.BTN_PRODOL_3), 'Кнопки "Продолжить" на странице нет'
 
-    checkout.wait_visible_element(LocatorsForCheckout.BTN_OFORM_ZAKAZ)  # Жду, когда блок "Итого" отрисуется на странице (когда в нём появится кнопка "Оформить заказ")
+    checkout.wait_visible_element(LocatorsForCheckout.INPUT_ENTER_PROMOCODE)  # Жду, когда блок "Итого" отрисуется на странице (когда в нём появится поле "Введите промокод")
     #    6. Проверки блока "Итого" :
     assert checkout.is_visible_element(LocatorsForCheckout.INPUT_ENTER_PROMOCODE), 'Поля "Введите промокод или сертификат" на странице нет'
     assert checkout.is_visible_element(LocatorsForCheckout.BTN_OFORM_ZAKAZ), 'Кнопки "Оформить заказ" на странице нет'
@@ -205,7 +205,7 @@ def test_validation_errors_legal_person_and_pickup(fixture_for_cart_testing):
 
     (
         checkout.click_element(LocatorsForCheckout.TAB_LEGAL)  # Кликаю по табу "Юридическое лицо"
-        .wait_visible_element(LocatorsForCheckout.BTN_PRODOL_2)  # Жду, когда в блоке "Юридическое лицо" появится кнопка "Продолжить"
+        .wait_visible_element(LocatorsForCheckout.INPUT_ENTER_OPERATOR_EDO)  # Жду, когда в блоке "Юридическое лицо" появится поле "ЭДО"
         .click_element(LocatorsForCheckout.BTN_IZMENIT_1)  # Кликаю по кнопке "Изменить"
         .wait_visible_element(LocatorsForCheckout.RADIO_SAMOVYVOZ)  # Жду кликабельности радио-кнопки "Самовывоз"
         .click_element(LocatorsForCheckout.RADIO_SAMOVYVOZ)  # Кликаю по радио-кнопке "Самовывоз"
@@ -301,4 +301,3 @@ def test_check_uniq_errors_email_field(fixture_for_cart_testing, email, expected
     )
     fact_error_msg_in_legal_block = checkout.check_text(LocatorsForCheckout.ERROR_MSG_UNDER_INPUT_ENTER_EMAIL_2)
     assert expected_error_text in fact_error_msg_in_legal_block.lower(), f'Под полем "E-mail" ожидали ошибку "{expected_error_text}", получили: "{fact_error_msg_in_legal_block}"'
-

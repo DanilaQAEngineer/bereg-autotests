@@ -27,10 +27,10 @@ def fixture_for_cart_testing(browser):
     listing = ListingPage(browser)
     cart = Basket(browser)
     checkout = CheckoutPage(browser)
+    browser.get(f'{settings.base_url}/catalog/aerolodki/')
 
     (
-        listing.open_page_category_with_sorting_filters()
-        .product_card.click_element(LocatorsForProductCard.IN_BASKET_BUTTON)
+        listing.product_card.click_element(LocatorsForProductCard.IN_BASKET_BUTTON)
         .wait_visible_element(LocatorsForProductCard.NOTIFICATION_AFTER_ADDED_IN_BASKET)  # Жду появление уведомления об успешном добавлении товара в корзину
     )
 
@@ -38,7 +38,7 @@ def fixture_for_cart_testing(browser):
 
     (
         cart.click_element(LocatorsForCart.BUTTON_OFORMLENIE)
-        .wait_visible_element(LocatorsForCheckout.BTN_IZMENIT_1)  # Жду полной загрузки страницы раздела: когда в блоке "Способ доставки" появится кнопка "Изменить"
+        .wait_visible_element(LocatorsForCheckout.INPUT_ENTER_PHONE_1)  # Жду полной загрузки страницы раздела: когда в блоке "Покупатель" появится поле "Телефон"
     )
 
     return checkout
