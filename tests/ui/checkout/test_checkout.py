@@ -12,13 +12,14 @@ from locators.checkout.checkout_locators import LocatorsForCheckout
 @allure.feature('Корзина > Оформление заказа')
 @allure.story('Общая проверка всего интерфейса страницы')
 @pytest.mark.smoke
-def test_check_main_interface(browser, fixture_for_cart_testing):
+def test_check_main_interface(browser, fixture_for_checkout_testing):
     """ Проверить полноту раздела "Оформление заказа": есть блоки, табы, поля, кнопки """
-    checkout = fixture_for_cart_testing  # Фикстура с предварительными шагами: Перейти на страницу с товарами > Добавить товар в корзину > Перейти в корзину > Нажать кнопку "Перейти к оформлению" > Подождать полной загрузки страницы раздела
+    checkout = fixture_for_checkout_testing  # Фикстура с предварительными шагами: Перейти на страницу с товарами > Добавить товар в корзину > Перейти в корзину > Нажать кнопку "Перейти к оформлению" > Подождать полной загрузки страницы раздела
 
     #    1. Общие проверки страницы "Оформление заказа" :
     assert "/order/" in browser.current_url, 'Переход на страницу "Оформление заказа" не произошел'
-    assert "оформление" in checkout.check_text(LocatorsForCheckout.TITLE_ON_PAGE).lower(), f'Ожидали заголовок про оформление, получили: "{checkout.check_text(LocatorsForCheckout.TITLE_ON_PAGE).lower()}"'
+    assert "оформление" in checkout.check_text(LocatorsForCheckout.TITLE_ON_PAGE).lower(), \
+        f'Ожидали заголовок про оформление, получили: "{checkout.check_text(LocatorsForCheckout.TITLE_ON_PAGE).lower()}"'
     assert checkout.is_visible_element(LocatorsForCheckout.BLOCK_POKUPATEL), 'Блока "Покупатель" на странице нет'
     assert checkout.is_visible_element(LocatorsForCheckout.BLOCK_DOSTAVKA), 'Блока "Способ доставки" на странице нет'
     assert checkout.is_visible_element(LocatorsForCheckout.BLOCK_ITOGO), 'Блока "Итого" на странице нет'
@@ -78,9 +79,9 @@ def test_check_main_interface(browser, fixture_for_cart_testing):
 @allure.feature('Корзина > Оформление заказа')
 @allure.story('Проверка успешного ввода данных в форму оформления заказа: Физ.лицо + Доставка + Итого')
 @pytest.mark.smoke
-def test_successful_checkout_data_entry_physical_person(fixture_for_cart_testing):
+def test_successful_checkout_data_entry_physical_person(fixture_for_checkout_testing):
     """ Проверка успешного ввода данных в форму оформления заказа: Физ.лицо + Доставка + Итого """
-    checkout = fixture_for_cart_testing  # Фикстура с предварительными шагами: Перейти на страницу с товарами > Добавить товар в корзину > Перейти в корзину > Нажать кнопку "Перейти к оформлению" > Подождать полной загрузки страницы раздела
+    checkout = fixture_for_checkout_testing  # Фикстура с предварительными шагами: Перейти на страницу с товарами > Добавить товар в корзину > Перейти в корзину > Нажать кнопку "Перейти к оформлению" > Подождать полной загрузки страницы раздела
 
     #    Заполняю поля блока: "Покупатель > Физическое лицо" :
     (
@@ -125,9 +126,9 @@ def test_successful_checkout_data_entry_physical_person(fixture_for_cart_testing
 @allure.feature('Корзина > Оформление заказа')
 @allure.story('Проверка успешного ввода данных в форму оформления заказа: Юр.лицо + Самовывоз')
 @pytest.mark.smoke
-def test_successful_checkout_data_entry_legal_person(fixture_for_cart_testing):
+def test_successful_checkout_data_entry_legal_person(fixture_for_checkout_testing):
     """ Проверка успешного ввода данных в форму оформления заказа: Юр.лицо + Самовывоз """
-    checkout = fixture_for_cart_testing  # Фикстура с предварительными шагами: Перейти на страницу с товарами > Добавить товар в корзину > Перейти в корзину > Нажать кнопку "Перейти к оформлению" > Подождать полной загрузки страницы раздела
+    checkout = fixture_for_checkout_testing  # Фикстура с предварительными шагами: Перейти на страницу с товарами > Добавить товар в корзину > Перейти в корзину > Нажать кнопку "Перейти к оформлению" > Подождать полной загрузки страницы раздела
 
     #    Заполняю поля блока: "Покупатель > Юридическое лицо" :
     (
@@ -165,9 +166,9 @@ def test_successful_checkout_data_entry_legal_person(fixture_for_cart_testing):
 @allure.feature('Корзина > Оформление заказа')
 @allure.story('Проверка отображения ошибок на табах "Покупатель: Физическое лицо + Способ доставки: Доставка транспортной компанией или Озон Доставкой + Итого"')
 @pytest.mark.smoke
-def test_validation_errors_physical_person_and_delivery(fixture_for_cart_testing):
+def test_validation_errors_physical_person_and_delivery(fixture_for_checkout_testing):
     """ Проверка отображения ошибок на странице таба: "Покупатель: Физическое лицо + Способ доставки: Доставка транспортной компанией или Озон Доставкой" + Блок "Итого" """
-    checkout = fixture_for_cart_testing  # Фикстура с предварительными шагами: Перейти на страницу с товарами > Добавить товар в корзину > Перейти в корзину > Нажать кнопку "Перейти к оформлению" > Подождать полной загрузки страницы раздела
+    checkout = fixture_for_checkout_testing  # Фикстура с предварительными шагами: Перейти на страницу с товарами > Добавить товар в корзину > Перейти в корзину > Нажать кнопку "Перейти к оформлению" > Подождать полной загрузки страницы раздела
 
     (
         checkout.click_element(LocatorsForCheckout.BTN_IZMENIT_1)  # Кликаю по кнопке "Изменить"
@@ -199,9 +200,9 @@ def test_validation_errors_physical_person_and_delivery(fixture_for_cart_testing
 @allure.feature('Корзина > Оформление заказа')
 @allure.story('Проверка ошибок на табах "Покупатель: Юридическое лицо + Способ доставки: Самовывоз"')
 @pytest.mark.smoke
-def test_validation_errors_legal_person_and_pickup(fixture_for_cart_testing):
+def test_validation_errors_legal_person_and_pickup(fixture_for_checkout_testing):
     """ Проверка отображения ошибок на странице таба: "Покупатель: Юридическое лицо + Способ доставки: Самовывоз" """
-    checkout = fixture_for_cart_testing  # Фикстура с предварительными шагами: Перейти на страницу с товарами > Добавить товар в корзину > Перейти в корзину > Нажать кнопку "Перейти к оформлению" > Подождать полной загрузки страницы раздела
+    checkout = fixture_for_checkout_testing  # Фикстура с предварительными шагами: Перейти на страницу с товарами > Добавить товар в корзину > Перейти в корзину > Нажать кнопку "Перейти к оформлению" > Подождать полной загрузки страницы раздела
 
     (
         checkout.click_element(LocatorsForCheckout.TAB_LEGAL)  # Кликаю по табу "Юридическое лицо"
@@ -241,9 +242,9 @@ def test_validation_errors_legal_person_and_pickup(fixture_for_cart_testing):
     ]
 )
 @pytest.mark.smoke
-def test_check_uniq_errors_phone_field(fixture_for_cart_testing, phone, expected_error_text):
+def test_check_uniq_errors_phone_field(fixture_for_checkout_testing, phone, expected_error_text):
     """ Проверить, что при вводе некорректного номера под полем "Телефон" отображаются ошибки: "Неверный номер, Неверный код страны, Номер слишком короткий/длинный" """
-    checkout = fixture_for_cart_testing  # Фикстура с предварительными шагами: Перейти на страницу с товарами > Добавить товар в корзину > Перейти в корзину > Нажать кнопку "Перейти к оформлению" > Подождать полной загрузки страницы раздела
+    checkout = fixture_for_checkout_testing  # Фикстура с предварительными шагами: Перейти на страницу с товарами > Добавить товар в корзину > Перейти в корзину > Нажать кнопку "Перейти к оформлению" > Подождать полной загрузки страницы раздела
 
     #    1) Проверка ошибок в поле "Телефон" блока "Физическое лицо":
     (
@@ -276,9 +277,9 @@ def test_check_uniq_errors_phone_field(fixture_for_cart_testing, phone, expected
     ]
 )
 @pytest.mark.smoke
-def test_check_uniq_errors_email_field(fixture_for_cart_testing, email, expected_error_text):
+def test_check_uniq_errors_email_field(fixture_for_checkout_testing, email, expected_error_text):
     """ Проверить, что при вводе некорректного номера под полем "E-mail" отображаются ошибки: "Введен неверный e-mail" """
-    checkout = fixture_for_cart_testing  # Фикстура с предварительными шагами: Перейти на страницу с товарами > Добавить товар в корзину > Перейти в корзину > Нажать кнопку "Перейти к оформлению" > Подождать полной загрузки страницы раздела
+    checkout = fixture_for_checkout_testing  # Фикстура с предварительными шагами: Перейти на страницу с товарами > Добавить товар в корзину > Перейти в корзину > Нажать кнопку "Перейти к оформлению" > Подождать полной загрузки страницы раздела
 
     #    1) Проверка ошибок в поле "E-mail" блока "Физическое лицо":
     (

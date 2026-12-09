@@ -14,7 +14,7 @@ from pages.components.header import LocatorsForHeader
 
 
 @pytest.fixture
-def fixture_for_cart_testing(browser):
+def fixture_for_checkout_testing(browser):
     """
     Фикстура для тестирования раздела "Оформление заказа" с предварительными шагами:
          1. Перейти на страницу с товарами
