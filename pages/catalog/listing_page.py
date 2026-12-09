@@ -16,8 +16,9 @@ class ListingPage(BasePage):
     def __init__(self, driver):
         super().__init__(driver)
         #     Внедряю повторяющиеся компоненты:
-        self.sort_panel = SortPanelComponent(driver)
         self.product_card = ProductCardComponent(driver)
+        self.sort_panel = SortPanelComponent(driver)
+        #self.product_card = ProductCardComponent(driver)
         self.filter_panel = FilterPanelComponent(driver)
 
     # @allure.step('Метод открытия какой-нибудь дефолтной страницы раздела, на которой есть сортировка, фильтры и карточки товара: {category_url}')
@@ -26,6 +27,7 @@ class ListingPage(BasePage):
     #     self.driver.get(f'{settings.base_url}{category_url}')
     #     return self
         # его, возможно, лучше выпилить и в самих тестах прокидывать переход в каталог == browser.get(f'{setting.base_url}/catalog/aerolodki/')
+
 
     @allure.step('Метод получения количества карточек на странице раздела')
     def get_product_count(self, locator) -> int:

@@ -4,7 +4,16 @@ from selenium.webdriver.common.by import By
 class LocatorsForListing:
     """Локаторы для страниц листинга (Каталог, Поиск)"""
 
-    URL_PAGE_WITH_SORT = 'https://pfbereg.ru/catalog/aksessuary1/'
+    # ==================================================================================================================
+    # СТРАНИЦА КАТАЛОГА :
+    TITLE_IN_CATALOG = (By.CSS_SELECTOR, 'div.topic h1#pagetitle')
+    BTN_ADDED_CARD_IN_COMPARE = (By.CSS_SELECTOR, 'div.item-action button[data-action="compare"]')  # В сравнение
+    BTN_ADDED_CARD_IN_FAVORITE = (By.CSS_SELECTOR, 'div.item-action button[data-action="favorite"]')  # В избранное
+    BTN_ADDED_CARD_IN_BASKET = (By.CSS_SELECTOR, 'div.buy_block span[data-action="basket"]')  # В корзину
+
+    NOTICE_AFTER_ADDED_CARD = (By.CSS_SELECTOR, 'div.notice-surface div.notice__inner')  # Само уведомление об успешности добавления
+    TITLE_NOTICE_AFTER_ADDED_CARD = (By.CSS_SELECTOR, 'div.notice-surface div.notice__inner div.notice__title')  # Заголовок уведомления об успешности добавления
+    # ==================================================================================================================
 
     # ==================================================================================================================
     # СТРАНИЦА КАТАЛОГА > СОРТИРОВКА :
