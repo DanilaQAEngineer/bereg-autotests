@@ -1,135 +1,96 @@
 import pytest
 import allure
-from time import sleep
 
-
-from pages.cart.cart_page import Basket
-from pages.catalog.listing_page import ListingPage
 from locators.cart.cart_locators import LocatorsForCart
 
 #    СЮДА ЕЩЁ НУЖНО БУДЕТ ДОБАВИТЬ ТЕСТОВ ДЛЯ УДАЛЕНИЯ/ВОССТАНОВЛЕНИЯ КАРТОЧКИ ИЗ/В КОРЗИНЕ + ПОЛНОЕ ОЧИЩЕНИЕ КОРЗИНЫ
-
-# ======================================================================================================================
-#    КОРЗИНА
-# ======================================================================================================================
 @allure.feature('Корзина')
-@allure.story('Проверить, что товар, добавленный со страницы каталога действительно появляется в корзине')
+@allure.story('Общие проверки интерфейса страницы "Корзина"')
 @pytest.mark.smoke
-def test_add_check_card_in_basket(browser):
-    """
-        Проверить, что:
-            товар, добавленный со страницы каталога действительно появляется в корзине
-    """
-
-    listing = ListingPage(browser)
-    cart = Basket(browser)
-
-    #    Предварительный шаг до начала тестирования: добавляю товар в корзину из каталога
+def test_go_to_cart(browser, fixture_for_cart_testing):
+    """ Проверить, что на странице корзины есть все обязательные элементы """
+    cart = fixture_for_cart_testing  # Фикстура с предварительными шагами: Перейти на страницу с товарами > Добавить товар в корзину > Перейти в корзину > Подождать полной загрузки страницы раздела (появления заголовка)
     (
-        listing.open_page_category_with_sorting_filters()
-        .product_card.click_button_add_cart_in_basket()
+        cart.click_element(LocatorsForCart.BUTTON_PLUS)
+        .click_element(LocatorsForCart.BUTTON_PLUS)
     )
 
-    #    1. Перехожу в корзину
-    cart.open_basket_page()
-    #title_card = cart.get_title_first_card()
-
-    assert cart.get_cart_in_basket(), 'Корзина пустая'
-    assert cart.get_title_first_card() != '', 'Названия карточки отсутствует';#print(f'\nНазвание карточки первого товара: {title_card}')
+    assert "/basket/" in browser.current_url, 'В URL нет /basket/: Переход на страницу раздела "Корзина" не произошел'
+    assert "корзина" in cart.check_text(LocatorsForCart.TITLE_ON_PAGE).lower(), \
+        f'Ожидали заголовок про "корзина", получили: "{cart.check_text(LocatorsForCart.TITLE_ON_PAGE).lower()}"'
+    assert cart.is_visible_element(LocatorsForCart.CARD_IN_BASKET), 'Карточка товара в корзине отсутствует'
+    assert cart.is_visible_element(LocatorsForCart.TITLE_ADDED_CARD), 'В карточке товара отсутствует название'
+    assert cart.is_visible_element(LocatorsForCart.PRICE_IN_CARD), 'В карточке товара отсутствует стоимость'
+    assert cart.is_visible_element(LocatorsForCart.PRICE_IN_ITOGO_BLOCK), 'В блоке "Итого" отсутствует итоговая стоимость заказа'
+    assert cart.is_visible_element(LocatorsForCart.INPUT_PROMOCODE), 'В блоке "Итого" отсутствует поле ввода промокода'
+    assert cart.is_visible_element(LocatorsForCart.BUTTON_OFORMLENIE), 'В блоке "Итого" отсутствует кнопка "Перейти к оформлению"'
+    assert cart.is_visible_element(LocatorsForCart.BUTTON_BUY_IN_ONE_CLICK), 'В блоке "Итого" отсутствует кнопка "Купить в 1 клик"'
+    assert cart.is_visible_element(LocatorsForCart.BUTTON_CLEAN_BASKET), 'В блоке "Итого" отсутствует кнопка "Очистить корзину"'
 
 
 @allure.feature('Корзина')
-@allure.story('Проверить, что по клику кнопки "+" добавляется ещё один товар')
+@allure.story('Изменение количества товара кнопкой "+"')
 @pytest.mark.smoke
-def test_add_card_in_basket(browser):
-    """
-        Проверить, что:
-            по клику кнопки "+" добавляется ещё один товар
-    """
+def test_add_card_in_basket(fixture_for_cart_testing):
+    """ Проверить, что клик по "+" увеличивается количество и итоговая сумма заказа """
+    cart = fixture_for_cart_testing  # Фикстура с предварительными шагами: Перейти на страницу с товарами > Добавить товар в корзину > Перейти в корзину > Подождать полной загрузки страницы раздела (появления заголовка)
 
-    listing = ListingPage(browser); cart = Basket(browser)
+    old_count_card = cart.get_count(LocatorsForCart.COUNT_TOVAROV)  # Количество товаров в карточке товара ДО клика "+"
+    old_total_price = cart.get_text(LocatorsForCart.PRICE_IN_ITOGO_BLOCK)  # Итоговоая стоимость заказа в блоке "Итого" ДО клика "+"
 
     (
-        listing.open_page_category_with_sorting_filters()
-        .product_card.click_button_add_cart_in_basket()
+        cart.click_element(LocatorsForCart.BUTTON_PLUS)
+        .click_element(LocatorsForCart.BUTTON_PLUS)  # Нужен ещё один клик, т.к. используемый для теста товар в сумме только 900 даёт (для оформления нужно >1000р)
+        .is_invisible_element(LocatorsForCart.MINIMAL_SUM_ZAKAZA)  # Жду пересчёта количества товаров: Когда исчезнет текстовка: "Минимальная сумма заказа..."
     )
 
-    cart.open_basket_page()    # Переход в корзину
-    count_tovarov_before_click_button_pluse = cart.get_count_cart_in_card(); print(f'\nКоличество товаров ДО клика кнопки "+": {count_tovarov_before_click_button_pluse}')
-    price_before_click_button_plus = cart.get_price_cart_in_card(); print(f'Цена в карточке товара ДО клика кнопки "+": {price_before_click_button_plus}')
-    final_price_before_click_button_plus = cart.get_price_cart_in_card(); print(f'Цена в блоке "Итого" товара ДО клика кнопки "+": {final_price_before_click_button_plus}')
+    new_count_card = cart.get_count(LocatorsForCart.COUNT_TOVAROV)  # Количество товаров в карточке товара ПОСЛЕ клика "+"
+    new_total_price = cart.get_text(LocatorsForCart.PRICE_IN_ITOGO_BLOCK)  # Итоговоая стоимость заказа в блоке "Итого" ПОСЛЕ клика "+"
 
-    cart.click_button_plus()    # Клик по кнопке "+"
-
-    sleep(1)
-
-    count_tovarov_after_click_button_pluse = cart.get_count_cart_in_card(); print(f'\nКоличество товаров ДО клика кнопки "+": {count_tovarov_after_click_button_pluse}')
-    price_after_click_button_plus = cart.get_price_cart_in_card(); print(f'Цена в карточке товара ПОСЛЕ клика кнопки "+": {price_after_click_button_plus}')
-    final_price_after_click_button_plus = cart.get_price_cart_in_card(); print(f'Цена в блоке "Итого" товара ПОСЛЕ клика кнопки "+": {final_price_after_click_button_plus}')
-
-
-    assert count_tovarov_before_click_button_pluse != count_tovarov_after_click_button_pluse, 'Количество товаров не изменилось'
-    assert price_before_click_button_plus != price_after_click_button_plus, 'Цена в карточке товара не изменилась'
-    assert final_price_before_click_button_plus != final_price_after_click_button_plus, 'Цена в блоке "Итого" не изменилась'
+    assert new_count_card == old_count_card + 2, \
+        f'Количество товаров не увеличилось на 2: Было = {old_count_card}, стало = {new_count_card}'
+    assert new_total_price != old_total_price, \
+        f'Итоговая стоимость заказа не увеличилась: Было = {old_total_price}, стало = {new_total_price}'
 
 
 @allure.feature('Корзина')
-@allure.story('Проверить, что: 1) по клику кнопки "урна" (удалить) карточка удаляется из корзины; 2) под полем "Промокод" появляется текстовка')
+@allure.story('Проверяем, что по клику кнопки "урна": карточка удаляется из корзины, появляется кнопка "Восстановить" и под полем "Промокод" появляется текстовка')
 @pytest.mark.smoke
-def test_delete_card_in_basket(browser):
+def test_delete_card_in_basket(fixture_for_cart_testing):
+    """ Проверить, что по клику кнопки "урна" (удалить):
+            1) Карточка удаляется из корзины
+            2) Появляется кнопка "Восстановить"
+            3) Под полем "Промокод" появляется текстовка: "Минимальная сумма заказа..."
     """
-        Проверить, что:
-            1) по клику кнопки "урна" (удалить) карточка удаляется из корзины
-            2) под полем "Промокод" появляется текстовка: ""
-    """
-
-    listing = ListingPage(browser)
-    cart = Basket(browser)
+    cart = fixture_for_cart_testing  # Фикстура с предварительными шагами: Перейти на страницу с товарами > Добавить товар в корзину > Перейти в корзину > Подождать полной загрузки страницы раздела (появления заголовка)
 
     (
-        listing.open_page_category_with_sorting_filters()
-        .product_card.click_button_add_cart_in_basket()
+        cart.click_element(LocatorsForCart.BUTTON_PLUS)
+        .click_element(LocatorsForCart.BUTTON_PLUS)  # Нужен ещё один клик, т.к. используемый для теста товар в сумме только 900 даёт (для оформления нужно >1000р)
+        .is_invisible_element(LocatorsForCart.MINIMAL_SUM_ZAKAZA)  # Жду исчезновения текстовки: "Минимальная сумма заказа..." // можно заменить на ожидание появления кнопки "Купить в 1 клик"
+        .click_element(LocatorsForCart.BUTTON_DELETE_CARD)  # Клик по кнопке "урна" (удалить)
+        .wait_visible_element(LocatorsForCart.BUTTON_REPEAT_DELETE_CARD)  # Жду появления кнопки "Восстановить"
     )
 
-    (
-        cart.open_basket_page()  # Переход в корзину
-        .click_button_delete()  # Клик по кнопке "урна" (удалить)
-    )
+    assert "был удален из корзины" in cart.check_text(LocatorsForCart.MSG_AFTER_DELETE_CARD).lower(), \
+        f'Ожидали текстовку про "был удален из корзины", получили: "{cart.check_text(LocatorsForCart.MSG_AFTER_DELETE_CARD).lower()}"'
+    assert "восстановить" in cart.check_text(LocatorsForCart.BUTTON_REPEAT_DELETE_CARD).lower(), \
+        f'Ожидали кнопку с названием "восстановить", получили: "{cart.check_text(LocatorsForCart.BUTTON_REPEAT_DELETE_CARD).lower()}"'
+    assert cart.is_visible_element(LocatorsForCart.MINIMAL_SUM_ZAKAZA), 'После удаления товара в блоке "Итого" нет текстовки: "Минимальная сумма заказа..."'
 
-    message = cart.get_text_message_pod_promokod(); print(f'\nТекст сообщения: {message}')
 
-    assert cart.check_message_pod_promokod(), 'Сообщения под полем "Промокод" нет: корзина не пустая'
-    assert cart.get_text_message_pod_promokod() != '', 'Сообщение пустое'
-
-# ======================================================================================================================
-# КОРЗИНА > БЛОК "ИТОГО"
-# ======================================================================================================================
 @allure.feature('Корзина > Блок "Итого"')
-@allure.story('')
-# @pytest.mark.parametrize(
-#     'data', [
-#         ('INVALID_PROMO_123')
-#     ]
-# )
+@allure.story('Проверить отображение ошибки под полем промокода')
 @pytest.mark.smoke
-def test_invalid_promocode(browser):
+def test_invalid_promocode(fixture_for_cart_testing):
     """ Проверка ошибки после ввода недействительного промокода """
-    listing = ListingPage(browser)
-    cart = Basket(browser)
+    cart = fixture_for_cart_testing  # Фикстура с предварительными шагами: Перейти на страницу с товарами > Добавить товар в корзину > Перейти в корзину > Подождать полной загрузки страницы раздела (появления заголовка)
 
-    #    Предусловие_1: Добавляем товар в корзину
     (
-        listing.open_page_category_with_sorting_filters()
-        .product_card.click_button_add_cart_in_basket()
+        cart.enter_text(LocatorsForCart.INPUT_PROMOCODE, '123')
+        .press_enter(LocatorsForCart.INPUT_PROMOCODE)  # Клик Enter для применения промокода
+        .wait_visible_element(LocatorsForCart.MSG_AFTER_ENTER_PROMOCODE)  # Жду появления ошибки под полем промокода
     )
 
-    cart.open_basket_page()
-    #    Предусловие_2: Добавить несколько товаров в корзину (иначе не появится сообщения с ошибкой, т.к. мин.сумма = 1000р)
-    cart.click_button_plus()
-    cart.click_button_plus()
-
-    #    Вводим невалидный промокод
-    cart.enter_text(LocatorsForCart.INPUT_PROMOCODE, '123')
-    cart.click_element(LocatorsForCart.BTN_PROMOCODE)
-
-    assert cart.is_element_visible(LocatorsForCart.MSG_AFTER_ENTER_PROMOCODE), 'Ошибка "Не найден" не появилась'
+    assert "не найден" in cart.check_text(LocatorsForCart.MSG_AFTER_ENTER_PROMOCODE).lower(), \
+        f'Ожидали ошибку про "не найден", получили: "{cart.check_text(LocatorsForCart.MSG_AFTER_ENTER_PROMOCODE).lower()}"'

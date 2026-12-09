@@ -5,9 +5,10 @@ class LocatorsForCart:
     """" Локаторы элементов корзины """
 
     # ==================================================================================================================
-    # ПУСТАЯ КОРЗИНА
+    # КОРЗИНА
     # ==================================================================================================================
-    TITLE_BASKET_IS_EMPTY = (By.CSS_SELECTOR, 'div.bx-sbb-empty-cart-container div.bx-sbb-empty-cart-text')  # Заголовок на странице, когда она полностью путсая
+    TITLE_ON_PAGE = (By.CSS_SELECTOR, 'div.topic h1#pagetitle')  # Заголовок "Корзина"
+    TITLE_BASKET_IS_EMPTY = (By.CSS_SELECTOR, 'div.bx-sbb-empty-cart-container div.bx-sbb-empty-cart-text')  # Заголовок на странице, когда она полностью пустая
 
     # ==================================================================================================================
     # КОРЗИНА > КАРТОЧКА ДОБАВЛЕННОГО ТОВАРА :
@@ -17,13 +18,14 @@ class LocatorsForCart:
     PRICE_IN_CARD = (By.CSS_SELECTOR, 'td.basket-items-list-item-price div.basket-item-price-current-value')  # Стоимость товара
 
     # ==================================================================================================================
-    # --- Управление количеством товаров (внутри карточки) ---
+    # КОРЗИНА > КАРТОЧКА ДОБАВЛЕННОГО ТОВАРА > Управление количеством товаров (внутри карточки) :
     # ==================================================================================================================
     COUNT_TOVAROV = (By.CSS_SELECTOR, 'div.basket-item-amount-filed-block input.basket-item-amount-filed')  # Количество единиц товаров
     BUTTON_PLUS = (By.CSS_SELECTOR, 'div.basket-item-amount span[data-entity="basket-item-quantity-plus"]')  # Кнопка "+" (добавить ещё один товар)
     BUTTON_MINUS = (By.CSS_SELECTOR, 'div.basket-item-amount span[data-entity="basket-item-quantity-minus"]')  # Кнопка "-" (удалить один товар)
-    BUTTON_DELETE_CARD = (By.CSS_SELECTOR, 'td.basket-items-list-item-price div.basket-items-list-item-removes')  # Кнопка удаления товара из корзины
-    BUTTON_REPEAT_DELETE_CARD = (By.CSS_SELECTOR, 'div.basket-items-list-item-removed-block span[data-entity="basket-item-close-restore-button"]')  # Кнопка восстановления удалённого товара
+    BUTTON_DELETE_CARD = (By.CSS_SELECTOR, 'table#basket-item-table div.basket-item-block-actions span[data-entity="basket-item-delete"]')  # Кнопка удаления товара из корзины (урна)
+    BUTTON_REPEAT_DELETE_CARD = (By.CSS_SELECTOR, 'table#basket-item-table a[data-entity="basket-item-restore-button"]')  # Кнопка восстановления удалённого товара
+    MSG_AFTER_DELETE_CARD = (By.CSS_SELECTOR, 'div#basket-item-list div.basket-items-list-item-removed-container')  # Клик по кнопке "урна" > Сообщение "Товар ... был удален из корзины."
 
     # ==================================================================================================================
     #    КОРЗИНА > БЛОК "ИТОГО" :

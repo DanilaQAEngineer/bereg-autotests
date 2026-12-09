@@ -1,4 +1,7 @@
 import allure
+import re
+
+from selenium.webdriver.common.keys import Keys
 from selenium.webdriver import ActionChains
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
@@ -20,12 +23,14 @@ class Basket(BasePage):
         self.driver.execute_script("arguments[0].click();", element)  # Клик через JS, чтобы игнорировать перекрытия (попапы, баннеры)
         return self
 
-    @allure.step('Метод наведения курсора на элемент ховера")')
-    def get_hover(self, locator):
-        """ Универсальный метод наведению курсора на элемент, чтобы появился ховер """
-        WebDriverWait(self.driver, 10).until(EC.element_to_be_clickable(locator))
+    @allure.step('Нажатие клавиши Enter в поле {locator}')
+    def press_enter(self, locator):
+        """
+        Универсальный метод нажатия Enter после ввода данных.
+        Нужен для триггера AJAX-валидации (промокоды, поиск и т.д.).
+        """
         element = self.find(locator)
-        ActionChains(self.driver).move_to_element(element).perform()
+        element.send_keys(Keys.ENTER)
         return self
 
     @allure.step('Метод ввод текста "{value}" в поле {locator}')
@@ -33,13 +38,6 @@ class Basket(BasePage):
         """ Универсальный метод ввода данных в любое текстовое поле """
         WebDriverWait(self.driver, 10).until(EC.visibility_of_element_located(locator))
         self.type(locator, value)
-        return self
-
-    @allure.step('Метод раскрытия выпадающего меню_списка (ховер)')
-    def open_hover(self, locator):
-        # Selenium не имеет встроенного hover, поэтому для наведения курсора на элемент (чтоб появилась выпадашка) используем ActionChains
-        element = self.find(locator)
-        ActionChains(self.driver).move_to_element(element).perform()
         return self
 
     @allure.step('Универсальный метод очистки поля')
@@ -79,9 +77,25 @@ class Basket(BasePage):
         WebDriverWait(self.driver, 10).until(EC.visibility_of_element_located(locator))
         return self.get_text(locator)
 
-    @allure.step('Метод проверки заполнения инпут-полей ("в полях есть данные?")')
-    def is_field_filled(self, locator) -> bool:
-        """ Универсальная проверка любого input-поля на наличие в нём значения """
-        element = self.find(locator)
-        value = element.get_attribute('value')
-        return bool(value and value.strip())
+    @allure.step('Получение количества товаров')
+    def get_count(self, locator) -> int:
+        """Возвращает целое число из элемента."""
+        def _get_int_value(driver):
+            try:
+                element = driver.find_element(*locator)
+                text = element.text.strip()
+
+                # Если текст пустой, пробуем взять из value (для input) или data-атрибутов
+                if not text:
+                    text = element.get_attribute('value') or element.get_attribute('data-count') or '0'
+
+                # Очищаем от всего кроме цифр (убираем пробелы, валюту, буквы)
+                clean_text = re.sub(r'[^\d]', '', text)
+
+                return int(clean_text) if clean_text else 0
+            except Exception:
+                return 0
+
+        # Ждем, пока функция вернет число больше 0 (или просто стабильное число)
+        WebDriverWait(self.driver, 10).until(lambda d: _get_int_value(d) > 0)
+        return _get_int_value(self.driver)
