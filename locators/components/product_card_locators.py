@@ -9,6 +9,7 @@ class LocatorsForProductCard:
     BTN_ADDED_CARD_IN_BASKET = (By.CSS_SELECTOR, 'div.buy_block span[data-action="basket"]')  # В корзину
 
     NOTICE_AFTER_ADDED_CARD = (By.CSS_SELECTOR, 'div.notice-surface div.notice__inner')  # Само уведомление об успешности добавления
+    BTN_CLOSE_NOTICE = (By.CSS_SELECTOR, 'div.notice-surface i.svg')  # Кнопка Х в уведомлении
     TITLE_NOTICE_AFTER_ADDED_CARD = (By.CSS_SELECTOR, 'div.notice-surface div.notice__inner div.notice__title')  # Заголовок уведомления об успешности добавления
 
     PRODUCT_NAME = (By.CSS_SELECTOR, 'div.catalog-item a.dark_link')  # Локатор названия карточки (для дальнейшего перехода карточку товара)

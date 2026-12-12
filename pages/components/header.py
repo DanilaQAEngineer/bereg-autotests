@@ -135,26 +135,6 @@ class HeaderComponents(BasePage):
         #    2) Возвращаю длину полученного списка
         return len(self.find_all(locator))
 
-
-    #    Методы работы с виджетами (иконки "Сравнение/Избранное/Корзина"): (подумать, как их упростить)
-    # @allure.step('Метод получения количества товаров в сравнении')
-    # def get_compare_counter_value(self, expected_value: str = '1', timeout: int = 10) -> str:
-    #     # Значение '1' здесь только для удобства, можно передать любое другое значение
-    #     WebDriverWait(self.driver, 10).until(EC.text_to_be_present_in_element(LocatorsForHeader.COMPARE_COUNTER, expected_value))  # Жду, когда там появится хотя бы 1
-    #     return self.get_text(LocatorsForHeader.COMPARE_COUNTER)
-    #
-    # @allure.step('Метод получения количества товаров в избранном')
-    # def get_favorite_counter_value(self, expected_value: str = '1', timeout: int = 10) -> str:
-    #     # Значение '1' здесь только для удобства, можно передать любое другое значение
-    #     WebDriverWait(self.driver, 10).until(EC.text_to_be_present_in_element(LocatorsForHeader.FAVORITE_COUNTER, expected_value))  # Жду, когда там появится хотя бы 1
-    #     return self.get_text(LocatorsForHeader.FAVORITE_COUNTER)
-    #
-    # @allure.step('Метод получения количества товаров в корзине')
-    # def get_basket_counter_value(self, expected_value: str = '1', timeout: int = 10) -> str:
-    #     # Значение '1' здесь только для удобства, можно передать любое другое значение
-    #     WebDriverWait(self.driver, 10).until(EC.text_to_be_present_in_element(LocatorsForHeader.BASKET_COUNTER, expected_value))  # Жду, когда там появится хотя бы 1
-    #     return self.get_text(LocatorsForHeader.BASKET_COUNTER)
-
     @allure.step('Метод получения количества товаров в сравнении')  # ВОЗМОЖНО, ТАК НОРМ БУДЕТ
     def get_counter_value_in_widget(self, locator, expected_value: str = '1', timeout: int = 10) -> str:
         # Значение '1' здесь только для удобства, можно передать любое другое значение

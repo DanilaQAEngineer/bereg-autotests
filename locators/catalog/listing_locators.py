@@ -23,15 +23,24 @@ class LocatorsForListing:
     DESC_SORT_PRICE = (By.XPATH, '//div[contains(@class, "dropdown-select__list-item")]//span[text()="Сначала дорогие"]')    # Выбор в выпадающем списке сортировки "Сначала дорогие"
 
     # ==================================================================================================================
-    # СТРАНИЦА С РЕЗУЛЬТАТАМИ ПОИСКА ПО САЙТУ > СОРТИРОВКА :
+    # СТРАНИЦА С РЕЗУЛЬТАТАМИ ПОИСКА ПО САЙТУ :
     # ==================================================================================================================
-    SORT_DROPDOWN_ON_RESULT_SEARCH_PAGE = (By.XPATH, '(//div[contains(@class, "line-block__item")]//span[text()="По релевантности"])[3]')  # Кнопка выбора сортировки на странице
 
     # ==================================================================================================================
     # СТРАНИЦА С РЕЗУЛЬТАТАМИ ПОИСКА ПО САЙТУ > КАРТОЧКИ ТОВАРОВ НА СТРАНИЦЕ :
     # ==================================================================================================================
+    BREADCRUMBS_ON_PAGE_RESULTS = (By.CSS_SELECTOR, 'div.main div.breadcrumbs')  # Хлебные крошки
+    TITLE_ON_PAGE_RESULTS = (By.CSS_SELECTOR, 'div.topic h1#pagetitle')
+    COUNT_CARDS_AFTER_SEARCH = (By.CSS_SELECTOR, 'div.topic span.element-count')  # Количество товаров по поиску
+    SEARCH_INPUT_ON_PAGE_WITH_RESULTS = (By.CSS_SELECTOR, 'div.container input.search-input')  # Строка поиска
+    FILTERS_AND_SORT_ON_PAGE_WITH_RESULTS = (By.CSS_SELECTOR, 'div.main-wrapper div.filter-panel')  # Блок фильтров
     PRODUCT_CARDS = (By.CSS_SELECTOR, 'div.catalog-block div.catalog-item')  # Общий класс карточки товара на странице каталога
-    PRODUCT_NAME = (By.CSS_SELECTOR, 'div.catalog-block div.catalog-item a.dark_link')  # Локатор названия карточки (для дальнейшего перехода карточку товара)
-    BTN_FAST_WATCH = (By.CSS_SELECTOR, 'div.catalog-block div.btn-default[data-name="fast_view"]')  # Кнопка "Быстрый просмотр"
-    PRICE_NEW = (By.CSS_SELECTOR, 'div.catalog-block span.price__new-val')  # Актуальная цена в карточке товара
-    PRICE_OLD = (By.CSS_SELECTOR, 'div.catalog-block span.price__old-val')  # Старая цена в карточке товара (зачёркнутая)
+    BTN_LOAD_MORE_CARDS = (By.CSS_SELECTOR, 'div.bottom_nav_wrapper span.btn-transparent')  # Кнопка "Загрузить ещё"
+    PAGINATION = (By.CSS_SELECTOR, 'div.bottom_nav_wrapper a.arrows-pagination__next')  # Пагинация
+    # PRODUCT_NAME = (By.CSS_SELECTOR, 'div.catalog-block div.catalog-item a.dark_link')  # Локатор названия карточки (для дальнейшего перехода карточку товара)
+    # BTN_FAST_WATCH = (By.CSS_SELECTOR, 'div.catalog-block div.btn-default[data-name="fast_view"]')  # Кнопка "Быстрый просмотр"
+    # PRICE_NEW = (By.CSS_SELECTOR, 'div.catalog-block span.price__new-val')  # Актуальная цена в карточке товара
+    # PRICE_OLD = (By.CSS_SELECTOR, 'div.catalog-block span.price__old-val')  # Старая цена в карточке товара (зачёркнутая)
+
+    # --- Сортировка :
+    SORT_DROPDOWN_ON_RESULT_SEARCH_PAGE = (By.XPATH, '(//div[contains(@class, "line-block__item")]//span[text()="По релевантности"])[3]')  # Кнопка выбора сортировки на странице

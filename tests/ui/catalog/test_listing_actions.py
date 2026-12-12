@@ -2,104 +2,144 @@ import pytest
 import allure
 
 from locators.components.product_card_locators import LocatorsForProductCard
-from locators.components.widgets_locators import LocatorsForWidgets
 
 from pages.catalog.listing_page import ListingPage
 from pages.components.header import HeaderComponents
 
 
+    # ==================================================================================================================
+    # СРАВНЕНИЕ :
+    # ==================================================================================================================
 @allure.feature('Страница раздела каталога')
-@allure.story('Проверить, что: 1) после добавления товара в сравнение на странице появляется уведомление об успешности добавления; 2) количество товаров в сравнении меняется (появляется иконка с количеством)')
+@allure.story('Проверить, что после добавления товара в сравнение на странице появляется уведомление об успешности добавления и в виджете хедера появляется иконка с количеством товаров в сравнении')
 @pytest.mark.smoke
 def test_add_card_in_compare(browser, open_catalog_page):
     """
         Проверить, что:
             1) после добавления товара в сравнение на странице появляется уведомление об успешности добавления
-            2) количество товаров в сравнении меняется (появляется иконка с количеством)
-            3) по клику на уведомление редиректит на страницу /compare/
+            2) количество товаров в виджете сравнения меняется (появляется иконка с количеством)
     """
-    header = HeaderComponents(open_catalog_page)
+    header = HeaderComponents(browser)
     page = open_catalog_page  # Фикстура с предварительными шагами: Перейти на страницу каталога > Подождать появления заголовка
 
     (
         page.product_card.click_element(LocatorsForProductCard.BTN_ADDED_CARD_IN_COMPARE)
         .wait_visible_element(LocatorsForProductCard.NOTICE_AFTER_ADDED_CARD)
     )
-    assert page.product_card.wait_visible_element(LocatorsForProductCard.NOTICE_AFTER_ADDED_CARD), \
-        'Уведомления об успешности добавления товара в "Сравнение" не появилось на странице'
     assert "в сравнении" in page.product_card.check_text(LocatorsForProductCard.TITLE_NOTICE_AFTER_ADDED_CARD).lower(), \
         f'Ожидали уведомление про "в сравнении", получили: "{page.product_card.check_text(LocatorsForProductCard.TITLE_NOTICE_AFTER_ADDED_CARD).lower()}"'
 
-    page.product_card.is_invisible_element(LocatorsForProductCard.NOTICE_AFTER_ADDED_CARD)  # Жду исчезновения уведомления об успешности добавления товара в Сравнение
-    assert header.is_visible_element(LocatorsForWidgets.COUNT_ICON_IN_COMPARE), 'Иконки с количеством товаров в виджете "В сравнении" не появилось'
-
     (
-        page.product_card.click_element(LocatorsForProductCard.NOTICE_AFTER_ADDED_CARD)
-        #.wait_visible_element()
+        page.product_card.click_element(LocatorsForProductCard.BTN_CLOSE_NOTICE)  # Закрываю уведомление
+        .is_invisible_element(LocatorsForProductCard.NOTICE_AFTER_ADDED_CARD)  # Жду исчезновения уведомления об успешности добавления товара в сравнение
     )
-    assert "/catalog/compare.php" in browser.current_url, 'Переход на страницу "Регистрация" не произошел'
-
-    # #    3. Проверяю счетчик
-    # counter_value = header.get_compare_counter_value()#; print(f'\nТоваров в сравнении:  {counter_value}')
-    # assert counter_value != "", 'Счетчик сравнения не появился в иконке "Сравнение" или он пуст'
-    # assert int(counter_value) > 0, f'Счетчик сравнения не увеличился, сейчас: {counter_value}'
+    assert header.is_visible_element(header.compare_widget.count), 'Иконки с количеством товаров в виджете "В сравнении" не появилось'
+    assert int(header.check_text(header.compare_widget.count)) > 0, 'Счетчик в виджете "В сравнении" пустой'
 
 
 @allure.feature('Страница раздела каталога')
-@allure.story('Проверить, что: 1) после добавления товара в избранное на странице появляется уведомление об успешности добавления; 2) количество товаров в избранном меняется (появляется иконка с количеством)')
+@allure.story('Проверить, что по клику на уведомление редиректит на страницу раздела "В сравнении"')
 @pytest.mark.smoke
-def test_add_card_in_favorite(browser):
+def test_click_notice_after_added_card_in_compare(browser, open_catalog_page):
+    """ Проверить, что по клику на уведомление редиректит на страницу раздела "В сравнении" """
+    header = HeaderComponents(browser)
+    page = open_catalog_page  # Фикстура с предварительными шагами: Перейти на страницу каталога > Подождать появления заголовка
+
+    (
+        page.product_card.click_element(LocatorsForProductCard.BTN_ADDED_CARD_IN_COMPARE)
+        .wait_visible_element(LocatorsForProductCard.NOTICE_AFTER_ADDED_CARD)
+        .click_element(LocatorsForProductCard.NOTICE_AFTER_ADDED_CARD)  # Клик по уведомлению
+    )
+    assert "/catalog/compare.php" in browser.current_url, 'Переход на страницу "В сравнение" не произошел'
+
+
+    # ==================================================================================================================
+    # ИЗБРАННОЕ :
+    # ==================================================================================================================
+@allure.feature('Страница раздела каталога')
+@allure.story('Проверить, что после добавления товара в избранное на странице появляется уведомление об успешности добавления и в виджете хедера появляется иконка с количеством товаров в избранном')
+@pytest.mark.smoke
+def test_add_card_in_favorite(browser, open_catalog_page):
     """
         Проверить, что:
             1) после добавления товара в избранное на странице появляется уведомление об успешности добавления
-            2) количество товаров в избранном меняется (появляется иконка с количеством)
-            3) по клику на уведомление редиректит на страницу /favorite/
+            2) количество товаров в виджете избранное меняется (появляется иконка с количеством)
     """
-
-    page = ListingPage(browser)
     header = HeaderComponents(browser)
+    page = open_catalog_page  # Фикстура с предварительными шагами: Перейти на страницу каталога > Подождать появления заголовка
 
-    page.open_page_category_with_sorting_filters()
+    (
+        page.product_card.click_element(LocatorsForProductCard.BTN_ADDED_CARD_IN_FAVORITE)
+        .wait_visible_element(LocatorsForProductCard.NOTICE_AFTER_ADDED_CARD)
+    )
+    assert "в избранном" in page.product_card.check_text(LocatorsForProductCard.TITLE_NOTICE_AFTER_ADDED_CARD).lower(), \
+        f'Ожидали уведомление про "в избранном", получили: "{page.product_card.check_text(LocatorsForProductCard.TITLE_NOTICE_AFTER_ADDED_CARD).lower()}"'
 
-    #    1. Проверяю, что на странице раздела есть карточки товаров:
-    assert page.get_product_count() > 0, 'На странице раздела нет карточек товаров'
-
-    page.product_card.click_button_add_cart_in_favorite()
-
-    #    2. Проверяю, что после добавления товара в избранное на странице появилось уведомление об успешности добавления:
-    assert page.product_card.check_notification_after_added_in_favorite() > 0, 'Уведомление об успешности добавления товара в избранное не появилось на странице'
-
-    #    3. Проверяю счетчик
-    counter_value = header.get_favorite_counter_value()#; print(f'\nТоваров в избранном:  {counter_value}')
-    assert counter_value != "", 'Счетчик сравнения не появился в иконке "Избранное" или он пуст'
-    assert int(counter_value) > 0, f'Счетчик избранного не увеличился, сейчас: {counter_value}'
+    (
+        page.product_card.click_element(LocatorsForProductCard.BTN_CLOSE_NOTICE)  # Закрываю уведомление
+        .is_invisible_element(LocatorsForProductCard.NOTICE_AFTER_ADDED_CARD)  # Жду исчезновения уведомления об успешности добавления товара в избранное
+    )
+    assert header.is_visible_element(header.favorite_widget.count), 'Иконки с количеством товаров в виджете "В избранном" не появилось'
+    assert int(header.check_text(header.favorite_widget.count)) > 0, 'Счетчик в виджете "В избранном" пустой'
 
 
 @allure.feature('Страница раздела каталога')
-@allure.story('Проверить, что: 1) после добавления товара в корзину на странице появляется уведомление об успешности добавления; 2) количество товаров в корзине меняется (появляется иконка с количеством)')
+@allure.story('Проверить, что по клику на уведомление редиректит на страницу раздела "Избранное"')
 @pytest.mark.smoke
-def test_add_card_in_basket(browser):
+def test_click_notice_after_added_card_in_favorite(browser, open_catalog_page):
+    """ Проверить, что по клику на уведомление редиректит на страницу раздела "Избранное" """
+    header = HeaderComponents(browser)
+    page = open_catalog_page  # Фикстура с предварительными шагами: Перейти на страницу каталога > Подождать появления заголовка
+
+    (
+        page.product_card.click_element(LocatorsForProductCard.BTN_ADDED_CARD_IN_FAVORITE)
+        .wait_visible_element(LocatorsForProductCard.NOTICE_AFTER_ADDED_CARD)
+        .click_element(LocatorsForProductCard.NOTICE_AFTER_ADDED_CARD)  # Клик по уведомлению
+    )
+    assert "/personal/favorite/" in browser.current_url, 'Переход на страницу "Избранное" не произошел'
+
+
+    # ==================================================================================================================
+    # КОРЗИНА :
+    # ==================================================================================================================
+@allure.feature('Страница раздела каталога')
+@allure.story('Проверить, что после добавления товара в корзину на странице появляется уведомление об успешности добавления и в виджете хедера появляется иконка с количеством товаров в корзине')
+@pytest.mark.smoke
+def test_add_card_in_basket(browser, open_catalog_page):
     """
         Проверить, что:
             1) после добавления товара в корзину на странице появляется уведомление об успешности добавления
-            2) количество товаров в корзине меняется (появляется иконка с количеством)
-            3) по клику на уведомление редиректит на страницу /basket/
+            2) количество товаров в виджете корзины меняется (появляется иконка с количеством)
     """
-
-    page = ListingPage(browser)
     header = HeaderComponents(browser)
+    page = open_catalog_page  # Фикстура с предварительными шагами: Перейти на страницу каталога > Подождать появления заголовка
 
-    page.open_page_category_with_sorting_filters()
+    (
+        page.product_card.click_element(LocatorsForProductCard.BTN_ADDED_CARD_IN_BASKET)
+        .wait_visible_element(LocatorsForProductCard.NOTICE_AFTER_ADDED_CARD)
+    )
+    assert "в корзине" in page.product_card.check_text(LocatorsForProductCard.TITLE_NOTICE_AFTER_ADDED_CARD).lower(), \
+        f'Ожидали уведомление про "в корзине", получили: "{page.product_card.check_text(LocatorsForProductCard.TITLE_NOTICE_AFTER_ADDED_CARD).lower()}"'
 
-    #    1. Проверяю, что на странице раздела есть карточки товаров:
-    assert page.get_product_count() > 0, 'На странице раздела нет карточек товаров'
+    (
+        page.product_card.click_element(LocatorsForProductCard.BTN_CLOSE_NOTICE)  # Закрываю уведомление
+        .is_invisible_element(LocatorsForProductCard.NOTICE_AFTER_ADDED_CARD)  # Жду исчезновения уведомления об успешности добавления товара в корзину
+    )
+    assert header.is_visible_element(header.basket_widget.count), 'Иконки с количеством товаров в виджете "Корзина" не появилось'
+    assert int(header.check_text(header.basket_widget.count)) > 0, 'Счетчик в виджете "Корзина" пустой'
 
-    page.product_card.click_button_add_cart_in_basket()
 
-    #    2. Проверяю, что после добавления товара в корзину на странице появилось уведомление об успешности добавления:
-    assert page.product_card.check_notification_after_added_in_basket() > 0, 'Уведомление об успешности добавления товара в корзину не появилось на странице'
+@allure.feature('Страница раздела каталога')
+@allure.story('Проверить, что по клику на уведомление редиректит на страницу раздела "Корзина"')
+@pytest.mark.smoke
+def test_click_notice_after_added_card_in_basket(browser, open_catalog_page):
+    """ Проверить, что по клику на уведомление редиректит на страницу раздела "Корзина" """
+    header = HeaderComponents(browser)
+    page = open_catalog_page  # Фикстура с предварительными шагами: Перейти на страницу каталога > Подождать появления заголовка
 
-    #    3. Проверяю счетчик
-    counter_value = header.get_basket_counter_value()#; print(f'\nТоваров в корзине:  {counter_value}')
-    assert counter_value != "", 'Счетчик корзины не появился в иконке "Корзина" или он пуст'
-    assert int(counter_value) > 0, f'Счетчик корзины не увеличился, сейчас: {counter_value}'
+    (
+        page.product_card.click_element(LocatorsForProductCard.BTN_ADDED_CARD_IN_BASKET)
+        .wait_visible_element(LocatorsForProductCard.NOTICE_AFTER_ADDED_CARD)
+        .click_element(LocatorsForProductCard.NOTICE_AFTER_ADDED_CARD)  # Клик по уведомлению
+    )
+    assert "/basket/" in browser.current_url, 'Переход на страницу "Корзина" не произошел'
