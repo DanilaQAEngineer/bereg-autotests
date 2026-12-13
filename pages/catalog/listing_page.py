@@ -86,6 +86,12 @@ class ListingPage(BasePage):
         WebDriverWait(self.driver, timeout).until(EC.invisibility_of_element_located(locator))
         return self
 
+    @allure.step('Метод подсчёта количества элементов на странице')
+    def get_count_elements(self, locator) -> int:
+        """ Возвращает точное количество видимых карточек товаров """
+        cards = self.driver.find_elements(*locator)
+        return len(cards)
+
     @allure.step('Метод получения текста')
     def check_text(self, locator) -> str:
         """ Универсальный метод проверки текста заголовков или ошибок под полями """
@@ -98,18 +104,3 @@ class ListingPage(BasePage):
         element = self.find(locator)
         value = element.get_attribute('value')
         return bool(value and value.strip())
-
-    @allure.step('Метод проверки наличия карточек в результирующем списке (в выпадашке)')
-    def get_search_results_count(self, locator) -> int:
-        """Возвращает количество найденных элементов в выпадашке"""
-        #    1) Жду, когда хотя бы один элемент появится в списке (на случай долгой загрузки)
-        self.find(locator)
-        #    2) Возвращаю длину полученного списка
-        return len(self.find_all(locator))
-
-    @allure.step('Метод получения количества товаров в сравнении')  # ВОЗМОЖНО, ТАК НОРМ БУДЕТ
-    def get_counter_value_in_widget(self, locator, expected_value: str = '1', timeout: int = 10) -> str:
-        # Значение '1' здесь только для удобства, можно передать любое другое значение
-        WebDriverWait(self.driver, 10).until(
-            EC.text_to_be_present_in_element(locator, expected_value))  # Жду, когда там появится хотя бы 1
-        return self.get_text(locator)

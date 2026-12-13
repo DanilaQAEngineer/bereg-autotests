@@ -43,6 +43,9 @@ def browser(request):
     if browser == "chrome":
         options = ChromeOptions()
         options.add_argument("--incognito")
+        options.add_argument('--ignore-certificate-errors')
+        options.add_argument('--ignore-ssl-errors')
+        options.add_argument('--allow-insecure-localhost')
         if headless:
             options.add_argument("--headless=new")
         options.add_argument("--window-size=1920,1080")

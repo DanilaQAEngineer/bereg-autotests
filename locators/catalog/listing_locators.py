@@ -35,12 +35,25 @@ class LocatorsForListing:
     SEARCH_INPUT_ON_PAGE_WITH_RESULTS = (By.CSS_SELECTOR, 'div.container input.search-input')  # Строка поиска
     FILTERS_AND_SORT_ON_PAGE_WITH_RESULTS = (By.CSS_SELECTOR, 'div.main-wrapper div.filter-panel')  # Блок фильтров
     PRODUCT_CARDS = (By.CSS_SELECTOR, 'div.catalog-block div.catalog-item')  # Общий класс карточки товара на странице каталога
+    PRICE_IN_CARD_SEARCH_PAGE_WITH_RESULTS = (By.CSS_SELECTOR, 'div.catalog-block__info-top span.price__new-val')  # Цена в карточке
+    TITLE_IN_CARD_SEARCH_PAGE_WITH_RESULTS = (By.CSS_SELECTOR, 'div.catalog-block__info-top a.switcher-title')  # Название в карточке
     BTN_LOAD_MORE_CARDS = (By.CSS_SELECTOR, 'div.bottom_nav_wrapper span.btn-transparent')  # Кнопка "Загрузить ещё"
     PAGINATION = (By.CSS_SELECTOR, 'div.bottom_nav_wrapper a.arrows-pagination__next')  # Пагинация
+    PAGE_2_IN_PAGINATION = (By.XPATH, '//div[contains(@class, "bottom_nav_wrapper")]//span[text()="2"]')  # Активная стр 2 в пагинации (после клика "Загрузить ещё")
+    PAGE_3_IN_PAGINATION = (By.XPATH,'//div[contains(@class, "bottom_nav_wrapper")]//span[text()="3"]')  # Активная стр 2 в пагинации (после клика "Загрузить ещё")
+    BTN_NEXT_PAGE_IN_PAGINATION = (By.CSS_SELECTOR, 'div.bottom_nav_wrapper a[title="След."]')  # Кнопка > в пагинации (сл.страница)
+    BTN_PREV_PAGE_IN_PAGINATION = (By.CSS_SELECTOR, 'div.bottom_nav_wrapper a[title="Пред."]')  # Кнопка < в пагинации (сл.страница)
     # PRODUCT_NAME = (By.CSS_SELECTOR, 'div.catalog-block div.catalog-item a.dark_link')  # Локатор названия карточки (для дальнейшего перехода карточку товара)
     # BTN_FAST_WATCH = (By.CSS_SELECTOR, 'div.catalog-block div.btn-default[data-name="fast_view"]')  # Кнопка "Быстрый просмотр"
     # PRICE_NEW = (By.CSS_SELECTOR, 'div.catalog-block span.price__new-val')  # Актуальная цена в карточке товара
     # PRICE_OLD = (By.CSS_SELECTOR, 'div.catalog-block span.price__old-val')  # Старая цена в карточке товара (зачёркнутая)
 
-    # --- Сортировка :
-    SORT_DROPDOWN_ON_RESULT_SEARCH_PAGE = (By.XPATH, '(//div[contains(@class, "line-block__item")]//span[text()="По релевантности"])[3]')  # Кнопка выбора сортировки на странице
+    # ==================================================================================================================
+    # СТРАНИЦА С РЕЗУЛЬТАТАМИ ПОИСКА ПО САЙТУ > СОРТИРОВКА :
+    # ==================================================================================================================
+    SORT_DROPDOWN_ON_RESULT_SEARCH_PAGE = (By.XPATH, '(//div[contains(@class, "filter-compact-block")]//span[text()="По релевантности"])[1]')  # Кнопка выбора сортировки на странице
+    DROPDOWN_SORT_DROPDOWN_ON_RESULT_SEARCH_PAGE = (By.XPATH, '(//div[@class="dropdown-select__list dropdown-menu-wrapper"])[2]')  # Дропдаун с параметрами сортировки
+    SELECT_ASC_SORT_BY_PRICE_IN_DROPDOWN = (By.XPATH, '(//a[text()="Сначала дешевые"])[2]')  # Параметр сортировки "Сначала дешёвые" в вып.списке
+    SELECT_DESC_SORT_BY_PRICE_IN_DROPDOWN = (By.XPATH, '(//a[text()="Сначала дорогие"])[2]')  # Параметр сортировки "Сначала дешёвые" в вып.списке
+    SELECT_ASC_SORT_BY_ALPHABET_IN_DROPDOWN = (By.XPATH, '(//a[text()="С начала алфавита"])[2]')  # Параметр сортировки "С начала алфавита" в вып.списке
+    SELECT_DESC_SORT_BY_ALPHABET_IN_DROPDOWN = (By.XPATH, '(//a[text()="С конца алфавита"])[2]')  # Параметр сортировки "С конца алфавита" в вып.списке
