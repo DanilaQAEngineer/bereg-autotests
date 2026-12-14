@@ -154,3 +154,6 @@ def test_search_results_desc_sorting_by_alphabet(search_results_page):
     # Сортирую без учёта регистра (key=str.lower)
     assert titles == sorted(titles, key=str.lower, reverse=True), \
         f'Названия НЕ отсортированы по алфавиту (Я-А): ожидали = {sorted(titles, key=str.lower, reverse=True)}, получили = {titles}'
+
+
+### как время будет, добавить больше кейсов для сортировки/фильтрации: покрыть все параметры ###

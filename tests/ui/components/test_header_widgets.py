@@ -1,7 +1,5 @@
 import pytest
 import allure
-import time
-
 
 from config.settings import settings
 from pages.components.header import HeaderComponents

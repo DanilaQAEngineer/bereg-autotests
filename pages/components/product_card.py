@@ -1,12 +1,9 @@
 import allure
-from selenium.webdriver.common.by import By
 from selenium.webdriver.common.action_chains import ActionChains
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
-
 from pages.base_page import BasePage
-from locators.components.product_card_locators import LocatorsForProductCard
 
 
 class ProductCardComponent(BasePage):
@@ -38,13 +35,6 @@ class ProductCardComponent(BasePage):
         self.type(locator, value)
         return self
 
-    @allure.step('Метод раскрытия выпадающего меню_списка (ховер)')
-    def open_hover(self, locator):
-        # Selenium не имеет встроенного hover, поэтому для наведения курсора на элемент (чтоб появилась выпадашка) используем ActionChains
-        element = self.find(locator)
-        ActionChains(self.driver).move_to_element(element).perform()
-        return self
-
     @allure.step('Универсальный метод очистки поля')
     def clear_field(self, locator):
         """ Универсальный метод удаления значений из инпут-полей """
@@ -56,7 +46,7 @@ class ProductCardComponent(BasePage):
     # === ПРОВЕРКИ ===
     # ==================================================================================================================
     @allure.step('Метод ожидания видимости элемента {locator}')
-    def wait_visible_element(self, locator, timeout=10):
+    def wait_visible_element(self, locator, timeout=10) -> bool:
         """
         Ждет, пока элемент станет видимым на странице (метод нужен для того, чтобы искать какой-то элемент перед действием (замена time.sleep))
         (ставлю его перед прогрузкой какого-то элемента на странице)

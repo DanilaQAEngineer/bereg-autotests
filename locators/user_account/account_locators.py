@@ -25,13 +25,15 @@ class LocatorsForAccount:
     # ==================================================================================================================
     # ТАБ "ИЗБРАННЫЕ ТОВАРЫ" :
     # ==================================================================================================================
-    TEXT_EMPTY_PAGE_FAVORITE = (By.CSS_SELECTOR, 'div.cabinte-page div.alert-success')  # Избранные товары > Текстовка на странице пустого раздела
+    BREADCRUMBS_IN_FAVORITE_TAB = (By.CSS_SELECTOR, 'div#navigation div.breadcrumbs')
+    CARDS_IN_FAVORITE_TAB = (By.CSS_SELECTOR, 'div.catalog-block div.catalog-item')
+    TEXT_EMPTY_PAGE_IN_FAVORITE_TAB = (By.CSS_SELECTOR, 'div.cabinte-page div.alert-success')  # Избранные товары > Текстовка на странице пустого раздела
 
     #    Кнопки:
+    BTN_CLEAR_IN_FAVORITE_TAB = (By.CSS_SELECTOR, 'div.topic div.js_clear_favorits')  # Избранные товары > Кнопка "Очистить"
     BTN_EXIT = (By.XPATH, '(//*[@class="dark_link top-level-link rounded-x  link-with-flag"])[8]')  # Выйти из ЛК
     #BTN_WRITE_MESSAGE = (By.CLASS_NAME, 'div.rounded-x span[data-name="question"]')  # Помощь > Кнопка "Написаться сообщение"
     BTN_WRITE_MESSAGE = (By.CSS_SELECTOR, 'div.rounded-x span[data-name="question"]')  # Помощь > Кнопка "Написаться сообщение"
-    BTN_CLEAR = (By.CSS_SELECTOR, 'div.topic div.js_clear_favorits')  # Избранные товары > Кнопка "Очистить"
 
     # ==================================================================================================================
     # ТАБ "ЗАКАЗЫ" :

@@ -37,7 +37,7 @@ class AccountPage(BasePage):
     # === ПРОВЕРКИ ===
     # ==================================================================================================================
     @allure.step('Метод ожидания видимости элемента {locator} на странице')
-    def wait_visible_element(self, locator, timeout=10):
+    def wait_visible_element(self, locator, timeout=10) -> bool:
         """
         Ждём, когда элемент станет видимым на странице (нужен для того, чтобы искать какой-то элемент перед действием (замена time.sleep))
         (ставлю его перед прогрузкой какого-то элемента на странице -- полная загрузка страницы)
@@ -50,6 +50,12 @@ class AccountPage(BasePage):
         """ Универсальный метод проверки/наличия/отображения элемента на странице """
         WebDriverWait(self.driver, 10).until(EC.visibility_of_element_located(locator))
         return self.is_visible(locator)
+
+    @allure.step('Метод проверки, что элемента нет на странице')
+    def is_invisible_element(self, locator, timeout=5):
+        """ Универсальный метод проверки, что элемент НЕ виден или отсутствует в DOM """
+        WebDriverWait(self.driver, timeout).until(EC.invisibility_of_element_located(locator))
+        return self
 
     @allure.step('Метод получения текста')
     def check_text(self, locator) -> str:

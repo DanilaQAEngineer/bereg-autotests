@@ -13,7 +13,8 @@ from pages.auth.register_page import RegisterPage
 @pytest.fixture
 def auth_modal_opened(browser):
     """
-        Фикстура с предварительными шагами до тестирования авторизации
+        Фикстура с предварительными шагами до начала тестирования авторизации:
+            Перейти на главную > Кликнуть на виджет "Войти/ЛК" > Подождать появления модалки
     """
     header = HeaderComponents(browser)
     auth_modal = AuthModalComponent(browser)
@@ -29,7 +30,8 @@ def auth_modal_opened(browser):
 @pytest.fixture
 def registration_page_opened(browser):
     """
-        Фикстура с предварительными шагами до тестирования регистрации
+        Фикстура с предварительными шагами до начала тестирования регистрации:
+            Перейти на главную > Кликнуть на виджет "Войти/ЛК" > Подождать появления модалки > Кликнуть "Зарегистрироваться" > Подождать полной загрузки страницы с формой регистрации
     """
     header = HeaderComponents(browser)
     auth_modal = AuthModalComponent(browser)

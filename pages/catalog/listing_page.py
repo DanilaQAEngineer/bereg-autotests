@@ -48,13 +48,6 @@ class ListingPage(BasePage):
         self.type(locator, value)
         return self
 
-    @allure.step('Метод раскрытия выпадающего меню_списка (ховер)')
-    def open_hover(self, locator):
-        # Selenium не имеет встроенного hover, поэтому для наведения курсора на элемент (чтоб появилась выпадашка) используем ActionChains
-        element = self.find(locator)
-        ActionChains(self.driver).move_to_element(element).perform()
-        return self
-
     @allure.step('Универсальный метод очистки поля')
     def clear_field(self, locator):
         """ Универсальный метод удаления значений из инпут-полей """

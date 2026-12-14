@@ -20,8 +20,7 @@ class SortPanelComponent(BasePage):
         """ Универсальный метод клика по элементу через JS (чтобы игнорировать перекрытия (попапы, баннеры)) """
         WebDriverWait(self.driver, 10).until(EC.element_to_be_clickable(locator))
         element = self.find(locator)
-        self.driver.execute_script("arguments[0].click();",
-                                   element)  # Клик через JS, чтобы игнорировать перекрытия (попапы, баннеры)
+        self.driver.execute_script("arguments[0].click();", element)  # Клик через JS, чтобы игнорировать перекрытия (попапы, баннеры)
         return self
 
     @allure.step('Метод наведения курсора на элемент ховера")')
@@ -96,7 +95,7 @@ class SortPanelComponent(BasePage):
         value = element.get_attribute('value')
         return bool(value and value.strip())
 
-    @allure.step('Метод получение списка цен со страницы в виде float')
+    @allure.step('Метод получение списка цен товаров')
     def get_all_prices_as_floats(self) -> list[float]:
         """
         Метод собирает цены всех видимых карточек товаров и возвращает их как список float.
@@ -120,7 +119,7 @@ class SortPanelComponent(BasePage):
     @allure.step('Метод получения списка названий товаров со страницы')
     def get_all_product_titles(self) -> list[str]:
         """
-        Собирает названия всех видимых карточек товаров и возвращает их как список строк.
+        Метод собирает названия всех видимых карточек товаров и возвращает их как список строк.
         Очищает текст от лишних пробелов и переносов строк.
         """
         title_elements = self.driver.find_elements(*LocatorsForListing.TITLE_IN_CARD_SEARCH_PAGE_WITH_RESULTS)

@@ -2,6 +2,7 @@ import pytest
 
 from config.settings import settings
 
+from locators.catalog.listing_locators import LocatorsForListing
 from locators.user_account.account_locators import LocatorsForAccount
 from locators.components.auth_locators import LocatorsForAuthModal
 from locators.components.header_locators import LocatorsForHeader
@@ -32,50 +33,40 @@ def authorization(browser):
 
     yield browser  # Отдаем драйвер в тест
 
-
+# ===============
+# ЛИЧНЫЙ КАБИНЕТ :
+# ===============
 @pytest.fixture
 def open_lk(browser, authorization):
     """
         Фикстура с шагами перехода в личный кабинет после успешной авторизации
     """
-    account = AccountPage(authorization)  # Прокидываю фикстуру, в которой уже прописали корректную авторизацию
+    lk = authorization  # Прокидываю фикстуру, в которой уже прописали корректную авторизацию
 
     browser.get(f'{settings.base_url}/personal/')  # Перехожу в ЛК
 
-    account.wait_visible_element(LocatorsForAccount.TITLE_IN_TAB)  # Жду прогрузки ЛК: когда появится заголовок
+    lk.wait_visible_element(LocatorsForAccount.TITLE_IN_TAB)  # Жду прогрузки ЛК: когда появится заголовок
 
-    return account
+    return lk
 
+# ===============
+# ЛИЧНЫЙ КАБИНЕТ > ТАБ "ИЗБРАННОЕ" :
+# ===============
+@pytest.fixture
+def added_card_in_favorite(browser, authorization):
+    """
+        Фикстура с предварительными шагами:
+        * Авторизоваться на сайте
+        1. Перейти на страницу каталога
+        2. Добавить карточку первого товара в избранное
+        3. Подождать появления уведомления об успешности добавления товара
+    """
+    listing = ListingPage(authorization)
 
-# @pytest.fixture
-# def account_with_favorite_item(open_lk, authorization):
-#     """
-#     Фикстура-предусловие для тестов раздела "Избранное" в ЛК.
-#
-#     Зависимости (цепочка):
-#         authorization → авторизует пользователя
-#         open_lk       → открывает ЛК (зависит от authorization)
-#
-#     Логика фикстуры:
-#         1. Пользователь уже авторизован и находится в ЛК (через open_lk)
-#         2. Уходим в каталог и добавляем первый товар в избранное
-#         3. Возвращаемся в ЛК на вкладку "Избранные товары"
-#
-#     Возвращает: AccountPage, готовый к действию (клик "Очистить" и т.п.)
-#     """
-#     # open_lk уже вернул AccountPage, у которого есть .driver
-#     listing = ListingPage(open_lk.driver)
-#
-#     # Добавляем товар в избранное из каталога
-#     (
-#         listing.open_page_category_with_sorting_filters()
-#         .product_card.click_button_add_cart_in_favorite()
-#     )
-#
-#     # Возвращаемся в ЛК и переходим на вкладку "Избранные"
-#     (
-#         open_lk.open_account_page()
-#         .click_tab_favorite_cards()
-#     )
-#
-#     return open_lk
+    browser.get(f'{settings.base_url}/catalog/rasprodazha/')  # Переходим на страницу каталога
+    (
+        listing.product_card.click_element(LocatorsForListing.BTN_ADDED_CARD_IN_FAVORITE)  # Добавляем в избранное первую карточку
+        .wait_visible_element(LocatorsForListing.NOTICE_AFTER_ADDED_CARD)
+    )
+
+    return listing

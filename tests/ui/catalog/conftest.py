@@ -12,7 +12,8 @@ from pages.catalog.listing_page import ListingPage
 @pytest.fixture
 def open_catalog_page(browser):
     """
-        Фикстура с предварительными шагами до тестирования виджетов: Перейти на страницу каталога > Подождать появления заголовка
+        Фикстура с предварительными шагами до тестирования виджетов:
+            Перейти на страницу каталога > Подождать появления заголовка
     """
     header = HeaderComponents(browser)
     page = ListingPage(browser)
@@ -26,7 +27,8 @@ def open_catalog_page(browser):
 @pytest.fixture
 def search_results_page(browser):
     """
-        Фикстура с предварительными шагами до тестирования виджетов: Перейти на главную страницу > Ввести запрос в поиск > Кликнуть кнопку "Искать"
+    Фикстура с предварительными шагами до тестирования виджетов:
+            Перейти на главную страницу > Ввести запрос в поиск > Кликнуть кнопку "Искать"
     """
     header = HeaderComponents(browser)
     search_page = ListingPage(browser)

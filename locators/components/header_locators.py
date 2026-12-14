@@ -22,6 +22,8 @@ class LocatorsForHeader:
 
     # Виджеты (иконки в шапке)
     LK_WIDGET_ICON = (By.CSS_SELECTOR, 'div.header__main-item div[data-ajax-load-block="HEADER_TOGGLE_CABINET"] a.header-cabinet__link')  # Кнопка_иконка "Войти"
+    DROPDOWN_LK = (By.CSS_SELECTOR, 'div.header__main-item div.dropdown-menu-inner')  # Вып.меню с разделами ЛК
+    FAVORITE_TAB_IN_DROPDOWN = (By.CSS_SELECTOR, 'div.cabinet-dropdown a.dropdown-menu-item[href="/personal/private/"]')
     COMPARE_WIDGET_ICON = (By.CSS_SELECTOR, 'div.line-block div[data-ajax-load-block="HEADER_TOGGLE_COMPARE"] a[title="Список сравниваемых элементов"]')  # Кнопка_иконка "Список сравниваемых элементов"
     COMPARE_COUNTER = (By.XPATH, '(//div[contains(@class, "line-block__item")]//span[@class="icon-count icon-count--compare bg-more-theme count"])[1]')  # Иконка с количеством товаров в сравнении
     FAVORITES_WIDGET_ICON = (By.CSS_SELECTOR, 'div.line-block div[data-ajax-load-block="HEADER_TOGGLE_FAVORITE"] a[title="Избранные товары"]')  # Кнопка_иконка "Избранные товары"
