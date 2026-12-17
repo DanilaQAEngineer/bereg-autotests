@@ -16,7 +16,7 @@ def test_check_favorite_tab_in_user_account(browser, added_card_in_favorite):
     browser.get(f'{settings.base_url}/personal/favorite/')  # Переходим на страницу раздела "Избранные товары" (Личный кабинет)
 
     assert "/personal/favorite/" in browser.current_url, 'Переход на страницу раздела "Избранные товары" не произошел'
-    assert favorite_tab.is_visible_element(LocatorsForAccount.BREADCRUMBS_IN_FAVORITE_TAB), 'Хлебных крошек в разделе "Избранные товары" нет'
+    assert favorite_tab.is_visible_element(LocatorsForAccount.BREADCRUMBS_IN_USER_ACCOUNT), 'Хлебных крошек в разделе "Избранные товары" нет'
     assert "избранные товары" in favorite_tab.check_text(LocatorsForAccount.TITLE_IN_TAB).lower(), \
         f'Ожидали заголовок про "избранные товары", получили: {favorite_tab.check_text(LocatorsForAccount.TITLE_IN_TAB).lower()}'
     assert favorite_tab.is_visible_element(LocatorsForAccount.BTN_CLEAR_IN_FAVORITE_TAB), 'Кнопки "Очистить" в разделе "Избранные товары" нет'

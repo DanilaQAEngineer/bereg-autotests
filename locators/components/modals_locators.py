@@ -45,23 +45,22 @@ class LocatorsForModals:
     #         нужно будет его уникальным сделать
 
     # --- Модалка "Задать вопрос" ---
-    BTN_SEND_IN_ASK_QUESTION = (By.CSS_SELECTOR, 'div#popup_iframe_wrapper input[type="submit"]')  # Кнопка "Отправить"
-
-    TITLE_IN_MODAL_ASK_QUESTION = (By.CSS_SELECTOR, 'div#popup_iframe_wrapper div.switcher-title')  # Заголовок модалки
+    TITLE_IN_MODAL_ASK_QUESTION = (By.CSS_SELECTOR, 'div.scrollbar div.title')  # Заголовок модалки
     TITLE_IN_MODAL_ASK_QUESTION_IN_ORDER_CARD = (By.CSS_SELECTOR, 'div#popup_iframe_wrapper div.switcher-title')  # Заголовок модалки (В ЛК > Заказы > Карточка заказа)
     MODAL_ASK_QUESTION = (By.CSS_SELECTOR, 'div#popup_iframe_wrapper div.scrollbar')  # Сама модалка "Задать вопрос"
     MODAL_ASK_QUESTION_IN_ORDER_CARD = (By.CSS_SELECTOR, 'div.flexbox div.popup')  # Сама модалка "Задать вопрос" (В ЛК > Заказы > Карточка заказа)
-    INPUT_NAME_IN_ASK_QUESTION = (By.CSS_SELECTOR, 'div#popup_iframe_wrapper input#POPUP_NAME')  # Поле "Ваше имя"
-    INPUT_PHONE_IN_ASK_QUESTION = (By.CSS_SELECTOR, 'div#popup_iframe_wrapper input#POPUP_PHONE')  # Поле "Телефон"
-    INPUT_EMAIL_IN_ASK_QUESTION = (By.CSS_SELECTOR, 'div#popup_iframe_wrapper input#POPUP_EMAIL')  # Поле "E-mail"
-    INPUT_INTERESTING_CARD_IN_ASK_QUESTION = (By.CSS_SELECTOR, 'div#popup_iframe_wrapper input#POPUP_NEED_PRODUCT')  # Поле "Интересующий товар/услуга"
-    INPUT_MESSAGE_IN_ASK_QUESTION = (By.CSS_SELECTOR, 'div#popup_iframe_wrapper textarea#POPUP_MESSAGE')  # Поле "Сообщение"
-    CHECKBOX_CAPTCHA_IN_ASK_QUESTION = (By.CSS_SELECTOR, 'iframe[data-testid="checkbox-iframe"]')  # Поле "Я не робот"
-    CHECKBOX_COFIDENTIONAL_IN_ASK_QUESTION = (By.CSS_SELECTOR, 'div.form-checkbox label.form-checkbox__label')  # Поле-чекбокс "Продолжая, вы соглашаетесь с "
-    CHECKED_CHECKBOX_COFIDENTIONAL_IN_ASK_QUESTION = (By.CSS_SELECTOR, 'div.form-checkbox input[type="checkbox"]')  # Поле-чекбокс "Продолжая, вы соглашаетесь с "
+    INPUT_NAME_IN_ASK_QUESTION = (By.CSS_SELECTOR, 'div.form-body input#POPUP_NAME')  # Поле "Ваше имя"
+    INPUT_PHONE_IN_ASK_QUESTION = (By.CSS_SELECTOR, 'div.form-body input#POPUP_PHONE')  # Поле "Телефон"
+    INPUT_EMAIL_IN_ASK_QUESTION = (By.CSS_SELECTOR, 'div.form-body input#POPUP_EMAIL')  # Поле "E-mail"
+    INPUT_INTERESTING_CARD_IN_ASK_QUESTION = (By.CSS_SELECTOR, 'div.form-body input#POPUP_NEED_PRODUCT')  # Поле "Интересующий товар/услуга"
+    INPUT_MESSAGE_IN_ASK_QUESTION = (By.CSS_SELECTOR, 'div.form-body textarea#POPUP_MESSAGE')  # Поле "Сообщение"
+    CHECKBOX_COFIDENTIONAL_IN_ASK_QUESTION = (By.XPATH, '//span[text()="Продолжая, вы соглашаетесь с "]')  # Поле-чекбокс "Продолжая, вы соглашаетесь с "
+    CHECKED_CHECKBOX_COFIDENTIONAL_IN_ASK_QUESTION = (By.CSS_SELECTOR, 'div.form-body input#licenses_popup_4')  # Поле-чекбокс "Продолжая, вы соглашаетесь с " (проверяем наличие флажка)
+    BTN_SEND_IN_ASK_QUESTION = (By.CSS_SELECTOR, 'div.form-footer input.btn')  # Кнопка "Отправить"
 
     ERROR_MSG_NAME_IN_ASK_QUESTION = (By.CSS_SELECTOR, 'div.form-body label#POPUP_NAME-error')  # Сообщение под пустым полем "Ваше имя": Заполните это поле!
     ERROR_MSG_PHONE_IN_ASK_QUESTION = (By.CSS_SELECTOR, 'div.form-body label#POPUP_PHONE-error')  # Сообщение под пустым полем "Телефон": Заполните это поле!
+    ERROR_MSG_EMAIL_IN_ASK_QUESTION = (By.CSS_SELECTOR, 'div.form-body label#POPUP_EMAIL-error')  # Сообщение под полем "E-mail": Неверный формат!
     ERROR_MSG_MESSAGE_IN_ASK_QUESTION = (By.CSS_SELECTOR, 'div.form-body label#POPUP_MESSAGE-error')  # Сообщение под пустым полем "Сообщение": Заполните это поле!
     ERROR_MSG_CAPTCHA_IN_ASK_QUESTION = (By.CSS_SELECTOR, 'div.form-body label#-error')  # Сообщение под пустым полем "Капча": Пройдите проверку
     ERROR_MSG_COFIDENTIONAL_IN_ASK_QUESTION = (By.CSS_SELECTOR, 'div.form-body label#licenses_popup-error')  # Сообщение под пустым полем "Политика сайта": Согласитесь с условиями

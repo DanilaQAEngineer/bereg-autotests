@@ -15,8 +15,10 @@ class LocatorsForAccount:
     TAB_SUBSCRIBES = (By.CSS_SELECTOR, 'div.left_block a[href="/personal/subscribe/"]')  # Подписки
     TAB_FAVORITE_CARDS = (By.CSS_SELECTOR, 'div.left_block a[href="/personal/favorite/"')  # Избранные товары
     TAB_HELP = (By.CSS_SELECTOR, 'div.left_block a[href="/help/faq/"]')  # Помощь
+    BTN_EXIT = (By.XPATH, '(//*[@class="dark_link top-level-link rounded-x  link-with-flag"])[8]')  # Выйти из ЛК
 
     #    Заголовки:
+    BREADCRUMBS_IN_USER_ACCOUNT = (By.CSS_SELECTOR, 'div#navigation div.breadcrumbs')
     TITLE_IN_TAB = (By.CSS_SELECTOR, 'div.main div.page-top-info h1[id="pagetitle"]')  # Заголовок в табах кабинет
 
     #    Хлебные крошки:  (нужен для возврата в ЛК, т.к. в некоторых табах непонятно куда редиректит (не в пределах ЛК))
@@ -25,15 +27,10 @@ class LocatorsForAccount:
     # ==================================================================================================================
     # ТАБ "ИЗБРАННЫЕ ТОВАРЫ" :
     # ==================================================================================================================
-    BREADCRUMBS_IN_FAVORITE_TAB = (By.CSS_SELECTOR, 'div#navigation div.breadcrumbs')
     CARDS_IN_FAVORITE_TAB = (By.CSS_SELECTOR, 'div.catalog-block div.catalog-item')
     TEXT_EMPTY_PAGE_IN_FAVORITE_TAB = (By.CSS_SELECTOR, 'div.cabinte-page div.alert-success')  # Избранные товары > Текстовка на странице пустого раздела
 
-    #    Кнопки:
     BTN_CLEAR_IN_FAVORITE_TAB = (By.CSS_SELECTOR, 'div.topic div.js_clear_favorits')  # Избранные товары > Кнопка "Очистить"
-    BTN_EXIT = (By.XPATH, '(//*[@class="dark_link top-level-link rounded-x  link-with-flag"])[8]')  # Выйти из ЛК
-    #BTN_WRITE_MESSAGE = (By.CLASS_NAME, 'div.rounded-x span[data-name="question"]')  # Помощь > Кнопка "Написаться сообщение"
-    BTN_WRITE_MESSAGE = (By.CSS_SELECTOR, 'div.rounded-x span[data-name="question"]')  # Помощь > Кнопка "Написаться сообщение"
 
     # ==================================================================================================================
     # ТАБ "ЗАКАЗЫ" :
@@ -91,3 +88,38 @@ class LocatorsForAccount:
     TITLE_BLOCK_1_AFTER_SUCCESS_SUBSCRIBE = (By.XPATH, '(//h4[text()="Подтверждение подписки"])')  # ЛК > Подписки > Заголовок "Подтверждение подписки"
     BLOCK_2_AFTER_SUCCESS_SUBSCRIBE = (By.CSS_SELECTOR, 'div.right_block div.status-block')  # ЛК > Подписки > Блок "Состояние подписки" после успешной подписки
     TITLE_BLOCK_2_AFTER_SUCCESS_SUBSCRIBE = (By.XPATH, '(//h4[text()="Состояние подписки"])')  # ЛК > Подписки > Заголовок "Состояние подписки"
+
+    # ==================================================================================================================
+    # ТАБ "ПОМОЩЬ" :
+    # ==================================================================================================================
+    DESCRIPTION_IN_HELP_TAB = (By.CSS_SELECTOR, 'div.right_block div.text_before_items')  # Помощь > Блок с описанием
+    TAB_QUESTION_DOST = (By.XPATH, '//div[contains(@class, "tab")]//a[text()="Вопросы о доставке"]')  # Помощь > Таб "Вопросы о доставке"
+    DIV_SAMOVYVOZ = (By.XPATH, '(//div[contains(@class, "faq-accordion__item")]//div[@data-toggle="collapse"])[1]')  # Таб "Вопросы о доставке" > Возможен ли самовывоз заказанного товара?
+    DETAILS_DIV_SAMOVYVOZ = (By.XPATH, '(//div[contains(@class, "accordion-body")]//div[@class="faq-accordion__detail-text"])[1]')  # Таб "Вопросы о доставке" > Возможен ли самовывоз заказанного товара? > Содержание внутри раскрытого блока
+    DIV_DOSTAVKA = (By.XPATH, '(//div[contains(@class, "faq-accordion__item")]//div[@data-toggle="collapse"])[2]')  # Таб "Вопросы о доставке" > Как осуществляется доставка по России?
+    DETAILS_DIV_DOSTAVKA = (By.XPATH, '(//div[contains(@class, "accordion-body")]//div[@class="faq-accordion__detail-text"])[2]')  # Таб "Вопросы о доставке" > Как осуществляется доставка по России? > Содержание внутри раскрытого блока
+    TAB_QUESTION_VOZVR = (By.XPATH, '//div[contains(@class, "tab")]//a[text()="Вопросы по возврату"]')  # Помощь > Таб "Вопросы по возврату"
+    DIV_USL_VOZVRATA = (By.XPATH, '(//div[contains(@class, "faq-accordion__item")]//div[@data-toggle="collapse"])[3]')  # Таб "Вопросы по возврату" > При каких условиях возможен возврат товара?
+    DETAILS_DIV_USL_VOZVRATA = (By.XPATH, '(//div[contains(@class, "accordion-body")]//div[@class="faq-accordion__detail-text"])[3]')  # Таб "Вопросы по возврату" > При каких условиях возможен возврат товара? > Содержание внутри раскрытого блока
+    DIV_VOZVRAT_TOVARA = (By.XPATH, '(//div[contains(@class, "faq-accordion__item")]//div[@data-toggle="collapse"])[4]')  # Таб "Вопросы по возврату" > Какой товар подлежит возврату?
+    DETAILS_DIV_VOZVRAT_TOVARA = (By.XPATH, '(//div[contains(@class, "accordion-body")]//div[@class="faq-accordion__detail-text"])[4]')  # Таб "Вопросы по возврату" > Какой товар подлежит возврату? > Содержание внутри раскрытого блока
+    TAB_QUESTION_OBSH = (By.XPATH, '//div[contains(@class, "tab")]//a[text()="Общие вопросы"]')  # Помощь > Таб "Общие вопросы"
+    DIV_OPLATA_ZAKAZA = (By.XPATH, '(//div[contains(@class, "faq-accordion__item")]//div[@data-toggle="collapse"])[5]')  # Таб "Общие вопросы" > Как можно оплатить заказ?
+    DETAILS_DIV_OPLATA_ZAKAZA = (By.XPATH, '(//div[contains(@class, "accordion-body")]//div[@class="faq-accordion__detail-text"])[5]')  # Таб "Общие вопросы" > Как можно оплатить заказ? > Содержание внутри раскрытого блока
+    DIV_OFORM_ZAKAZA = (By.XPATH, '(//div[contains(@class, "faq-accordion__item")]//div[@data-toggle="collapse"])[6]')  # Таб "Общие вопросы" > Как оформить заказ?
+    DETAILS_DIV_OFORM_ZAKAZA = (By.XPATH, '(//div[contains(@class, "accordion-body")]//div[@class="faq-accordion__detail-text"])[6]')  # Таб "Общие вопросы" > Как оформить заказ? > Содержание внутри раскрытого блока
+
+    # ==================================================================================================================
+    # ТАБ "ПОМОЩЬ" > МОДАЛКА "ЗАДАТЬ ВОПРОС" :
+    # ==================================================================================================================
+    BLOCK_ASK_QUESTION = (By.CSS_SELECTOR, 'div.rounded-x div.order-info-block')  # Помощь > Табы "Вопросы о доставке/возврату/общие" > Блок "Задать вопрос"
+    BTN_WRITE_QUESTION = (By.CSS_SELECTOR, 'div.rounded-x span[data-name="question"]')  # Помощь > Блок "Задать вопрос" > Кнопка "Написать сообщение"
+    TITLE_IN_MODAL_ASK_QUESTION = (By.CSS_SELECTOR, 'div.scrollbar div.title')  # Помощь > Блок "Задать вопрос" > Модалка "Задать вопрос" > Заговок
+    INPUT_NAME_IN_MODAL_ASK_QUESTION = (By.CSS_SELECTOR, 'div.form-body input#POPUP_NAME')  # Помощь > Блок "Задать вопрос" > Модалка "Задать вопрос" > Поле "Ваше имя"
+    INPUT_PHONE_IN_MODAL_ASK_QUESTION = (By.CSS_SELECTOR, 'div.form-body input#POPUP_PHONE')  # Помощь > Блок "Задать вопрос" > Модалка "Задать вопрос" > Поле "Телефон"
+    INPUT_EMAIL_IN_MODAL_ASK_QUESTION = (By.CSS_SELECTOR, 'div.form-body input#POPUP_EMAIL')  # Помощь > Блок "Задать вопрос" > Модалка "Задать вопрос" > Поле "E-Mail"
+    INPUT_INTERESTING_TOVAR_IN_MODAL_ASK_QUESTION = (By.CSS_SELECTOR, 'div.form-body input#POPUP_NEED_PRODUCT')  # Помощь > Блок "Задать вопрос" > Модалка "Задать вопрос" > Поле "Интересующий товар/услуга"
+    INPUT_MESSAGE_IN_MODAL_ASK_QUESTION = (By.CSS_SELECTOR, 'div.form-body textarea#POPUP_MESSAGE')  # Помощь > Блок "Задать вопрос" > Модалка "Задать вопрос" > Поле "Сообщение"
+    CHECKBOX_IN_MODAL_ASK_QUESTION = (By.XPATH, '//span[text()="Продолжая, вы соглашаетесь с "]')  # Помощь > Блок "Задать вопрос" > Модалка "Задать вопрос" > Чекбокс "Продолжая, вы соглашаетесь с..."
+    CHECK_VALUE_CHECBOX_IN_MODAL_ASK_QUESTION = (By.CSS_SELECTOR, 'div.form-body input#licenses_popup_4')  # Помощь > Блок "Задать вопрос" > Модалка "Задать вопрос" > Чекбокс "Продолжая, вы соглашаетесь с..." > (проверяем наличие флажка)
+    BTN_SEND_IN_MODAL_ASK_QUESTION = (By.CSS_SELECTOR, 'div.form-footer input.btn')  # Помощь > Блок "Задать вопрос" > Модалка "Задать вопрос" > Кнопка "Отправить"

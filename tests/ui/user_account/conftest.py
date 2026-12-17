@@ -49,9 +49,9 @@ def open_lk(browser, authorization):
 
     return lk
 
-# ===============
+# =================================
 # ЛИЧНЫЙ КАБИНЕТ > ТАБ "ИЗБРАННОЕ" :
-# ===============
+# =================================
 @pytest.fixture
 def added_card_in_favorite(browser, authorization):
     """
@@ -69,4 +69,26 @@ def added_card_in_favorite(browser, authorization):
         .wait_visible_element(LocatorsForListing.NOTICE_AFTER_ADDED_CARD)
     )
 
-    return listing
+    return AccountPage(authorization)
+
+# ==============================
+# ЛИЧНЫЙ КАБИНЕТ > ТАБ "ПОМОЩЬ" :
+# ==============================
+@pytest.fixture(scope='function')
+def open_help_tab(browser, authorization):
+    """
+        Фикстура с предварительными шагами:
+        * Авторизоваться на сайте
+        1. Перейти на страницу каталога
+        2. Добавить карточку первого товара в избранное
+        3. Подождать появления уведомления об успешности добавления товара
+    """
+    help_tab = AccountPage(authorization)
+
+    browser.get(f'{settings.base_url}/help/faq/')  # Переходим на страницу таба "Помощь"
+
+    (
+        help_tab.wait_visible_element(LocatorsForAccount.TITLE_IN_TAB)  # Жду появления заголовка на странице таба
+    )
+
+    return AccountPage(authorization)
