@@ -84,7 +84,10 @@ def test_check_all_errors(registration_page_opened, locator, expected_text, fiel
 @pytest.mark.parametrize(
     'email', [
         ('abcdgmail.com'),
-        ('абвгд@mail.ru')
+        ('абвгд@mail.ru'),
+        (' abcd@gmail.com'),
+        ('abcd@gmail..com'),
+        ('abcd@gmail@.com')
     ]
 )
 @pytest.mark.smoke

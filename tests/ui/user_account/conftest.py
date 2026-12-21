@@ -49,6 +49,26 @@ def open_lk(browser, authorization):
 
     return lk
 
+# ==============================
+# ЛИЧНЫЙ КАБИНЕТ > ТАБ "ЛИЧНЫЕ ДАННЫЕ" :
+# ==============================
+@pytest.fixture(scope='function')
+def open_personal_data_tab(browser, authorization):
+    """
+        Фикстура с предварительными шагами:
+        * Авторизоваться на сайте
+        1. Перейти в ЛК: Таб "Личные данные"
+    """
+    personal_data_tab = AccountPage(authorization)
+
+    browser.get(f'{settings.base_url}/personal/private/')  # Переходим на страницу таба "Личные данные"
+
+    (
+        personal_data_tab.wait_visible_element(LocatorsForAccount.TITLE_IN_TAB)  # Жду появления заголовка на странице таба
+    )
+
+    return AccountPage(authorization)
+
 # =================================
 # ЛИЧНЫЙ КАБИНЕТ > ТАБ "ИЗБРАННОЕ" :
 # =================================
@@ -79,13 +99,31 @@ def open_help_tab(browser, authorization):
     """
         Фикстура с предварительными шагами:
         * Авторизоваться на сайте
-        1. Перейти на страницу каталога
-        2. Добавить карточку первого товара в избранное
-        3. Подождать появления уведомления об успешности добавления товара
+        1. Перейти в ЛК: Таб "Помощь"
     """
     help_tab = AccountPage(authorization)
 
     browser.get(f'{settings.base_url}/help/faq/')  # Переходим на страницу таба "Помощь"
+
+    (
+        help_tab.wait_visible_element(LocatorsForAccount.TITLE_IN_TAB)  # Жду появления заголовка на странице таба
+    )
+
+    return AccountPage(authorization)
+
+# ==============================
+# ЛИЧНЫЙ КАБИНЕТ > ТАБ "ЗАКАЗЫ" :
+# ==============================
+@pytest.fixture(scope='function')
+def open_orders_tab(browser, authorization):
+    """
+        Фикстура с предварительными шагами:
+        * Авторизоваться на сайте
+        1. Перейти в ЛК: Таб "Заказы"
+    """
+    help_tab = AccountPage(authorization)
+
+    browser.get(f'{settings.base_url}/personal/orders/')  # Переходим на страницу таба "Заказы"
 
     (
         help_tab.wait_visible_element(LocatorsForAccount.TITLE_IN_TAB)  # Жду появления заголовка на странице таба

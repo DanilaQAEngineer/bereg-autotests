@@ -5,8 +5,15 @@ class LocatorsForAccount:
     """ Локаторы для личного кабинета """
 
     # ==================================================================================================================
-    # БОКОВОЕ МЕНЮ С РАЗДЕЛАМИ ЛК :
+    # ЛК > БОКОВОЕ МЕНЮ С РАЗДЕЛАМИ ЛК :
     # ==================================================================================================================
+    #    Заголовки:
+    BREADCRUMBS_IN_USER_ACCOUNT = (By.CSS_SELECTOR, 'div#navigation div.breadcrumbs')
+    TITLE_IN_TAB = (By.CSS_SELECTOR, 'div.main div.page-top-info h1[id="pagetitle"]')  # Заголовок в табах кабинет
+
+    #    Хлебные крошки:  (нужен для возврата в ЛК, т.к. в некоторых табах непонятно куда редиректит (не в пределах ЛК))
+    BREADCRUMBS_PERSONAL_CABINET = (By.CSS_SELECTOR, 'div.cowl a[title="Личный кабинет"]')
+
     TAB_PERSONAL_CABINET = (By.CSS_SELECTOR, 'div.left_block a[href="/personal/index.php"]')  # Мой кабинет
     TAB_PERSONAL_DATA = (By.CSS_SELECTOR, 'div.left_block a[href="/personal/private/"]')  # Личные данные
     TAB_PERSONAL_CHECK = (By.CSS_SELECTOR, 'div.left_block a[href="/personal/account/"]')  # Личный счёт
@@ -17,15 +24,8 @@ class LocatorsForAccount:
     TAB_HELP = (By.CSS_SELECTOR, 'div.left_block a[href="/help/faq/"]')  # Помощь
     BTN_EXIT = (By.XPATH, '(//*[@class="dark_link top-level-link rounded-x  link-with-flag"])[8]')  # Выйти из ЛК
 
-    #    Заголовки:
-    BREADCRUMBS_IN_USER_ACCOUNT = (By.CSS_SELECTOR, 'div#navigation div.breadcrumbs')
-    TITLE_IN_TAB = (By.CSS_SELECTOR, 'div.main div.page-top-info h1[id="pagetitle"]')  # Заголовок в табах кабинет
-
-    #    Хлебные крошки:  (нужен для возврата в ЛК, т.к. в некоторых табах непонятно куда редиректит (не в пределах ЛК))
-    BREADCRUMBS_PERSONAL_CABINET = (By.CSS_SELECTOR, 'div.cowl a[title="Личный кабинет"]')
-
     # ==================================================================================================================
-    # ТАБ "ИЗБРАННЫЕ ТОВАРЫ" :
+    # ЛК > ТАБ "ИЗБРАННЫЕ ТОВАРЫ" :
     # ==================================================================================================================
     CARDS_IN_FAVORITE_TAB = (By.CSS_SELECTOR, 'div.catalog-block div.catalog-item')
     TEXT_EMPTY_PAGE_IN_FAVORITE_TAB = (By.CSS_SELECTOR, 'div.cabinte-page div.alert-success')  # Избранные товары > Текстовка на странице пустого раздела
@@ -33,15 +33,15 @@ class LocatorsForAccount:
     BTN_CLEAR_IN_FAVORITE_TAB = (By.CSS_SELECTOR, 'div.topic div.js_clear_favorits')  # Избранные товары > Кнопка "Очистить"
 
     # ==================================================================================================================
-    # ТАБ "ЗАКАЗЫ" :
+    # ЛК > ТАБ "ЗАКАЗЫ" :
     # ==================================================================================================================
     TEXT_EMPTY_PAGE_ORDERS = (By.CSS_SELECTOR, 'div.cabinte-page div.alert-warning')  # Заказы > Текстовка на странице пустого раздела (когда по фильтрам нет результатов)
-    DROPDOWN_STATUS_ORDER = (By.CSS_SELECTOR, 'div.content-md div[data-name="by_status"]')  # Дропдаун "Статус заказа"
+    SORT_STATUS_ORDER = (By.CSS_SELECTOR, 'div.content-md div[data-name="by_status"]')  # Сортировка "Статус заказа"
     SELECT_STATUS_BY_OTMENA = (By.XPATH, '(//span[text()="Отменен"])[1]')  # Дропдаун "Статус заказа" > Отменен
     SELECT_STATUS_BY_VYPOLNEN = (By.XPATH, '(//span[text()="Выполнен"])[1]')  # Дропдаун "Статус заказа" > Отменен
-    DROPDOWN_STATUS_PAYMENT = (By.CSS_SELECTOR, 'div.content-md div[data-name="by_payed"]')  # Дропдаун "Статус оплаты"
+    SORT_STATUS_PAYMENT = (By.CSS_SELECTOR, 'div.content-md div[data-name="by_payed"]')  # Сортировка "Статус оплаты"
     SELECT_STATUS_BY_DONT_PAYMENT = (By.XPATH, '(//span[text()="Не оплачен"])[1]')  # Дропдаун "Статус оплаты" > Отменен
-    DROPDOWN_PERIOD = (By.CSS_SELECTOR, 'div.content-md div[data-name="by_year"]')  # Дропдаун "Период"(//span[text()="2026"])[1]
+    SORT_PERIOD = (By.CSS_SELECTOR, 'div.content-md div[data-name="by_year"]')  # Сортировка "Период"(//span[text()="2026"])[1]
     SELECT_2026_PERIOD = (By.XPATH, '(//span[text()="2026"])[1]')  # Дропдаун "Период" > 2026
     CHECK_MESSAGE_IN_EMPTY_PAGE = (By.CSS_SELECTOR, 'div.personal__block div.alert-warning')  # Заказы > Текстовка на странице пустого раздела
     CHECK_ORDER_STATUS = (By.CSS_SELECTOR, 'div.orders__order__wrapper div.order__status__value')  # Заказы > арточка заказа > Поле "Статус"
@@ -53,8 +53,9 @@ class LocatorsForAccount:
     BTN_ASK_QUESTION = (By.CSS_SELECTOR, 'div.topic a.order__ask-question')  # Заказы > Кнопка "Задать вопрос" (в самом заказе)
 
     # ==================================================================================================================
-    # ТАБ "ЛИЧНЫЕ ДАННЫЕ" :
+    # ЛК > ТАБ "ЛИЧНЫЕ ДАННЫЕ" :
     # ==================================================================================================================
+    TITLE_IN_CONTACT_BLOCK = (By.CSS_SELECTOR, 'div.form h4')  # ЛК > Личные данные > Заголовок "Контактные данные"
     INPUT_NAME_IN_TAB_PERSONAL_DATA = (By.CSS_SELECTOR, 'div.form-body input#NAME')  # ЛК > Личные данные > Поле "ФИО"
     INPUT_EMAIL_IN_TAB_PERSONAL_DATA = (By.CSS_SELECTOR, 'div.form-body input#EMAIL')  # ЛК > Личные данные > Поле "E-mail"
     INPUT_PHONE_IN_TAB_PERSONAL_DATA = (By.CSS_SELECTOR, 'div.form-body input#PERSONAL_PHONE')  # ЛК > Личные данные > Поле "Телефон"
@@ -66,9 +67,10 @@ class LocatorsForAccount:
     BTN_SAVE_IN_TAB_PERSONAL_DATA = (By.CSS_SELECTOR, 'div.form-footer button[name="save"]')  # ЛК > Личные данные > Кнопка "Сохранить изменения"
 
     MSG_AFTER_SAVING_NEW_DATA = (By.CSS_SELECTOR, 'div.cabinte-page div.alert-success')  # ЛК > Личные данные > Сообщение "Изменения сохранены" после редактирования данных
+    NOTICE_WITH_ERROR = (By.CSS_SELECTOR, 'div.cabinte-page div.alert-danger')  # ЛК > Личные данные > Уведомление "Неверный email." после редактирования данных (когда почту без точки указываем и сохраняем)
 
     # ==================================================================================================================
-    # ТАБ "ПОДПИСКИ" :
+    # ЛК > ТАБ "ПОДПИСКИ" :
     # ==================================================================================================================
     TITLE_IN_TAB_SUBSCRIBES = (By.XPATH, '(//h4[text()="Настройки подписки"])')  # ЛК > Подписки > Заголовок "Настройки подписки"
     INPUT_EMAIL_IN_TAB_SUBSCRIBES = (By.CSS_SELECTOR, 'div.top-form input#EMAIL')  # ЛК > Подписки > Поле "Ваш e-mail"
@@ -90,7 +92,7 @@ class LocatorsForAccount:
     TITLE_BLOCK_2_AFTER_SUCCESS_SUBSCRIBE = (By.XPATH, '(//h4[text()="Состояние подписки"])')  # ЛК > Подписки > Заголовок "Состояние подписки"
 
     # ==================================================================================================================
-    # ТАБ "ПОМОЩЬ" :
+    # ЛК > ТАБ "ПОМОЩЬ" :
     # ==================================================================================================================
     DESCRIPTION_IN_HELP_TAB = (By.CSS_SELECTOR, 'div.right_block div.text_before_items')  # Помощь > Блок с описанием
     TAB_QUESTION_DOST = (By.XPATH, '//div[contains(@class, "tab")]//a[text()="Вопросы о доставке"]')  # Помощь > Таб "Вопросы о доставке"
@@ -110,16 +112,7 @@ class LocatorsForAccount:
     DETAILS_DIV_OFORM_ZAKAZA = (By.XPATH, '(//div[contains(@class, "accordion-body")]//div[@class="faq-accordion__detail-text"])[6]')  # Таб "Общие вопросы" > Как оформить заказ? > Содержание внутри раскрытого блока
 
     # ==================================================================================================================
-    # ТАБ "ПОМОЩЬ" > МОДАЛКА "ЗАДАТЬ ВОПРОС" :
+    # ЛК > ТАБ "ПОМОЩЬ" > МОДАЛКА "ЗАДАТЬ ВОПРОС" :
     # ==================================================================================================================
     BLOCK_ASK_QUESTION = (By.CSS_SELECTOR, 'div.rounded-x div.order-info-block')  # Помощь > Табы "Вопросы о доставке/возврату/общие" > Блок "Задать вопрос"
     BTN_WRITE_QUESTION = (By.CSS_SELECTOR, 'div.rounded-x span[data-name="question"]')  # Помощь > Блок "Задать вопрос" > Кнопка "Написать сообщение"
-    TITLE_IN_MODAL_ASK_QUESTION = (By.CSS_SELECTOR, 'div.scrollbar div.title')  # Помощь > Блок "Задать вопрос" > Модалка "Задать вопрос" > Заговок
-    INPUT_NAME_IN_MODAL_ASK_QUESTION = (By.CSS_SELECTOR, 'div.form-body input#POPUP_NAME')  # Помощь > Блок "Задать вопрос" > Модалка "Задать вопрос" > Поле "Ваше имя"
-    INPUT_PHONE_IN_MODAL_ASK_QUESTION = (By.CSS_SELECTOR, 'div.form-body input#POPUP_PHONE')  # Помощь > Блок "Задать вопрос" > Модалка "Задать вопрос" > Поле "Телефон"
-    INPUT_EMAIL_IN_MODAL_ASK_QUESTION = (By.CSS_SELECTOR, 'div.form-body input#POPUP_EMAIL')  # Помощь > Блок "Задать вопрос" > Модалка "Задать вопрос" > Поле "E-Mail"
-    INPUT_INTERESTING_TOVAR_IN_MODAL_ASK_QUESTION = (By.CSS_SELECTOR, 'div.form-body input#POPUP_NEED_PRODUCT')  # Помощь > Блок "Задать вопрос" > Модалка "Задать вопрос" > Поле "Интересующий товар/услуга"
-    INPUT_MESSAGE_IN_MODAL_ASK_QUESTION = (By.CSS_SELECTOR, 'div.form-body textarea#POPUP_MESSAGE')  # Помощь > Блок "Задать вопрос" > Модалка "Задать вопрос" > Поле "Сообщение"
-    CHECKBOX_IN_MODAL_ASK_QUESTION = (By.XPATH, '//span[text()="Продолжая, вы соглашаетесь с "]')  # Помощь > Блок "Задать вопрос" > Модалка "Задать вопрос" > Чекбокс "Продолжая, вы соглашаетесь с..."
-    CHECK_VALUE_CHECBOX_IN_MODAL_ASK_QUESTION = (By.CSS_SELECTOR, 'div.form-body input#licenses_popup_4')  # Помощь > Блок "Задать вопрос" > Модалка "Задать вопрос" > Чекбокс "Продолжая, вы соглашаетесь с..." > (проверяем наличие флажка)
-    BTN_SEND_IN_MODAL_ASK_QUESTION = (By.CSS_SELECTOR, 'div.form-footer input.btn')  # Помощь > Блок "Задать вопрос" > Модалка "Задать вопрос" > Кнопка "Отправить"

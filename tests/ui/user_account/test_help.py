@@ -12,7 +12,7 @@ from pages.components.modals import ModalsComponent
 @pytest.mark.smoke
 def test_base_checks_help_tab_in_user_account(browser, open_help_tab):
     """ Базовые проверки таба "Помощь (Вопросы и ответы)" """
-    help_tab = open_help_tab  # Прокидываю фикстуру (2 в 1), в которой уже прописали авторизацию с действительными данными + Переход в ЛК: Помощь
+    help_tab = open_help_tab  # Прокидываю фикстуру (2 в 1): Авторизация с действительными данными + Переход в ЛК: Помощь
 
     assert "/help/faq/" in browser.current_url, 'Переход на страницу раздела "Вопросы и ответы" не произошел'
     assert help_tab.is_visible_element(LocatorsForAccount.BREADCRUMBS_IN_USER_ACCOUNT), 'Хлебных крошек на странице раздела "Вопросы и ответы" нет'
@@ -58,7 +58,7 @@ def test_base_checks_help_tab_in_user_account(browser, open_help_tab):
 @pytest.mark.smoke
 def test_base_checks_modal_ask_question_in_help_tab(open_help_tab):
     """ Базовые проверки модалки "Задать вопрос" """
-    help_tab = open_help_tab  # Прокидываю фикстуру (2 в 1), в которой уже прописали авторизацию с действительными данными + Переход в ЛК: Помощь
+    help_tab = open_help_tab  # Прокидываю фикстуру (2 в 1): Авторизация с действительными данными + Переход в ЛК: Помощь
 
     (
         help_tab.click_element(LocatorsForAccount.BTN_WRITE_QUESTION)  # Кликаю кнопку "Задать вопрос"
@@ -81,7 +81,7 @@ def test_base_checks_modal_ask_question_in_help_tab(open_help_tab):
 @pytest.mark.smoke
 def test_enter_data_in_modal_ask_question_in_help_tab(browser, open_help_tab):
     """ Заполнение полей модалки "Задать вопрос" """
-    help_tab = open_help_tab  # Прокидываю фикстуру (2 в 1), в которой уже прописали авторизацию с действительными данными + Переход в ЛК: Помощь
+    help_tab = open_help_tab  # Прокидываю фикстуру (2 в 1): Авторизация с действительными данными + Переход в ЛК: Помощь
     modals = ModalsComponent(browser)  # Компонент модалки "Задать вопрос" (переиспользуется в разных разделах сайта)
 
     #    Открываю модалку "Задать вопрос" :
@@ -124,7 +124,7 @@ def test_enter_data_in_modal_ask_question_in_help_tab(browser, open_help_tab):
 @pytest.mark.smoke
 def test_check_errors_under_empty_fields_in_modal_ask(browser, open_help_tab, locator, expected_error, field_name):
     """ Проверка ошибок под пустыми полями в модалке "Задать вопрос" """
-    help_tab = open_help_tab  # Прокидываю фикстуру (2 в 1), в которой уже прописали авторизацию с действительными данными + Переход в ЛК: Помощь
+    help_tab = open_help_tab  # Прокидываю фикстуру (2 в 1): Авторизация с действительными данными + Переход в ЛК: Помощь
     modals = ModalsComponent(browser)  # Компонент модалки "Задать вопрос" (переиспользуется в разных разделах сайта)
 
     #    Открываю модалку "Задать вопрос" :
@@ -157,7 +157,7 @@ def test_check_errors_under_empty_fields_in_modal_ask(browser, open_help_tab, lo
 @pytest.mark.smoke
 def test_check_errors_under_phone_field_in_modal_ask(browser, open_help_tab, incorrect_phone, expected_error_message):
     """ Проверка ошибок при вводе некорректных данных в поле "Телефон" """
-    help_tab = open_help_tab  # Прокидываю фикстуру (2 в 1), в которой уже прописали авторизацию с действительными данными + Переход в ЛК: Помощь
+    help_tab = open_help_tab  # Прокидываю фикстуру (2 в 1): Авторизация с действительными данными + Переход в ЛК: Помощь
     modals = ModalsComponent(browser)  # Компонент модалки "Задать вопрос" (переиспользуется в разных разделах сайта)
 
     #    Открываю модалку "Задать вопрос" :
@@ -181,7 +181,7 @@ def test_check_errors_under_phone_field_in_modal_ask(browser, open_help_tab, inc
 @pytest.mark.smoke
 def test_check_error_under_email_field_in_modal_ask(browser, open_help_tab):
     """ Проверка ошибки при вводе некорректных данных в поле "E-Mail" """
-    help_tab = open_help_tab  # Прокидываю фикстуру (2 в 1), в которой уже прописали авторизацию с действительными данными + Переход в ЛК: Помощь
+    help_tab = open_help_tab  # Прокидываю фикстуру (2 в 1): Авторизация с действительными данными + Переход в ЛК: Помощь
     modals = ModalsComponent(browser)  # Компонент модалки "Задать вопрос" (переиспользуется в разных разделах сайта)
 
     #    Открываю модалку "Задать вопрос" :

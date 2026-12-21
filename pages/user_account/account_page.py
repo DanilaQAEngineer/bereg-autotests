@@ -63,6 +63,13 @@ class AccountPage(BasePage):
         WebDriverWait(self.driver, 10).until(EC.visibility_of_element_located(locator))
         return self.get_text(locator)
 
+    @allure.step('Метод получения содержимого инпутов')
+    def get_element_value(self, locator, attribute: str = 'value') -> str:
+        """ Универсальный метод проверки содержания полей """
+        WebDriverWait(self.driver, 10).until(EC.visibility_of_element_located(locator))
+        element = self.find(locator)
+        return element.get_attribute(attribute)
+
     @allure.step('Метод проверки заполнения инпут-полей: "в полях есть данные?"')
     def is_field_filled(self, locator) -> bool:
         """ Универсальная проверка любого input-поля на наличие в нём значения """

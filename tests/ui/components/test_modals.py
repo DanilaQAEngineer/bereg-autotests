@@ -268,7 +268,7 @@ def test_click_in_basket_btn_quick_view_modal(browser):
 @allure.feature('')
 @allure.story('')
 @pytest.mark.skip
-def test_click_next_card_quick_view_modal(browser):    ### ПОКА ЧТО ПАДАЕТ: там сейчас бесконечный лоадер крутится)
+def test_click_next_card_quick_view_modal(browser):    ### ПАДАЕТ: там сейчас бесконечный лоадер крутится
     """
     Проверить, что:
         по клику кнопки ">" отображается карточка следующего товара
@@ -295,7 +295,7 @@ def test_click_next_card_quick_view_modal(browser):    ### ПОКА ЧТО ПА�
 @allure.feature('')
 @allure.story('')
 @pytest.mark.skip
-def test_click_perv_card_quick_view_modal(browser):    ### ПОКА ЧТО ПАДАЕТ: там сейчас бесконечный лоадер крутится)
+def test_click_perv_card_quick_view_modal(browser):    ### ПАДАЕТ: там сейчас бесконечный лоадер крутится
     """
     Проверить, что:
         по клику кнопки "<" отображается карточка предыдущего товара
