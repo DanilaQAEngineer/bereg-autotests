@@ -54,9 +54,24 @@ class LocatorsForAccount:
     TITLE_ORDER_CARD = (By.CSS_SELECTOR, 'div.orders__order__title a.dark_link')  # Карточка заказа > Название
     ORDER_STATUS_IN_CARD = (By.CSS_SELECTOR, 'div.order__status__value')  # Карточка заказа > Статус заказа
     BTN_REPEAT_ORDER = (By.CSS_SELECTOR, 'div.orders__order__body-right a.btn-default')  # Заказы > Кнопка "Повторить заказ" (может падать, возможно, придётся XPATH юзать)
-    #    Карточка заказа:
-    BTN_REPEAT_IN_ORDER = (By.CSS_SELECTOR, 'div.order-pane__col a.btn-transparent-border')  # Заказы > Кнопка "Повторить заказ" (в самом заказе)
-    BTN_ASK_QUESTION = (By.CSS_SELECTOR, 'div.topic a.order__ask-question')  # Заказы > Кнопка "Задать вопрос" (в самом заказе)
+
+    #    --- Карточка заказа :
+    BLOCK_ORDER_STATUS_IN_ORDER_CARD = (By.CSS_SELECTOR, 'div.order-pane__col div.order__bar')  # Карточка заказа > Блок со статусом заказа
+    TITLE_ORDER_STATUS_IN_ORDER_CARD = (By.CSS_SELECTOR, 'div.order-pane__col div.order__status__value')  # Карточка заказа > Блок со статусом заказа (текст статуса в блоке)
+
+    BLOCK_POKUPATEL_IN_ORDER_CARD = (By.CSS_SELECTOR, 'div.order-pane__col div.order__info#order__props')  # Карточка заказа > Блок "Покупатель"
+    BTN_PODROBNEE_IN_BLOCK_POKUPATEL_IN_ORDER_CARD = (By.CSS_SELECTOR, 'div.order-pane__col div.order__info#order__props div.order__info__items-toggle')  # Карточка заказа > Блок "Покупатель" > Кнопка "Подробнее"
+
+    BLOCK_OPLATA_IN_ORDER_CARD = (By.CSS_SELECTOR, 'div.order-pane__col div.order__info#order__payments')  # Карточка заказа > Блок "Способ оплаты"
+    BLOCK_DOSTAVKA_IN_ORDER_CARD = (By.CSS_SELECTOR, 'div.order-pane__col div.order__info#order__shipments')  # Карточка заказа > Блок "Способ доставки"
+    BLOCK_ITEM_IN_ORDER_CARD = (By.CSS_SELECTOR, 'div.order-pane__col div.order__cart__item')  # Карточка заказа > Блок с карточкой товара, который в заказе был
+    TITLE_IN_BLOCK_ITEM_IN_ORDER_CARD = (By.CSS_SELECTOR, 'div.order__cart__item__body div.order__cart__item__name a.dark_link')  # Карточка заказа > Блок с карточкой товара, который в заказе был > Название карточки
+    BTN_IN_FAV_IN_BLOCK_ITEM_IN_ORDER_CARD = (By.CSS_SELECTOR, 'div.order-pane__col div.order__cart__item div.order__cart__item__actions')  # Карточка заказа > Блок с карточкой товара, который в заказе был > Кнопка "В избранное"
+    BLOCK_ITOGO_IN_ORDER_CARD = (By.CSS_SELECTOR, 'div.order-pane__col div.order__card')  # Карточка заказа > Блок "Итого"
+    BTN_REPEAT_IN_ORDER_CARD = (By.CSS_SELECTOR, 'div.order-pane__col a.btn-transparent-border')  # Карточка заказа > Блок "Итого" > Кнопка "Повторить заказ" (в самом заказе)
+
+    BTN_ASK_QUESTION_IN_ORDER_CARD = (By.CSS_SELECTOR, 'div.topic a.order__ask-question')  # Карточка заказа > Кнопка "Задать вопрос" (в самом заказе)
+    BTN_NAZAD_QUESTION_IN_ORDER_CARD = (By.CSS_SELECTOR, 'div.bottom-links-block a.back-url')  # Карточка заказа > Кнопка "Назад к списку"
 
     # ==================================================================================================================
     # ЛК > ТАБ "ЛИЧНЫЕ ДАННЫЕ" :

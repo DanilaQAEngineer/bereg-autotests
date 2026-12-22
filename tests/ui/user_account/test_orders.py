@@ -10,7 +10,7 @@ from locators.cart.cart_locators import LocatorsForCart
 @pytest.mark.smoke
 def test_base_checks_orders_tab_in_user_account(browser, open_orders_tab):
     """ Базовые проверки таба "Заказы" """
-    orders_page = open_orders_tab  # Прокидываю фикстуру (2 в 1): Авторизация на сайте + Переход в ЛК: Заказы
+    orders_page = open_orders_tab  # Прокидываю фикстуру (2 в 1): Авторизация на сайте > Переход в ЛК: Заказы
 
     assert "/personal/orders/" in browser.current_url, 'Переход на страницу раздела "Заказы" не произошел'
     assert orders_page.is_visible_element(LocatorsForAccount.BREADCRUMBS_IN_USER_ACCOUNT), 'Хлебных крошек на странице раздела "Заказы" нет'
@@ -37,7 +37,7 @@ def test_base_checks_orders_tab_in_user_account(browser, open_orders_tab):
 @pytest.mark.smoke
 def test_open_basket_page(browser, open_orders_tab):
     """ Проверить, что по клику "Повторить заказ" редиректит в корзину """
-    orders_page = open_orders_tab  # Прокидываю фикстуру (2 в 1): Авторизация на сайте + Переход в ЛК: Заказы
+    orders_page = open_orders_tab  # Прокидываю фикстуру (2 в 1): Авторизация на сайте > Переход в ЛК: Заказы
 
     (
         orders_page.click_element(LocatorsForAccount.BTN_REPEAT_ORDER)
@@ -54,7 +54,7 @@ def test_open_basket_page(browser, open_orders_tab):
 @pytest.mark.smoke
 def test_open_order_card_page(browser, open_orders_tab):
     """ Проверить, что по клику на карточку редиректит на страницу карточки заказа """
-    orders_page = open_orders_tab  # Прокидываю фикстуру (2 в 1): Авторизация на сайте + Переход в ЛК: Заказы
+    orders_page = open_orders_tab  # Прокидываю фикстуру (2 в 1): Авторизация на сайте > Переход в ЛК: Заказы
 
     (
         orders_page.click_element(LocatorsForAccount.ORDER_CARD)  # Кликаю_Перехожу в карточку заказа
@@ -71,7 +71,7 @@ def test_open_order_card_page(browser, open_orders_tab):
 @pytest.mark.smoke
 def test_orders_filters(browser, open_orders_tab):
     """ Проверить работу фильтров в разделе "Заказы" """
-    orders_page = open_orders_tab  # Прокидываю фикстуру (2 в 1): Авторизация на сайте + Переход в ЛК: Заказы
+    orders_page = open_orders_tab  # Прокидываю фикстуру (2 в 1): Авторизация на сайте > Переход в ЛК: Заказы
 
     (
         orders_page.click_element(LocatorsForAccount.SORT_STATUS_ORDER)  # Кликаем по дропдауну "Статус заказа"
@@ -104,7 +104,7 @@ def test_orders_filters(browser, open_orders_tab):
 @pytest.mark.smoke
 def test_check_empty_orders_page(open_orders_tab):
     """ Проверить, что если нет заказов, соответствующиих параметрам фильтрации, то отображается пустая страница с текстовкой: "Нет заказов, удовлетворяющих условиям" """
-    orders_page = open_orders_tab  # Прокидываю фикстуру (2 в 1): Авторизация на сайте + Переход в ЛК: Заказы
+    orders_page = open_orders_tab  # Прокидываю фикстуру (2 в 1): Авторизация на сайте > Переход в ЛК: Заказы
 
     (
         orders_page.click_element(LocatorsForAccount.SORT_STATUS_ORDER)  # Кликаем по дропдауну "Статус заказа"

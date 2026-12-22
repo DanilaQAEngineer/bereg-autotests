@@ -9,11 +9,38 @@ from locators.user_account.account_locators import LocatorsForAccount
 @pytest.mark.smoke
 def test_base_checks_orders_tab_in_user_account(browser, open_card_order):
     """ Базовые проверки карточки заказа """
-    card_page = open_card_order  # Прокидываю фикстуру (3 в 1): Авторизация на сайте + Переход в ЛК: Заказы + Переход в карточку заказа
+    card_page = open_card_order  # Прокидываю фикстуру (3 в 1): Авторизация на сайте > Переход в ЛК: Заказы > Переход в карточку заказа
 
     assert "/personal/orders/9" in browser.current_url, 'Переход на страницу карточки заказа не произошел'
+    assert card_page.is_visible_element(LocatorsForAccount.BREADCRUMBS_IN_USER_ACCOUNT), 'Хлебных крошек на странице карточки заказа нет'
     fact_title = card_page.check_text(LocatorsForAccount.TITLE_IN_TAB).lower()
     assert "заказ №9" in fact_title, f'Ожидали заголовок про "заказ №9", получили: {fact_title}'
+    assert card_page.is_visible_element(LocatorsForAccount.BTN_ASK_QUESTION_IN_ORDER_CARD), 'Кнопки "Задать вопрос" на странице карточки заказа нет'
+    assert card_page.is_visible_element(LocatorsForAccount.BLOCK_POKUPATEL_IN_ORDER_CARD), 'Блока "Покупатель" на странице карточки заказа нет'
+    name_btn_before_click = card_page.check_text(LocatorsForAccount.BTN_PODROBNEE_IN_BLOCK_POKUPATEL_IN_ORDER_CARD).lower()
+    assert "подробнее" in name_btn_before_click, f'Ожидали название кнопки "подробнее", получили: {name_btn_before_click}'
+    card_page.click_element(LocatorsForAccount.BTN_PODROBNEE_IN_BLOCK_POKUPATEL_IN_ORDER_CARD)
+    name_btn_after_click = card_page.check_text(LocatorsForAccount.BTN_PODROBNEE_IN_BLOCK_POKUPATEL_IN_ORDER_CARD).lower()
+    assert "свернуть" in name_btn_after_click, f'Ожидали название кнопки "свернуть", получили: {name_btn_after_click}'
+    assert card_page.is_visible_element(LocatorsForAccount.BLOCK_OPLATA_IN_ORDER_CARD), 'Блока "Способ оплаты" на странице карточки заказа нет'
+    assert card_page.is_visible_element(LocatorsForAccount.BLOCK_DOSTAVKA_IN_ORDER_CARD), 'Блока "Способ доставки" на странице карточки заказа нет'
+    assert card_page.is_visible_element(LocatorsForAccount.BLOCK_ITEM_IN_ORDER_CARD), 'Блока с товаром на странице карточки заказа нет'
+    assert card_page.is_visible_element(LocatorsForAccount.TITLE_IN_BLOCK_ITEM_IN_ORDER_CARD), 'Названия товара в блоке с товаром карточки заказа нет'
+    assert card_page.is_visible_element(LocatorsForAccount.BTN_IN_FAV_IN_BLOCK_ITEM_IN_ORDER_CARD), 'В блоке с товаром карточки нет кнопки "В избранное"'
+    assert card_page.is_visible_element(LocatorsForAccount.BLOCK_ITOGO_IN_ORDER_CARD), 'Блока "Итого" на странице карточки заказа нет'
+    assert card_page.is_visible_element(LocatorsForAccount.BTN_REPEAT_IN_ORDER_CARD), 'Кнопки "Повторить заказ" в блоке "Итого" нет'
+    assert card_page.is_visible_element(LocatorsForAccount.BTN_NAZAD_QUESTION_IN_ORDER_CARD), 'Кнопки "Назад к списку" на странице карточки заказа нет'
+
+
+###
+# Кейсы:
+# (1) По клику "Заказы" в ХК редиректит на "personal/orders";
+# (2) По клику "Назад к списку редиректит на "personal/orders";
+# (3) По клику на название карточки редиректит на "/catalog/"
+# (4) По клику "Задать вопрос" открывается модалка "Задать вопрос по заказу"
+# (5) По клику "В избранное" товар добавляется в избранное: появляется уведомление + в иконке появляется кол-во товаров
+# (6) По клику "Повторить заказ" редиректит на "/basket/"
+###
 
 
 # @allure.feature('')
