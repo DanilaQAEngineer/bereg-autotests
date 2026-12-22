@@ -125,8 +125,27 @@ def open_orders_tab(browser, authorization):
 
     browser.get(f'{settings.base_url}/personal/orders/')  # Переходим на страницу таба "Заказы"
 
+    help_tab.wait_visible_element(LocatorsForAccount.TITLE_IN_TAB)  # Жду появления заголовка на странице таба
+
+    return AccountPage(authorization)
+
+@pytest.fixture(scope='function')
+def open_card_order(browser, authorization):
+    """
+        Фикстура с предварительными шагами:
+        * Авторизоваться на сайте
+        1. Перейти в ЛК: Таб "Заказы"
+        2. Перейти в карточку заказа
+    """
+    card_page = AccountPage(authorization)
+
+    browser.get(f'{settings.base_url}/personal/orders/')  # Переходим на страницу таба "Заказы"
+
+    card_page.wait_visible_element(LocatorsForAccount.TITLE_IN_TAB)  # Жду появления заголовка на странице таба
+
     (
-        help_tab.wait_visible_element(LocatorsForAccount.TITLE_IN_TAB)  # Жду появления заголовка на странице таба
+        card_page.click_element(LocatorsForAccount.ORDER_CARD)  # Кликаю_Перехожу в карточку заказа
+        .wait_visible_element(LocatorsForAccount.TITLE_IN_TAB)  # Жду появления заголовка на странице
     )
 
     return AccountPage(authorization)

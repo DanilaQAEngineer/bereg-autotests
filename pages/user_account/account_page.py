@@ -33,6 +33,18 @@ class AccountPage(BasePage):
         self.find(locator).clear()
         return self
 
+    @allure.step('Метод сбора статусов заказов со страницы')
+    def get_all_order_statuses(self, status_locator) -> list[str]:
+        """ Универсальный метод сбора статусов заказов на странице """
+        WebDriverWait(self.driver, 10).until(EC.presence_of_element_located(status_locator))
+        return [el.text.strip() for el in self.driver.find_elements(*status_locator)]
+
+    @allure.step('Метод сбора названий карточек заказов со страницы')
+    def get_all_titles(self, title_locator) -> list[str]:
+        """ Универсальный метод сбора названий карточек заказов на странице """
+        WebDriverWait(self.driver, 10).until(EC.presence_of_element_located(title_locator))
+        return [el.text.strip() for el in self.driver.find_elements(*title_locator)]
+
     # ==================================================================================================================
     # === ПРОВЕРКИ ===
     # ==================================================================================================================

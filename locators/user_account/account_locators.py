@@ -36,17 +36,23 @@ class LocatorsForAccount:
     # ЛК > ТАБ "ЗАКАЗЫ" :
     # ==================================================================================================================
     TEXT_EMPTY_PAGE_ORDERS = (By.CSS_SELECTOR, 'div.cabinte-page div.alert-warning')  # Заказы > Текстовка на странице пустого раздела (когда по фильтрам нет результатов)
-    SORT_STATUS_ORDER = (By.CSS_SELECTOR, 'div.content-md div[data-name="by_status"]')  # Сортировка "Статус заказа"
-    SELECT_STATUS_BY_OTMENA = (By.XPATH, '(//span[text()="Отменен"])[1]')  # Дропдаун "Статус заказа" > Отменен
-    SELECT_STATUS_BY_VYPOLNEN = (By.XPATH, '(//span[text()="Выполнен"])[1]')  # Дропдаун "Статус заказа" > Отменен
-    SORT_STATUS_PAYMENT = (By.CSS_SELECTOR, 'div.content-md div[data-name="by_payed"]')  # Сортировка "Статус оплаты"
-    SELECT_STATUS_BY_DONT_PAYMENT = (By.XPATH, '(//span[text()="Не оплачен"])[1]')  # Дропдаун "Статус оплаты" > Отменен
-    SORT_PERIOD = (By.CSS_SELECTOR, 'div.content-md div[data-name="by_year"]')  # Сортировка "Период"(//span[text()="2026"])[1]
-    SELECT_2026_PERIOD = (By.XPATH, '(//span[text()="2026"])[1]')  # Дропдаун "Период" > 2026
+    FILTERS_PANEL = (By.CSS_SELECTOR, 'div.right_block div.filter-panel')  # Заказы > Меню фильтров
+    SORT_STATUS_ORDER = (By.CSS_SELECTOR, 'div.content-md div[data-name="by_status"] div.dropdown-select__title')  # Фильтр "Статус заказа"
+    DROPDOWN_STATUS_ORDER = (By.XPATH, '(//div[@role="menu"]//div[@class="dropdown-menu-inner rounded-x"])[1]')  # Фильтр "Статус заказа" > Выпадающее меню с параметрами фильтров
+    SELECT_STATUS_BY_OTMENA = (By.XPATH, '(//div[@class="dropdown-menu-inner rounded-x"]//span[text()="Отменен"])[1]')  # Дропдаун "Статус заказа" > Параметр "Отменен"
+    SELECT_STATUS_BY_VYPOLNEN = (By.XPATH, '(//div[@class="dropdown-menu-inner rounded-x"]//span[text()="Выполнен"])[1]')  # Дропдаун "Статус заказа" > Выполнен
+    SORT_STATUS_PAYMENT = (By.CSS_SELECTOR, 'div.content-md div[data-name="by_payed"] div.dropdown-select__title')  # Фильтр "Статус оплаты"
+    DROPDOWN_STATUS_PAYMENT = (By.XPATH, '(//div[@role="menu"]//div[@class="dropdown-menu-inner rounded-x"])[2]')  # Фильтр "Статус оплаты" > Выпадающее меню с параметрами фильтров
+    SELECT_STATUS_BY_DONT_PAYMENT = (By.XPATH, '(//div[@class="dropdown-menu-inner rounded-x"]//span[text()="Не оплачен"])[1]')  # Дропдаун "Статус оплаты" > Параметр "Не оплачен"
+    SORT_PERIOD = (By.CSS_SELECTOR, 'div.content-md div[data-name="by_year"] div.dropdown-select__title')  # Сортировка "Период"(//span[text()="2026"])[1]
+    DROPDOWN_PERIOD = (By.XPATH, '(//div[@role="menu"]//div[@class="dropdown-menu-inner rounded-x"])[3]')  # Фильтр "Период" > Выпадающее меню с параметрами фильтров
+    SELECT_2026_PERIOD = (By.XPATH, '(//div[@class="dropdown-menu-inner rounded-x"]//span[text()="2026"])[1]')  # Дропдаун "Период" > 2026
     CHECK_MESSAGE_IN_EMPTY_PAGE = (By.CSS_SELECTOR, 'div.personal__block div.alert-warning')  # Заказы > Текстовка на странице пустого раздела
     CHECK_ORDER_STATUS = (By.CSS_SELECTOR, 'div.orders__order__wrapper div.order__status__value')  # Заказы > арточка заказа > Поле "Статус"
 
     ORDER_CARD = (By.CSS_SELECTOR, 'div.personal__block--orders a.item-link-absolute')  # Карточка заказа (для перехода внутрь заказа)
+    TITLE_ORDER_CARD = (By.CSS_SELECTOR, 'div.orders__order__title a.dark_link')  # Карточка заказа > Название
+    ORDER_STATUS_IN_CARD = (By.CSS_SELECTOR, 'div.order__status__value')  # Карточка заказа > Статус заказа
     BTN_REPEAT_ORDER = (By.CSS_SELECTOR, 'div.orders__order__body-right a.btn-default')  # Заказы > Кнопка "Повторить заказ" (может падать, возможно, придётся XPATH юзать)
     #    Карточка заказа:
     BTN_REPEAT_IN_ORDER = (By.CSS_SELECTOR, 'div.order-pane__col a.btn-transparent-border')  # Заказы > Кнопка "Повторить заказ" (в самом заказе)
