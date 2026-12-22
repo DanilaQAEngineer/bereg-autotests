@@ -13,10 +13,10 @@ def test_base_checks_personal_data_tab_in_user_account(browser, open_personal_da
 
     assert "/personal/private/" in browser.current_url, 'Переход на страницу раздела "Личные данные (Персональные данные)" не произошел'
     assert personal_data_tab.is_visible_element(LocatorsForAccount.BREADCRUMBS_IN_USER_ACCOUNT), 'Хлебных крошек на странице раздела "Личные данные (Персональные данные)" нет'
-    assert "персональные данные" in personal_data_tab.check_text(LocatorsForAccount.TITLE_IN_TAB).lower(), \
-        f'Ожидали заголовок про "персональные данные", получили: {personal_data_tab.check_text(LocatorsForAccount.TITLE_IN_TAB).lower()}'
-    assert "контактные данные" in personal_data_tab.check_text(LocatorsForAccount.TITLE_IN_CONTACT_BLOCK).lower(), \
-        f'Ожидали заголовок про "контактные данные", получили: {personal_data_tab.check_text(LocatorsForAccount.TITLE_IN_CONTACT_BLOCK).lower()}'
+    fact_title = personal_data_tab.check_text(LocatorsForAccount.TITLE_IN_TAB).lower()
+    assert "персональные данные" in fact_title, f'Ожидали заголовок про "персональные данные", получили: {fact_title}'
+    fact_subtitle = personal_data_tab.check_text(LocatorsForAccount.TITLE_IN_CONTACT_BLOCK).lower()
+    assert "контактные данные" in fact_subtitle, f'Ожидали заголовок про "контактные данные", получили: {fact_subtitle}'
     assert personal_data_tab.is_visible_element(LocatorsForAccount.INPUT_NAME_IN_TAB_PERSONAL_DATA), 'Поля "Фамилия Имя Отчество" на странице раздела "Личные данные (Персональные данные)" нет'
     assert personal_data_tab.is_visible_element(LocatorsForAccount.INPUT_EMAIL_IN_TAB_PERSONAL_DATA), 'Поля "E-mail" на странице раздела "Личные данные (Персональные данные)" нет'
     assert personal_data_tab.is_visible_element(LocatorsForAccount.INPUT_PHONE_IN_TAB_PERSONAL_DATA), 'Поля "Телефон" на странице раздела "Личные данные (Персональные данные)" нет'
@@ -44,16 +44,14 @@ def test_success_update_data(open_personal_data_tab):
         .wait_visible_element(LocatorsForAccount.MSG_AFTER_SAVING_NEW_DATA)  # Жду появления уведомления об успешности изменения данных
     )
 
-
-    assert 'изменения сохранены' in personal_data_tab.check_text(LocatorsForAccount.MSG_AFTER_SAVING_NEW_DATA).lower(), \
-        f'Ожидали уведомление про "изменения сохранены", получили: "{personal_data_tab.check_text(LocatorsForAccount.MSG_AFTER_SAVING_NEW_DATA).lower()}"'
-    assert personal_data_tab.get_element_value(LocatorsForAccount.INPUT_NAME_IN_TAB_PERSONAL_DATA, 'value') == new_fio, \
-        f'ФИО не сохранился: ожидали = "{new_fio}", получили = "{personal_data_tab.get_attribute(LocatorsForAccount.INPUT_NAME_IN_TAB_PERSONAL_DATA, 'value')}"'
-    assert personal_data_tab.get_element_value(LocatorsForAccount.INPUT_EMAIL_IN_TAB_PERSONAL_DATA, 'value') == new_email, \
-        f'E-mail не сохранился: ожидали = "{new_email}", получили = "{personal_data_tab.get_attribute(LocatorsForAccount.INPUT_EMAIL_IN_TAB_PERSONAL_DATA, 'value')}"'
-    assert '(929) 401-02-03' in personal_data_tab.get_element_value(LocatorsForAccount.INPUT_PHONE_IN_TAB_PERSONAL_DATA), \
-        f'Ожидали номер с "(929) 401-02-03", получили: "{personal_data_tab.get_element_value(LocatorsForAccount.INPUT_PHONE_IN_TAB_PERSONAL_DATA)}"'
-
+    fact_err_notice = personal_data_tab.check_text(LocatorsForAccount.MSG_AFTER_SAVING_NEW_DATA).lower()
+    assert 'изменения сохранены' in fact_err_notice, f'Ожидали уведомление про "изменения сохранены", получили: "{fact_err_notice}"'
+    fact_fio = personal_data_tab.get_element_value(LocatorsForAccount.INPUT_NAME_IN_TAB_PERSONAL_DATA, 'value')
+    assert fact_fio == new_fio, f'ФИО не сохранился: ожидали = "{new_fio}", получили = "{fact_fio}"'
+    fact_mail = personal_data_tab.get_element_value(LocatorsForAccount.INPUT_EMAIL_IN_TAB_PERSONAL_DATA, 'value')
+    assert fact_mail == new_email, f'E-mail не сохранился: ожидали = "{new_email}", получили = "{fact_mail}"'
+    fact_phone = personal_data_tab.get_element_value(LocatorsForAccount.INPUT_PHONE_IN_TAB_PERSONAL_DATA)
+    assert '(929) 401-02-03' in fact_phone, f'Ожидали номер с "(929) 401-02-03", получили: "{fact_phone}"'
 
 
 @allure.feature('Личный кабинет')
@@ -79,8 +77,8 @@ def test_check_errors_under_req_fields(open_personal_data_tab, locator, expected
         .wait_visible_element(locator)  # Жду появления ошибки под полями
     )
 
-    error_msg = personal_data_tab.check_text(locator)
-    assert expected_error in error_msg.lower(), f'Ожидаемый текст ошибки: "{expected_error}", получили: "{error_msg}"'
+    fact_err_msg = personal_data_tab.check_text(locator).lower()
+    assert expected_error in fact_err_msg, f'Ожидаемый текст ошибки: "{expected_error}", получили: "{fact_err_msg}"'
 
 
 @allure.feature('Личный кабинет')
@@ -106,8 +104,8 @@ def test_check_errors_email(open_personal_data_tab, email):
         .wait_visible_element(LocatorsForAccount.ERROR_INPUT_EMAIL_IN_TAB_PERSONAL_DATA)  # Жду появления ошибки под полем "E-mail"
     )
 
-    assert "please enter a valid email address" in personal_data_tab.check_text(LocatorsForAccount.ERROR_INPUT_EMAIL_IN_TAB_PERSONAL_DATA).lower(), \
-        f'Ожидали ошибку про "please enter a valid email address", получили: {personal_data_tab.check_text(LocatorsForAccount.ERROR_INPUT_EMAIL_IN_TAB_PERSONAL_DATA).lower()}'
+    fact_err_msg = personal_data_tab.check_text(LocatorsForAccount.ERROR_INPUT_EMAIL_IN_TAB_PERSONAL_DATA).lower()
+    assert "please enter a valid email address" in fact_err_msg, f'Ожидали ошибку про "please enter a valid email address", получили: {fact_err_msg}'
 
 
 @allure.feature('Личный кабинет')
@@ -124,5 +122,5 @@ def test_check_error_notice(open_personal_data_tab):
         .wait_visible_element(LocatorsForAccount.NOTICE_WITH_ERROR)  # Жду появления уведомления с ошибкой
     )
 
-    assert "неверный email" in personal_data_tab.check_text(LocatorsForAccount.NOTICE_WITH_ERROR).lower(), \
-        f'Ожидали уведомление про "неверный email", получили: {personal_data_tab.check_text(LocatorsForAccount.NOTICE_WITH_ERROR).lower()}'
+    fact_err_msg = personal_data_tab.check_text(LocatorsForAccount.NOTICE_WITH_ERROR).lower()
+    assert "неверный email" in fact_err_msg, f'Ожидали уведомление про "неверный email", получили: {fact_err_msg}'
