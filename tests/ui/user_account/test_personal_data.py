@@ -26,12 +26,12 @@ def test_base_checks_personal_data_tab_in_user_account(browser, open_personal_da
 @allure.feature('Личный кабинет')
 @allure.story('Таб "Личные данные (Персональные данные)": Успешное изменение данных')
 @pytest.mark.smoke
-def test_success_update_data(open_personal_data_tab):    ### ПОСЛЕДНИЙ АССЕРТ ПАДАЕТ: заполняется этот номер +7 (792) 940-10-20 вместо new_phone = '+7 (929) 401-02-03'
+def test_success_update_data(open_personal_data_tab):
     """ Успешное изменение данных """
     personal_data_tab = open_personal_data_tab  # Прокидываю фикстуру (2 в 1): Авторизация с действительными данными + Переход в ЛК: Личные данные (Персональные данные)
     new_fio = 'newFio'
     new_email = 'itsamono@gmail.com'
-    new_phone = '+7 (929) 401-02-03'
+    new_phone = '79294010203'
 
     (
         personal_data_tab.clear_field(LocatorsForAccount.INPUT_NAME_IN_TAB_PERSONAL_DATA)  # Очищаю поле "ФИО"
@@ -45,14 +45,14 @@ def test_success_update_data(open_personal_data_tab):    ### ПОСЛЕДНИЙ 
     )
 
 
-    assert "изменения сохранены" in personal_data_tab.check_text(LocatorsForAccount.MSG_AFTER_SAVING_NEW_DATA).lower(), \
+    assert 'изменения сохранены' in personal_data_tab.check_text(LocatorsForAccount.MSG_AFTER_SAVING_NEW_DATA).lower(), \
         f'Ожидали уведомление про "изменения сохранены", получили: "{personal_data_tab.check_text(LocatorsForAccount.MSG_AFTER_SAVING_NEW_DATA).lower()}"'
     assert personal_data_tab.get_element_value(LocatorsForAccount.INPUT_NAME_IN_TAB_PERSONAL_DATA, 'value') == new_fio, \
         f'ФИО не сохранился: ожидали = "{new_fio}", получили = "{personal_data_tab.get_attribute(LocatorsForAccount.INPUT_NAME_IN_TAB_PERSONAL_DATA, 'value')}"'
     assert personal_data_tab.get_element_value(LocatorsForAccount.INPUT_EMAIL_IN_TAB_PERSONAL_DATA, 'value') == new_email, \
         f'E-mail не сохранился: ожидали = "{new_email}", получили = "{personal_data_tab.get_attribute(LocatorsForAccount.INPUT_EMAIL_IN_TAB_PERSONAL_DATA, 'value')}"'
-    # assert personal_data_tab.get_element_value(LocatorsForAccount.INPUT_PHONE_IN_TAB_PERSONAL_DATA, 'value') == new_phone, \
-    #     f'Телефон не сохранился: ожидали = "{new_phone}", получили = "{personal_data_tab.get_attribute(LocatorsForAccount.INPUT_PHONE_IN_TAB_PERSONAL_DATA, 'value')}"'
+    assert '(929) 401-02-03' in personal_data_tab.get_element_value(LocatorsForAccount.INPUT_PHONE_IN_TAB_PERSONAL_DATA), \
+        f'Ожидали номер с "(929) 401-02-03", получили: "{personal_data_tab.get_element_value(LocatorsForAccount.INPUT_PHONE_IN_TAB_PERSONAL_DATA)}"'
 
 
 
@@ -100,7 +100,8 @@ def test_check_errors_email(open_personal_data_tab, email):
     personal_data_tab = open_personal_data_tab  # Прокидываю фикстуру (2 в 1): Авторизация с действительными данными + Переход в ЛК: Личные данные (Персональные данные)
 
     (
-        personal_data_tab.enter_text(LocatorsForAccount.INPUT_EMAIL_IN_TAB_PERSONAL_DATA, email)
+        personal_data_tab.clear_field(LocatorsForAccount.INPUT_EMAIL_IN_TAB_PERSONAL_DATA)
+        .enter_text(LocatorsForAccount.INPUT_EMAIL_IN_TAB_PERSONAL_DATA, email)
         .click_element(LocatorsForAccount.BTN_SAVE_IN_TAB_PERSONAL_DATA)  # Кликаю по кнопке "Сохранить изменения"
         .wait_visible_element(LocatorsForAccount.ERROR_INPUT_EMAIL_IN_TAB_PERSONAL_DATA)  # Жду появления ошибки под полем "E-mail"
     )
@@ -117,7 +118,8 @@ def test_check_error_notice(open_personal_data_tab):
     personal_data_tab = open_personal_data_tab  # Прокидываю фикстуру (2 в 1): Авторизация с действительными данными + Переход в ЛК: Личные данные (Персональные данные)
 
     (
-        personal_data_tab.enter_text(LocatorsForAccount.INPUT_EMAIL_IN_TAB_PERSONAL_DATA, 'itsamono@gmailcom')
+        personal_data_tab.clear_field(LocatorsForAccount.INPUT_EMAIL_IN_TAB_PERSONAL_DATA)
+        .enter_text(LocatorsForAccount.INPUT_EMAIL_IN_TAB_PERSONAL_DATA, 'itsamono@gmailcom')
         .click_element(LocatorsForAccount.BTN_SAVE_IN_TAB_PERSONAL_DATA)  # Кликаю по кнопке "Сохранить изменения"
         .wait_visible_element(LocatorsForAccount.NOTICE_WITH_ERROR)  # Жду появления уведомления с ошибкой
     )
