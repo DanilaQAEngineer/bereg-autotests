@@ -5,8 +5,9 @@ class ProductLocators:
     """ Локаторы страницы карточки товара """
 
     #    Локаторы элементов карточки страницы:
-    BREADCRUMBS = (By.CSS_SELECTOR, 'div.breadcrumbs')
-    TITLE_CARD = (By.CSS_SELECTOR, 'h1.switcher-title')
+    BREADCRUMBS = (By.CSS_SELECTOR, 'div.cowl div.breadcrumbs')
+    CATALOG_IN_BREADCRUMBS = (By.CSS_SELECTOR, 'div.cowl div.breadcrumbs a.breadcrumbs__link[title="Каталог"]')  # Каталог в ХК
+    TITLE_CARD = (By.CSS_SELECTOR, 'div.catalog-detail__main h1.switcher-title')
 
     #    Локаторы табов на странице карточки:
     TAB_DESCRIPTION = (By.XPATH, '(//*[contains(text(), "Описание")])[1]')

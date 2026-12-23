@@ -2,14 +2,13 @@ import pytest
 
 from config.settings import settings
 
-from pages.cart.cart_page import Basket
+from pages.cart.cart_page import BasketPage
 from pages.catalog.listing_page import ListingPage
 from pages.components.header import HeaderComponents
 
 from pages.components.header import LocatorsForHeader
 from locators.cart.cart_locators import LocatorsForCart
 from locators.components.product_card_locators import LocatorsForProductCard
-
 
 @pytest.fixture
 def fixture_for_cart_testing(browser):
@@ -22,7 +21,7 @@ def fixture_for_cart_testing(browser):
      """
     header = HeaderComponents(browser)
     listing = ListingPage(browser)
-    cart = Basket(browser)
+    cart = BasketPage(browser)
     browser.get(f'{settings.base_url}/catalog/aksessuary1/')
 
     (

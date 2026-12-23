@@ -44,7 +44,7 @@ class LocatorsForModals:
     #    этот локатор будет падать 100%, т.к. если я обращусь к нему где-нибудь в другом месте по индексу, где другое количество этих кнопок - он упадёт
     #         нужно будет его уникальным сделать
 
-    # --- Модалка "Задать вопрос" ---
+    # --- Модалка "Задать вопрос, Задать вопрос по заказу" ---
     TITLE_IN_MODAL_ASK_QUESTION = (By.CSS_SELECTOR, 'div.scrollbar div.title')  # Заголовок модалки
     TITLE_IN_MODAL_ASK_QUESTION_IN_ORDER_CARD = (By.CSS_SELECTOR, 'div#popup_iframe_wrapper div.switcher-title')  # Заголовок модалки (В ЛК > Заказы > Карточка заказа)
     MODAL_ASK_QUESTION = (By.CSS_SELECTOR, 'div#popup_iframe_wrapper div.scrollbar')  # Сама модалка "Задать вопрос"
@@ -53,9 +53,10 @@ class LocatorsForModals:
     INPUT_PHONE_IN_ASK_QUESTION = (By.CSS_SELECTOR, 'div.form-body input#POPUP_PHONE')  # Поле "Телефон"
     INPUT_EMAIL_IN_ASK_QUESTION = (By.CSS_SELECTOR, 'div.form-body input#POPUP_EMAIL')  # Поле "E-mail"
     INPUT_INTERESTING_CARD_IN_ASK_QUESTION = (By.CSS_SELECTOR, 'div.form-body input#POPUP_NEED_PRODUCT')  # Поле "Интересующий товар/услуга"
+    INPUT_INTERESTING_ORDER_IN_ASK_QUESTION = (By.CSS_SELECTOR, 'div.form-body input#POPUP_ORDER_ID')  # Поле "Интересующий заказ"
     INPUT_MESSAGE_IN_ASK_QUESTION = (By.CSS_SELECTOR, 'div.form-body textarea#POPUP_MESSAGE')  # Поле "Сообщение"
     CHECKBOX_COFIDENTIONAL_IN_ASK_QUESTION = (By.XPATH, '//span[text()="Продолжая, вы соглашаетесь с "]')  # Поле-чекбокс "Продолжая, вы соглашаетесь с "
-    CHECKED_CHECKBOX_COFIDENTIONAL_IN_ASK_QUESTION = (By.CSS_SELECTOR, 'div.form-body input#licenses_popup_4')  # Поле-чекбокс "Продолжая, вы соглашаетесь с " (проверяем наличие флажка)
+    CHECKED_CHECKBOX_COFIDENTIONAL_IN_ASK_QUESTION = (By.CSS_SELECTOR, 'div.form-body input[type="checkbox"]')  # Поле-чекбокс "Продолжая, вы соглашаетесь с " (проверяем наличие флажка)
     BTN_SEND_IN_ASK_QUESTION = (By.CSS_SELECTOR, 'div.form-footer input.btn')  # Кнопка "Отправить"
 
     ERROR_MSG_NAME_IN_ASK_QUESTION = (By.CSS_SELECTOR, 'div.form-body label#POPUP_NAME-error')  # Сообщение под пустым полем "Ваше имя": Заполните это поле!

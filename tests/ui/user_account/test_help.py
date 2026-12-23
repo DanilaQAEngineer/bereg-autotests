@@ -16,41 +16,40 @@ def test_base_checks_help_tab_in_user_account(browser, open_help_tab):
 
     assert "/help/faq/" in browser.current_url, 'Переход на страницу раздела "Вопросы и ответы" не произошел'
     assert help_tab.is_visible_element(LocatorsForAccount.BREADCRUMBS_IN_USER_ACCOUNT), 'Хлебных крошек на странице раздела "Вопросы и ответы" нет'
-    assert "вопросы и ответы" in help_tab.check_text(LocatorsForAccount.TITLE_IN_TAB).lower(), \
-        f'Ожидали заголовок про "вопросы и ответы", получили: {help_tab.check_text(LocatorsForAccount.TITLE_IN_TAB).lower()}'
-    assert "ниже приведены реквизиты компании, в случае необходимости получения дополнительных документов:" in help_tab.check_text(LocatorsForAccount.DESCRIPTION_IN_HELP_TAB).lower(), \
-        f'Ожидали описание с текстом "ниже приведены реквизиты компании, в случае необходимости получения дополнительных документов:", \
-        получили: {help_tab.check_text(LocatorsForAccount.DESCRIPTION_IN_HELP_TAB).lower()}'
+    fact_title = help_tab.check_text(LocatorsForAccount.TITLE_IN_TAB).lower()
+    assert "вопросы и ответы" in fact_title, f'Ожидали заголовок про "вопросы и ответы", получили: {fact_title}'
+    fact_desription_in_tab = help_tab.check_text(LocatorsForAccount.DESCRIPTION_IN_HELP_TAB).lower()
+    assert "ниже приведены реквизиты компании, в случае необходимости получения дополнительных документов:" in fact_desription_in_tab, f'Ожидали описание с текстом "ниже приведены реквизиты компании, в случае необходимости получения дополнительных документов:", получили: {fact_desription_in_tab}'
     assert help_tab.is_visible_element(LocatorsForAccount.TAB_QUESTION_DOST), 'Таба "Вопросы о доставке" на странице раздела "Вопросы и ответы" нет'
     assert help_tab.is_visible_element(LocatorsForAccount.TAB_QUESTION_VOZVR), 'Таба "Вопросы по возврату" на странице раздела "Вопросы и ответы" нет'
     assert help_tab.is_visible_element(LocatorsForAccount.TAB_QUESTION_OBSH), 'Таба "Общие вопросы" на странице раздела "Вопросы и ответы" нет'
     assert help_tab.is_visible_element(LocatorsForAccount.BLOCK_ASK_QUESTION), 'Блока "Задать вопрос" на странице раздела "Вопросы и ответы" нет'
 
     help_tab.click_element(LocatorsForAccount.DIV_SAMOVYVOZ)  # Кликаю по блоку: "Вопросы о доставке > Возможен ли самовывоз заказанного товара?"
-    assert "самовывоз возможен с нашего склада по адресу" in help_tab.check_text(LocatorsForAccount.DETAILS_DIV_SAMOVYVOZ).lower(), \
-        f'Ожидали описание с текстом "самовывоз возможен с нашего склада по адресу", получили: {help_tab.check_text(LocatorsForAccount.DETAILS_DIV_SAMOVYVOZ).lower()}'
+    fact_description_samovyvoz = help_tab.check_text(LocatorsForAccount.DETAILS_DIV_SAMOVYVOZ).lower()
+    assert "самовывоз возможен с нашего склада по адресу" in fact_description_samovyvoz, f'Ожидали описание с текстом "самовывоз возможен с нашего склада по адресу", получили: {fact_description_samovyvoz}'
 
     help_tab.click_element(LocatorsForAccount.DIV_DOSTAVKA)  # Кликаю по блоку: "Вопросы о доставке > Как осуществляется доставка по России?"
-    assert "предусмотрено несколько вариантов доставки" in help_tab.check_text(LocatorsForAccount.DETAILS_DIV_DOSTAVKA).lower(), \
-        f'Ожидали описание с текстом "предусмотрено несколько вариантов доставки", получили: {help_tab.check_text(LocatorsForAccount.DETAILS_DIV_DOSTAVKA).lower()}'
+    fact_description_dostavka = help_tab.check_text(LocatorsForAccount.DETAILS_DIV_DOSTAVKA).lower()
+    assert "предусмотрено несколько вариантов доставки" in fact_description_dostavka, f'Ожидали описание с текстом "предусмотрено несколько вариантов доставки", получили: {fact_description_dostavka}'
 
     help_tab.click_element(LocatorsForAccount.TAB_QUESTION_VOZVR)  # Переключаюсь на таб "Вопросы по возврату"
     help_tab.click_element(LocatorsForAccount.DIV_USL_VOZVRATA)  # Кликаю по блоку: "Вопросы по возврату > При каких условиях возможен возврат товара?"
-    assert "вы можете вернуть товар, если" in help_tab.check_text(LocatorsForAccount.DETAILS_DIV_USL_VOZVRATA).lower(), \
-        f'Ожидали описание с текстом "вы можете вернуть товар, если", получили: {help_tab.check_text(LocatorsForAccount.DETAILS_DIV_USL_VOZVRATA).lower()}'
+    fact_description_usl_vozvr = help_tab.check_text(LocatorsForAccount.DETAILS_DIV_USL_VOZVRATA).lower()
+    assert "вы можете вернуть товар, если" in fact_description_usl_vozvr, f'Ожидали описание с текстом "вы можете вернуть товар, если", получили: {fact_description_usl_vozvr}'
 
     help_tab.click_element(LocatorsForAccount.DIV_VOZVRAT_TOVARA)  # Кликаю по блоку: "Вопросы по возврату > Какой товар подлежит возврату?"
-    assert "товар подлежит возврату, если" in help_tab.check_text(LocatorsForAccount.DETAILS_DIV_VOZVRAT_TOVARA).lower(), \
-        f'Ожидали описание с текстом "товар подлежит возврату, если", получили: {help_tab.check_text(LocatorsForAccount.DETAILS_DIV_VOZVRAT_TOVARA).lower()}'
+    fact_description_vozvrat_tovara = help_tab.check_text(LocatorsForAccount.DETAILS_DIV_VOZVRAT_TOVARA).lower()
+    assert "товар подлежит возврату, если" in fact_description_vozvrat_tovara, f'Ожидали описание с текстом "товар подлежит возврату, если", получили: {fact_description_vozvrat_tovara}'
 
     help_tab.click_element(LocatorsForAccount.TAB_QUESTION_OBSH)  # Переключаюсь на таб "Общие вопросы"
     help_tab.click_element(LocatorsForAccount.DIV_OPLATA_ZAKAZA)  # Кликаю по блоку: "Общие вопросы > Как можно оплатить заказ?"
-    assert "мы предлагаем несколько удобных способов оплаты" in help_tab.check_text(LocatorsForAccount.DETAILS_DIV_OPLATA_ZAKAZA).lower(), \
-        f'Ожидали описание с текстом "мы предлагаем несколько удобных способов оплаты", получили: {help_tab.check_text(LocatorsForAccount.DETAILS_DIV_OPLATA_ZAKAZA).lower()}'
+    fact_desription_oplata_tab = help_tab.check_text(LocatorsForAccount.DETAILS_DIV_OPLATA_ZAKAZA).lower()
+    assert "мы предлагаем несколько удобных способов оплаты" in fact_desription_oplata_tab, f'Ожидали описание с текстом "мы предлагаем несколько удобных способов оплаты", получили: {fact_desription_oplata_tab}'
 
     help_tab.click_element(LocatorsForAccount.DIV_OFORM_ZAKAZA)  # Кликаю по блоку: "Общие вопросы > Как оформить заказ?"
-    assert "выберите товары и добавьте их в корзину" in help_tab.check_text(LocatorsForAccount.DETAILS_DIV_OFORM_ZAKAZA).lower(), \
-        f'Ожидали описание с текстом "выберите товары и добавьте их в корзину", получили: {help_tab.check_text(LocatorsForAccount.DETAILS_DIV_OFORM_ZAKAZA).lower()}'
+    fact_descripion_oformlenie_tab = help_tab.check_text(LocatorsForAccount.DETAILS_DIV_OFORM_ZAKAZA).lower()
+    assert "выберите товары и добавьте их в корзину" in fact_descripion_oformlenie_tab, f'Ожидали описание с текстом "выберите товары и добавьте их в корзину", получили: {fact_descripion_oformlenie_tab}'
 
 
 @allure.feature('Личный кабинет')
@@ -64,8 +63,9 @@ def test_base_checks_modal_ask_question_in_help_tab(open_help_tab):
         help_tab.click_element(LocatorsForAccount.BTN_WRITE_QUESTION)  # Кликаю кнопку "Задать вопрос"
         .wait_visible_element(LocatorsForModals.TITLE_IN_MODAL_ASK_QUESTION)  # Жду появления заголовка модалки
     )
-    assert "задать вопрос" in help_tab.check_text(LocatorsForModals.TITLE_IN_MODAL_ASK_QUESTION).lower(), \
-        f'Ожидали заголовок "задать вопрос", получили: {help_tab.check_text(LocatorsForModals.TITLE_IN_MODAL_ASK_QUESTION).lower()}'
+
+    fact_title = help_tab.check_text(LocatorsForModals.TITLE_IN_MODAL_ASK_QUESTION).lower()
+    assert "задать вопрос" in fact_title, f'Ожидали заголовок "задать вопрос", получили: {fact_title}'
     assert help_tab.is_visible_element(LocatorsForModals.MODAL_ASK_QUESTION), 'Модалка "Задать вопрос" не появилась на странице'
     assert help_tab.is_visible_element(LocatorsForModals.INPUT_NAME_IN_ASK_QUESTION), 'Поля "Ваше имя" в модалке "Задать вопрос" нет'
     assert help_tab.is_visible_element(LocatorsForModals.INPUT_PHONE_IN_ASK_QUESTION), 'Поля "Телефон" в модалке "Задать вопрос" нет'
@@ -102,6 +102,7 @@ def test_enter_data_in_modal_ask_question_in_help_tab(browser, open_help_tab):
         .enter_text(LocatorsForModals.INPUT_MESSAGE_IN_ASK_QUESTION, 'test_message')  # Ввожу значение в поле "Сообщение"
         .click_element(LocatorsForModals.CHECKBOX_COFIDENTIONAL_IN_ASK_QUESTION)  # Кликаю по чекбоксу согласия
     )
+
     assert modals.is_field_filled(LocatorsForModals.INPUT_NAME_IN_ASK_QUESTION), 'В поле "Ваше имя" отсутствует значение'
     assert modals.is_field_filled(LocatorsForModals.INPUT_PHONE_IN_ASK_QUESTION), 'В поле "Телефон" отсутствует значение'
     assert modals.is_field_filled(LocatorsForModals.INPUT_EMAIL_IN_ASK_QUESTION), 'В поле "E-Mail" отсутствует значение'
@@ -111,7 +112,7 @@ def test_enter_data_in_modal_ask_question_in_help_tab(browser, open_help_tab):
 
 
 @allure.feature('Личный кабинет')
-@allure.story('Таб "Помощь (Вопросы и ответы)": Ошибки под пустыми полями в модалке "Задать вопрос"')
+@allure.story('Таб "Помощь (Вопросы и ответы)": Ошибки под пустыми обязательными полями в модалке "Задать вопрос"')
 @pytest.mark.parametrize(
     'locator, expected_error, field_name', [
         (LocatorsForModals.ERROR_MSG_NAME_IN_ASK_QUESTION, 'заполните это поле', 'Ваше имя'),
@@ -123,7 +124,7 @@ def test_enter_data_in_modal_ask_question_in_help_tab(browser, open_help_tab):
 )
 @pytest.mark.smoke
 def test_check_errors_under_empty_fields_in_modal_ask(browser, open_help_tab, locator, expected_error, field_name):
-    """ Проверка ошибок под пустыми полями в модалке "Задать вопрос" """
+    """ Проверка ошибок под пустыми обязательными полями в модалке "Задать вопрос" """
     help_tab = open_help_tab  # Прокидываю фикстуру (2 в 1): Авторизация с действительными данными + Переход в ЛК: Помощь
     modals = ModalsComponent(browser)  # Компонент модалки "Задать вопрос" (переиспользуется в разных разделах сайта)
 
@@ -141,8 +142,8 @@ def test_check_errors_under_empty_fields_in_modal_ask(browser, open_help_tab, lo
         .wait_visible_element(locator)  # Жду появления ошибки под соответствующим полем
     )
 
-    actual_error_msg = modals.check_text(locator)
-    assert expected_error in actual_error_msg.lower(), f'Под полем "{field_name}" ожидали ошибку: "{expected_error}", получили: "{actual_error_msg}"'
+    actual_error_msg = modals.check_text(locator).lower()
+    assert expected_error in actual_error_msg, f'Под полем "{field_name}" ожидали ошибку: "{expected_error}", получили: "{actual_error_msg}"'
 
 
 @allure.feature('Личный кабинет')
@@ -172,14 +173,23 @@ def test_check_errors_under_phone_field_in_modal_ask(browser, open_help_tab, inc
         .wait_visible_element(LocatorsForModals.ERROR_MSG_PHONE_IN_ASK_QUESTION)  # Жду появление ошибки под полем "Телефон"
     )
 
-    fact_error_msg = modals.check_text(LocatorsForModals.ERROR_MSG_PHONE_IN_ASK_QUESTION)
-    assert expected_error_message in fact_error_msg.lower(), f'Ожидали ошибку: "{expected_error_message}", получили: "{fact_error_msg}"'
+    fact_error_msg = modals.check_text(LocatorsForModals.ERROR_MSG_PHONE_IN_ASK_QUESTION).lower()
+    assert expected_error_message in fact_error_msg, f'Ожидали ошибку: "{expected_error_message}", получили: "{fact_error_msg}"'
 
 
 @allure.feature('Личный кабинет')
 @allure.story('Таб "Помощь (Вопросы и ответы)": Ошибка "Неверный формат" при вводе некорректной почты')
+@pytest.mark.parametrize(
+    'email', [
+        ('abcdgmail.com'),
+        ('абвгд@mail.ru'),
+        (' abcd@gmail.com'),
+        ('abcd@gmail..com'),
+        ('abcd@gmail@.com')
+    ]
+)
 @pytest.mark.smoke
-def test_check_error_under_email_field_in_modal_ask(browser, open_help_tab):
+def test_check_error_under_email_field_in_modal_ask(browser, open_help_tab, email):
     """ Проверка ошибки при вводе некорректных данных в поле "E-Mail" """
     help_tab = open_help_tab  # Прокидываю фикстуру (2 в 1): Авторизация с действительными данными + Переход в ЛК: Помощь
     modals = ModalsComponent(browser)  # Компонент модалки "Задать вопрос" (переиспользуется в разных разделах сайта)
@@ -191,9 +201,10 @@ def test_check_error_under_email_field_in_modal_ask(browser, open_help_tab):
     )
 
     (
-        modals.enter_text(LocatorsForModals.INPUT_EMAIL_IN_ASK_QUESTION, 'incorrect_mail.com')  # Ввожу значение в поле "E-Mail"
+        modals.enter_text(LocatorsForModals.INPUT_EMAIL_IN_ASK_QUESTION, email)  # Ввожу значение в поле "E-Mail"
         .press_enter(LocatorsForModals.INPUT_EMAIL_IN_ASK_QUESTION)  # Кликаю клавишу Enter (чтоб применить значение и получить ошибку)
         .wait_visible_element(LocatorsForModals.ERROR_MSG_EMAIL_IN_ASK_QUESTION)  # Жду появление ошибки под полем "E-Mail"
     )
-    assert "неверный формат" in modals.check_text(LocatorsForModals.ERROR_MSG_EMAIL_IN_ASK_QUESTION).lower(), \
-        f'Ожидали ошибку про "неверный формат", получили: {modals.check_text(LocatorsForModals.ERROR_MSG_EMAIL_IN_ASK_QUESTION).lower()}'
+
+    fact_err_msg = modals.check_text(LocatorsForModals.ERROR_MSG_EMAIL_IN_ASK_QUESTION).lower()
+    assert "неверный формат" in fact_err_msg, f'Ожидали ошибку про "неверный формат", получили: {fact_err_msg}'

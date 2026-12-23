@@ -9,7 +9,7 @@ from selenium.webdriver.support.ui import WebDriverWait
 from pages.base_page import BasePage
 
 
-class Basket(BasePage):
+class BasketPage(BasePage):
     """ Методы для тестирования корзины товаров """
 
     # ==================================================================================================================

@@ -9,6 +9,7 @@ class LocatorsForAccount:
     # ==================================================================================================================
     #    Заголовки:
     BREADCRUMBS_IN_USER_ACCOUNT = (By.CSS_SELECTOR, 'div#navigation div.breadcrumbs')
+    ORDERS_BREADCRUMBS_IN_USER_ACCOUNT = (By.CSS_SELECTOR, 'div#navigation div.breadcrumbs a.breadcrumbs__link[title="Заказы"]')  # ХК > "Заказы"
     TITLE_IN_TAB = (By.CSS_SELECTOR, 'div.main div.page-top-info h1[id="pagetitle"]')  # Заголовок в табах кабинет
 
     #    Хлебные крошки:  (нужен для возврата в ЛК, т.к. в некоторых табах непонятно куда редиректит (не в пределах ЛК))
@@ -66,12 +67,15 @@ class LocatorsForAccount:
     BLOCK_DOSTAVKA_IN_ORDER_CARD = (By.CSS_SELECTOR, 'div.order-pane__col div.order__info#order__shipments')  # Карточка заказа > Блок "Способ доставки"
     BLOCK_ITEM_IN_ORDER_CARD = (By.CSS_SELECTOR, 'div.order-pane__col div.order__cart__item')  # Карточка заказа > Блок с карточкой товара, который в заказе был
     TITLE_IN_BLOCK_ITEM_IN_ORDER_CARD = (By.CSS_SELECTOR, 'div.order__cart__item__body div.order__cart__item__name a.dark_link')  # Карточка заказа > Блок с карточкой товара, который в заказе был > Название карточки
-    BTN_IN_FAV_IN_BLOCK_ITEM_IN_ORDER_CARD = (By.CSS_SELECTOR, 'div.order-pane__col div.order__cart__item div.order__cart__item__actions')  # Карточка заказа > Блок с карточкой товара, который в заказе был > Кнопка "В избранное"
+    BTN_IN_FAV_IN_BLOCK_ITEM_IN_ORDER_CARD = (By.CSS_SELECTOR, 'div.order-pane__col button[data-action="favorite"]')  # Карточка заказа > Блок с карточкой товара, который в заказе был > Кнопка "В избранное"
     BLOCK_ITOGO_IN_ORDER_CARD = (By.CSS_SELECTOR, 'div.order-pane__col div.order__card')  # Карточка заказа > Блок "Итого"
     BTN_REPEAT_IN_ORDER_CARD = (By.CSS_SELECTOR, 'div.order-pane__col a.btn-transparent-border')  # Карточка заказа > Блок "Итого" > Кнопка "Повторить заказ" (в самом заказе)
 
     BTN_ASK_QUESTION_IN_ORDER_CARD = (By.CSS_SELECTOR, 'div.topic a.order__ask-question')  # Карточка заказа > Кнопка "Задать вопрос" (в самом заказе)
     BTN_NAZAD_QUESTION_IN_ORDER_CARD = (By.CSS_SELECTOR, 'div.bottom-links-block a.back-url')  # Карточка заказа > Кнопка "Назад к списку"
+
+    NOTICE_AFTER_ADDED_IN_FAV = (By.CSS_SELECTOR, 'div.notice-surface div.notice-surface__inner')  # Уведомление после добавления товара в избранное
+    TITLE_NOTICE_AFTER_ADDED_IN_FAV = (By.CSS_SELECTOR, 'div.notice-surface div.notice-surface__inner div.notice__title')  # аголовок уведомления после добавления товара в избранное
 
     # ==================================================================================================================
     # ЛК > ТАБ "ЛИЧНЫЕ ДАННЫЕ" :

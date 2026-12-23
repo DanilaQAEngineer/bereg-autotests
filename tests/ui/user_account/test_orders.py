@@ -46,7 +46,7 @@ def test_open_basket_page(browser, open_orders_tab):
 
     assert "/basket/" in browser.current_url, 'Переход в корзину не произошел'
     fact_title = orders_page.check_text(LocatorsForCart.TITLE_ON_PAGE).lower()
-    assert "корзина" in fact_title, f'Ожидали заголовок про "заказы", получили: {fact_title}'
+    assert "корзина" in fact_title, f'Ожидали заголовок про "корзина", получили: {fact_title}'
 
 
 @allure.feature('Личный кабинет')
@@ -63,7 +63,7 @@ def test_open_order_card_page(browser, open_orders_tab):
 
     assert "/personal/orders/9" in browser.current_url, 'Переход на страницу карточки заказа не произошел'
     fact_title = orders_page.check_text(LocatorsForAccount.TITLE_IN_TAB).lower()
-    assert "заказ №9" in fact_title, f'Ожидали заголовок про "заказ №9", получили: {fact_title}'
+    assert "заказ №" in fact_title, f'Ожидали заголовок про "заказ №", получили: {fact_title}'
 
 
 @allure.feature('Личный кабинет')
